@@ -1,0 +1,15 @@
+country_code,city_name,name,name_fa,type
+IR,Mashhad,"Mashhad","مشهد",B
+IR,Tehran,"Tehran","تهران",B
+DE,Cologne,"Köln","کلن",D
+DE,Berlin,"Berlin","برلین",D
+DE,Hamburg,"Hamburg","هامبورگ",D
+FR,Paris,"Paris","پاریس",D
+FR,Nice,"Nice","نیس",D
+TH,‌‌‌‌Bangkok,"Bangkok","بانکوک",D
+TH,Phuket,"Phuket","پوکت",D
+IT,Rome,"Rome","رم",D
+IT,Venice,"Venezia","ونیز",D
+TR,Istanbul,"İstanbul","استانبول",D
+TR,Izmir,"İzmir","ازمیر",D
+TR,Kusadasi,"Kuşadası","کوش آداسی",D

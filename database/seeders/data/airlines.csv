@@ -1,0 +1,630 @@
+code,name,name_fa,icao,logo,country_code
+0D,Darwin Airline,,DWT,images/airlines/DWT.png,CH
+0J,Jetclub,,JCS,images/airlines/JCS.png,CH
+1A,Amadeus Global Travel Distribution,,AGT,images/airlines/AGT.png,ES
+2F,TWO TAXI AEREO,,FTA,images/airlines/FTA.png,US
+2G,Angara Airlines,,MRR,images/airlines/MRR.png,US
+2J,Air Burkina,,VBW,images/airlines/VBW.png,BF
+2K,Aerolineas Galapagos,,GLG,images/airlines/GLG.png,EC
+2L,Helvetic Airways,,OAW,images/airlines/OAW.png,CH
+2M,Moldavian Airlines,,MDV,images/airlines/MDV.png,MD
+2N,NextJet,,NTJ,images/airlines/NTJ.png,SE
+2P,Airphill Express,,GAP,images/airlines/GAP.png,PH
+2Q,Air Cargo Carriers,,SNC,images/airlines/SNC.png,US
+2W,Welcome Air,,WLC,images/airlines/WLC.png,AT
+2Z,Chang'an Airlines,,CGN,images/airlines/CGN.png,CN
+3K,Jetstar Asia Airways,,JSA,images/airlines/JSA.png,SG
+3L,Air Arabia Abu Dhabi,,ISK,images/airlines/ISK.png,AT
+3N,Air Urga,,URG,images/airlines/URG.png,UA
+3P,Tiara Air,,TNM,images/airlines/TNM.png,AW
+3R,Avior Regional,,GAI,images/airlines/GAI.png,RU
+3T,Tarco Air,,URN,images/airlines/URN.png,AZ
+3U,Sichuan Airlines,,CSC,images/airlines/CSC.png,CN
+4A,Aero Transporte,,AKL,images/airlines/AKL.png,KI
+4B,Boutique Air,,BTQ,images/airlines/BTQ.png,US
+4C,Latam Airlines Colombia,,ARE,images/airlines/ARE.png,
+4D,Air Sinai,,ASD,images/airlines/ASD.png,EG
+4G,Gazpromavia,,GZP,images/airlines/GZP.png,RU
+4H,HiSky,,UBD,images/airlines/UBD.png,BD
+4K,Kenn Borek Air,,AAS,images/airlines/AAS.png,PK
+4M,Mavi Gok,,DSM,images/airlines/DSM.png,AR
+4N,Air North Charter - Canada,,ANT,images/airlines/ANT.png,CA
+4T,Belair Airlines,,BHP,images/airlines/BHP.png,CH
+4U,Germanwings,,GWI,images/airlines/GWI.png,DE
+4Y,EW Discover,,RBU,images/airlines/RBU.png,FR
+5A,Alpine Air Express,,AIP,images/airlines/AIP.png,US
+5C,Nature Air,,ICL,images/airlines/ICL.png,IL
+5D,Aerolitoral,,UDC,images/airlines/UDC.png,UA
+5G,Aerocuahonte,,SSV,images/airlines/SSV.png,CA
+5H,Fly540,,FFV,images/airlines/FFV.png,KE
+5J,Cebu Pacific,,CEB,images/airlines/CEB.png,PH
+5L,Fly Salone,,RSU,images/airlines/RSU.png,BO
+5M,Montserrat Airways,,SIB,images/airlines/SIB.png,RU
+5N,Nordavia,,AUL,images/airlines/AUL.png,RU
+5T,Canadian North,,MPE,images/airlines/MPE.png,CA
+5W,Wizz Air Abu Dhabi,,AEU,images/airlines/AEU.png,GB
+5X,United Parcel Service,,UPS,images/airlines/UPS.png,US
+5Y,Atlas Air,,GTI,images/airlines/GTI.png,US
+5Z,Cemair,,VVC,images/airlines/VVC.png,CO
+6A,Armenia Airways,,CHP,images/airlines/CHP.png,MX
+6B,TUIfly Nordic,,BLX,images/airlines/BLX.png,SE
+6E,IndiGo Airlines,,IGO,images/airlines/IGO.png,IN
+6H,Israir,,ISR,images/airlines/ISR.png,IL
+6J,Solaseed Air,,SNJ,images/airlines/SNJ.png,JP
+6K,Kyrgyz Trans Avia,,RIT,images/airlines/RIT.png,PH
+6N,Niger Airlines,,NRD,images/airlines/NRD.png,SE
+6Q,Cham Wings Airlines,,SLL,images/airlines/SLL.png,SK
+6R,Mirny Air,,DRU,images/airlines/DRU.png,RU
+6W,Saratov Airlines Joint Stock Company,,SOV,images/airlines/SOV.png,RU
+7C,Jeju Air,,JJA,images/airlines/JJA.png,
+7E,Sylt Air GmbH,,AWU,images/airlines/AWU.png,DE
+7F,First Air,,FAB,images/airlines/FAB.png,CA
+7G,Star Flyer,,SFJ,images/airlines/SFJ.png,JP
+7K,Kogalymavia Air Company,,KGL,images/airlines/KGL.png,RU
+7L,Aerocaribbean,,ERO,images/airlines/ERO.png,IL
+7N,Pan American World,,CNA,images/airlines/CNA.png,RS
+7R,Rusline,,SJM,images/airlines/SJM.png,RU
+8C,Air Transport International,,CXI,images/airlines/CXI.png,CN
+8E,Bering Air,,BRG,images/airlines/BRG.png,US
+8F,Stp Airways,,STP,images/airlines/STP.png,ST
+8H,BH Air,,HFR,images/airlines/HFR.png,FR
+8L,Lucky Air,,RHC,images/airlines/RHC.png,GB
+8M,Myanmar Airways International,,MMM,images/airlines/MMM.png,MM
+8P,Pacific Coastal Airlines,,PCO,images/airlines/PCO.png,CA
+8U,Afriqiyah Airways,,AAW,images/airlines/AAW.png,LY
+8V,Wright Air Service,,WRF,images/airlines/WRF.png,US
+8W,Fly Always,,PWF,images/airlines/PWF.png,DE
+8Y,Air Burundi,,CYZ,images/airlines/CYZ.png,CN
+8Z,Wizz Air Bulgaria,,WVL,images/airlines/WVL.png,BG
+9E,Endeavor Air,,FLG,images/airlines/FLG.png,US
+9F,Eurostar,,TLM,images/airlines/TLM.png,AN
+9K,Cape Air,,KAP,images/airlines/KAP.png,US
+9Q,Caicos Express Airways,,PBA,images/airlines/PBA.png,TH
+9R,Phuket Air,,NSE,images/airlines/NSE.png,CO
+9T,Transwest Air,,ABS,images/airlines/ABS.png,CA
+9U,Air Moldova,,MLD,images/airlines/MLD.png,MD
+9W,Jet Airways,,JAI,images/airlines/JAI.png,IN
+A3,Aegean Airlines,,AEE,images/airlines/AEE.png,GR
+A5,Hop,,RLA,images/airlines/RLA.png,FR
+A8,Benin Golf Air,,BGL,images/airlines/BGL.png,BJ
+A9,Georgian Airways,,TGZ,images/airlines/TGZ.png,GE
+AA,American Airlines,,AAL,images/airlines/AAL.png,US
+AB,Air Berlin,,BER,images/airlines/BER.png,DE
+AC,Air Canada,,ACA,images/airlines/ACA.png,CA
+AD,Azul Linhas Aéreas Brasileiras,,AZU,images/airlines/AZU.png,BR
+AE,Mandarin Airlines,,MDA,images/airlines/MDA.png,TW
+AF,Air France,,AFR,images/airlines/AFR.png,FR
+AH,Air Algérie,,DAH,images/airlines/DAH.png,DZ
+AI,Air India Limited,,AIC,images/airlines/AIC.png,IN
+AJ,Aero Contractors,,NIG,images/airlines/NIG.png,NG
+AK,AirAsia,,AXM,images/airlines/AXM.png,MY
+AL,Air Leisure,,TXC,images/airlines/TXC.png,BY
+AM,Aeromexico,,AMX,images/airlines/AMX.png,MX
+AN,Advanced Air,,AAA,images/airlines/AAA.png,AU
+AP,AlbaStar,,ADH,images/airlines/ADH.png,IT
+AQ,9 Air,,AAH,images/airlines/AAH.png,US
+AR,Aerolíneas Argentinas,,ARG,images/airlines/ARG.png,AR
+AS,Alaska Airlines,,ASA,images/airlines/ASA.png,
+AT,Royal Air Maroc,,RAM,images/airlines/RAM.png,MA
+AU,Canada Jetlines,,AUT,images/airlines/AUT.png,AR
+AV,Avianca,,AVA,images/airlines/AVA.png,
+AW,Africa World Airlines,,AWM,images/airlines/AWM.png,
+AX,Trans States Airlines,,LOF,images/airlines/LOF.png,US
+AY,Finnair,,FIN,images/airlines/FIN.png,FI
+AZ,ITA Airways,,AZA,images/airlines/AZA.png,IT
+B2,Belavia Belarusian,,BRU,images/airlines/BRU.png,BY
+B3,Bellview Airlines,,BLV,images/airlines/BLV.png,NG
+B4,Zanair,,GSM,images/airlines/GSM.png,GB
+B6,JetBlue Airways,,JBU,images/airlines/JBU.png,US
+B7,Uni Airways,,UIA,images/airlines/UIA.png,TW
+B8,Eritrean Airlines,,ERT,images/airlines/ERT.png,ER
+B9,Iran Air Tour,هواپیمایی ایران ایر تور,IRB,images/airlines/IRB.png,IR
+BA,British Airways,,BAW,images/airlines/BAW.png,GB
+BB,Seaborne Airlines,,SBS,images/airlines/SBS.png,US
+BC,Skymark Airlines,,SKY,images/airlines/SKY.png,JP
+BD,BMI,,BMA,images/airlines/BMA.png,GB
+BE,Flybe,,BEE,images/airlines/BEE.png,GB
+BF,French Bee,,BBD,images/airlines/BBD.png,IS
+BG,Biman Bangladesh Airlines,,BBC,images/airlines/BBC.png,BD
+BI,Royal Brunei Airlines,,RBA,images/airlines/RBA.png,
+BJ,Nouvel Air Tunisie,,LBT,images/airlines/LBT.png,TN
+BL,Pacific Airlines,,PIC,images/airlines/PIC.png,VN
+BP,Air Botswana,,BOT,images/airlines/BOT.png,BW
+BQ,Bukovyna Airlines,,BQB,images/airlines/BQB.png,UY
+BR,EVA Air,,EVA,images/airlines/EVA.png,TW
+BT,Air Baltic,,BTI,images/airlines/BTI.png,LV
+BV,Blue Panorama Airlines,,BPA,images/airlines/BPA.png,IT
+BW,Caribbean Airlines,,BWA,images/airlines/BWA.png,TT
+BX,Air Busan,,ABL,images/airlines/ABL.png,
+BY,TUI Airways,,TOM,images/airlines/TOM.png,GB
+C2,Ceiba Intercontinental,,CAP,images/airlines/CAP.png,CA
+C5,CommutAir,,UCA,images/airlines/UCA.png,US
+C6,CanJet,,CJA,images/airlines/CJA.png,CA
+C9,Cirrus Airlines,,RUS,images/airlines/RUS.png,DE
+CA,Air China,,CCA,images/airlines/CCA.png,CN
+CB,Kalitta Charters II,,CCC,images/airlines/CCC.png,CO
+CC,CM Airlines,,MCK,images/airlines/MCK.png,AU
+CE,Nationwide Airlines,,NTW,images/airlines/NTW.png,ZA
+CF,City Airline,,SDR,images/airlines/SDR.png,SE
+CG,Airlines PNG,,TOK,images/airlines/TOK.png,PG
+CH,Bemidji Airlines,,BMJ,images/airlines/BMJ.png,US
+CI,China Airlines,,CAL,images/airlines/CAL.png,TW
+CJ,CityFlyer,,CFE,images/airlines/CFE.png,GB
+CK,China Cargo Airlines,,CKK,images/airlines/CKK.png,CN
+CL,Lufthansa CityLine,,CLH,images/airlines/CLH.png,DE
+CM,Copa Airlines,,CMP,images/airlines/CMP.png,PA
+CP,Compass Airlines,,CPZ,images/airlines/CPZ.png,US
+CPN,Caspian,هواپیمایی کاسپین,CPN,images/airlines/CPN.png,IR
+CS,Continental Micronesia,,CMI,images/airlines/CMI.png,US
+CU,Cubana de Aviación,,CUB,images/airlines/CUB.png,CU
+CV,Cargolux,,CLX,images/airlines/CLX.png,LU
+CX,Cathay Pacific,,CPA,images/airlines/CPA.png,
+CY,Cyprus Airways,,CYP,images/airlines/CYP.png,CY
+CZ,China Southern Airlines,,CSN,images/airlines/CSN.png,CN
+D3,Daallo Airlines,,DAO,images/airlines/DAO.png,DJ
+D4,Alidaunia,,LID,images/airlines/LID.png,IT
+D6,Interair South Africa,,ILN,images/airlines/ILN.png,ZA
+D7,AirAsia X,,XAX,images/airlines/XAX.png,MY
+D9,Donavia,,DNV,images/airlines/DNV.png,RU
+DB,Brit Air,,BZH,images/airlines/BZH.png,FR
+DC,Golden Air,,GAO,images/airlines/GAO.png,SE
+DD,Nok Air,,NOK,images/airlines/NOK.png,TH
+DE,Condor Flugdienst,,CFG,images/airlines/CFG.png,DE
+DG,Cebgo,,SRQ,images/airlines/SRQ.png,PH
+DK,Eastland Air,,ELA,images/airlines/ELA.png,AU
+DL,Delta Air Lines,,DAL,images/airlines/DAL.png,US
+DP,Pobeda,,FCA,images/airlines/FCA.png,GB
+DR,Ruili Airlines,,BIE,images/airlines/BIE.png,FR
+DT,TAAG Angola Airlines,,DTA,images/airlines/DTA.png,AO
+DU,Air Liaison,,NLH,images/airlines/NLH.png,NO
+DV,JSC Aircompany SCAT,,VSV,images/airlines/VSV.png,KZ
+DX,DAT Danish Air Transport,,DTR,images/airlines/DTR.png,DK
+DY,Norwegian Air Shuttle,,NAX,images/airlines/NAX.png,NO
+E0,Eos Airlines,,ESS,images/airlines/ESS.png,US
+E5,Samara Airlines,,RBG,images/airlines/RBG.png,EG
+E7,Equaflight Service,,EAF,images/airlines/EAF.png,GB
+E8,Alpi Eagles,,GTA,images/airlines/GTA.png,TH
+EA,East Horizon Airlines,,EAL,images/airlines/EAL.png,DE
+EC,Avialeasing Aviation Company,,TWN,images/airlines/TWN.png,UZ
+ED,Airblue,,ABQ,images/airlines/ABQ.png,PK
+EF,Far Eastern Air Transport,,EFA,images/airlines/EFA.png,TW
+EG,Ernest Airlines,,JAA,images/airlines/JAA.png,JP
+EI,Aer Lingus,,EIN,images/airlines/EIN.png,IE
+EJ,New England Airlines,,NEA,images/airlines/NEA.png,US
+EK,Emirates Airline,,UAE,images/airlines/UAE.png,AE
+EL,Ellin Air,,ANK,images/airlines/ANK.png,JP
+EM,Empire Airlines,,CFS,images/airlines/CFS.png,US
+EN,Air Dolomiti,,DLA,images/airlines/DLA.png,IT
+EO,Pegas Fly,,ALX,images/airlines/ALX.png,
+EP,Iran Aseman,هواپیمایی آسمان,IRC,images/airlines/IRC.png,IR
+EQ,TAME,,TAE,images/airlines/TAE.png,EC
+ET,Ethiopian Airlines,,ETH,images/airlines/ETH.png,ET
+EV,Aha,,ASQ,images/airlines/ASQ.png,US
+EW,Eurowings,,EWG,images/airlines/EWG.png,DE
+EY,Etihad Airways,,ETD,images/airlines/ETD.png,AE
+EZ,Sun Air of Scandinavia,,SUS,images/airlines/SUS.png,DK
+F7,Flybaboo,,BBO,images/airlines/BBO.png,CH
+F9,Frontier Airlines,,FFT,images/airlines/FFT.png,US
+FB,Bulgaria Air,,LZB,images/airlines/LZB.png,BG
+FD,Thai AirAsia,,AIQ,images/airlines/AIQ.png,TH
+FE,Primaris Airlines,,WCP,images/airlines/WCP.png,US
+FF,Airshop,,FRF,images/airlines/FRF.png,FR
+FG,Ariana Afghan Airlines,,AFG,images/airlines/AFG.png,AF
+FI,Icelandair,,ICE,images/airlines/ICE.png,IS
+FJ,Air Pacific,,FJI,images/airlines/FJI.png,FJ
+FK,Africa West,,WTA,images/airlines/WTA.png,TG
+FL,AirTran Airways,,TRS,images/airlines/TRS.png,US
+FM,Shanghai Airlines,,CSH,images/airlines/CSH.png,CN
+FO,Flybondi,,ATM,images/airlines/ATM.png,AU
+FP,Fly Pelican,,FRE,images/airlines/FRE.png,US
+FR,Ryanair,,RYR,images/airlines/RYR.png,IE
+FU,Fuzhou Airlines,,FXX,images/airlines/FXX.png,YE
+FV,Rossiya,,SDM,images/airlines/SDM.png,RU
+FW,Ibex Airlines,,IBX,images/airlines/IBX.png,JP
+FX,Federal Express,,FOX,images/airlines/FOX.png,BR
+FZ,Fly Dubai,,FDB,images/airlines/FDB.png,AE
+G3,Gol Linhas Aereas,,SEH,images/airlines/SEH.png,GR
+G4,Allegiant Air,,AAY,images/airlines/AAY.png,US
+G7,GoJet Airlines,,GJS,images/airlines/GJS.png,US
+G9,Air Arabia,,ABY,images/airlines/ABY.png,AE
+GA,Garuda Indonesia,,GIA,images/airlines/GIA.png,ID
+GB,Airborne Express,,BZE,images/airlines/BZE.png,BR
+GE,TransAsia Airways,,TNA,images/airlines/TNA.png,TW
+GF,Gulf Air,,GBA,images/airlines/GBA.png,BH
+GH,Ghana Airways,,GLP,images/airlines/GLP.png,RU
+GI,Itek Air,,IKA,images/airlines/IKA.png,
+GL,Air Greenland,,BSK,images/airlines/BSK.png,US
+GM,Air Slovakia,,GER,images/airlines/GER.png,DE
+GO,Kuzu Airlines Cargo,,KZU,images/airlines/KZU.png,TR
+GQ,Sky Express,,BSY,images/airlines/BSY.png,US
+GS,Tianjin Airlines,,GUN,images/airlines/GUN.png,US
+GT,GB Airways,,GBL,images/airlines/GBL.png,GB
+GW,Costa Rica Green Airways,,KIL,images/airlines/KIL.png,RU
+GZ,Air Rarotonga,,RAR,images/airlines/RAR.png,CK
+H2,Sky Airline,,SKU,images/airlines/SKU.png,CL
+H5,Haiti Aviation,,RSY,images/airlines/RSY.png,RU
+H6,Bulgarian Air Charter,,HAG,images/airlines/HAG.png,US
+HA,Hawaiian Airlines,,HAL,images/airlines/HAL.png,US
+HC,Air Senegal,,HYM,images/airlines/HYM.png,NP
+HD,AIRDO,,ADO,images/airlines/ADO.png,JP
+HE,Luftfahrtgesellschaft Walter,,LGW,images/airlines/LGW.png,DE
+HF,Hapagfly,,HLF,images/airlines/HLF.png,DE
+HG,Niki,,NLY,images/airlines/NLY.png,AT
+HH,Taban,هواپیمایی تابان,TBN,images/airlines/TBN.png,SL
+HM,Air Seychelles,,SEY,images/airlines/SEY.png,SC
+HN,Heavylift Cargo Airlines,,HNX,images/airlines/HNX.png,KR
+HO,Juneyao Airlines,,DKH,images/airlines/DKH.png,CN
+HR,Hahn Air,,HHN,images/airlines/HHN.png,DE
+HT,Aeromist-Kharkiv,,IMP,images/airlines/IMP.png,GR
+HU,Hainan Airlines,,CHH,images/airlines/CHH.png,CN
+HV,Transavia Holland,,TRA,images/airlines/TRA.png,NL
+HW,Fly Erbil,,NWL,images/airlines/NWL.png,CA
+HX,Hong Kong Airlines,,CRK,images/airlines/CRK.png,
+HY,Uzbekistan Airways,,UZB,images/airlines/UZB.png,UZ
+I2,Iberia Express,,IBS,images/airlines/IBS.png,ES
+IA,Iraqi Airways,,IAW,images/airlines/IAW.png,IQ
+IB,Iberia Airlines,,IBE,images/airlines/IBE.png,ES
+IC,Indian Airlines,,IAC,images/airlines/IAC.png,IN
+IE,Solomon Airlines,,SOL,images/airlines/SOL.png,SB
+IG,Air Italy,,ISS,images/airlines/ISS.png,IT
+IJ,Spring Airlines Japan,,SJO,images/airlines/SJO.png,JP
+IK,Ikar,,LKN,images/airlines/LKN.png,LK
+IM,Menajet,,MNJ,images/airlines/MNJ.png,LB
+IR,Iran Air,هواپیمایی ایران ایر,IRA,images/airlines/IRA.png,IR
+IRZ,Saha,هواپیمایی ساها,IRZ,images/airlines/IRZ.png,IR
+IS,Sepehran Airlines,هواپیمایی سپهران,SHI,images/airlines/SHI.png,
+IT,Tigerair Taiwan,,KFR,images/airlines/KFR.png,IN
+IW,AOM French Airlines,,WON,images/airlines/WON.png,ID
+IX,Air India Express,,AXB,images/airlines/AXB.png,IN
+IY,Yemenia,,IYE,images/airlines/IYE.png,YE
+IZ,Arkia Israel Airlines,,AIZ,images/airlines/AIZ.png,IL
+J2,Azerbaijan Airlines,,AHY,images/airlines/AHY.png,AZ
+J3,Northwestern Air,,PLR,images/airlines/PLR.png,CA
+J6,AVCOM,,AOC,images/airlines/AOC.png,RU
+J8,Berjaya Air,,BVT,images/airlines/BVT.png,MY
+J9,Jazeera Airways,,JZR,images/airlines/JZR.png,KW
+JA,B&H Airlines,,BON,images/airlines/BON.png,BA
+JB,Helijet,,JBA,images/airlines/JBA.png,CA
+JC,JAL Express,,JEX,images/airlines/JEX.png,JP
+JD,Beijing Airlines,,JAS,images/airlines/JAS.png,JP
+JE,Mango,,MNO,images/airlines/MNO.png,ZA
+JI,Meraj Air,,MDW,images/airlines/MDW.png,US
+JJ,Latam Airlines Brasil,,TAM,images/airlines/TAM.png,BR
+JK,Spanair,,JKK,images/airlines/JKK.png,ES
+JL,Japan Airlines,,JAL,images/airlines/JAL.png,JP
+JM,Air Jamaica,,AJM,images/airlines/AJM.png,JM
+JP,Adria Airways,,ADR,images/airlines/ADR.png,SI
+JQ,Jetstar Airways,,JST,images/airlines/JST.png,AU
+JR,Aero California,,JOY,images/airlines/JOY.png,CN
+JS,Air Koryo,,KOR,images/airlines/KOR.png,
+JT,Lion Mentari Airlines,,LNI,images/airlines/LNI.png,ID
+JU,Air Serbia,,ASL,images/airlines/ASL.png,RS
+JV,Bearskin Lake Air Service,,BLS,images/airlines/BLS.png,CA
+JZ,Jatayu Gelang Sejahtera,,SKX,images/airlines/SKX.png,SE
+K2,Eurolot,,ELO,images/airlines/ELO.png,PL
+K4,Kalitta Air,,CKS,images/airlines/CKS.png,US
+K5,SeaPort Airlines,,SQH,images/airlines/SQH.png,US
+KA,Dragonair,,HDA,images/airlines/HDA.png,
+KB,Druk Air,,DRK,images/airlines/DRK.png,BT
+KC,Air Astana,,KZR,images/airlines/KZR.png,KZ
+KE,Korean Air,,KAL,images/airlines/KAL.png,
+KF,Blue1,,BLF,images/airlines/BLF.png,FI
+KH,Aloha Air Cargo,,KHK,images/airlines/KHK.png,UA
+KIS,Kish Air,هواپیمایی کیش,KIS,images/airlines/KIS.png,DE
+KJ,Air Incheon,,LAJ,images/airlines/LAJ.png,GB
+KK,Atlas Global,,KKK,images/airlines/KKK.png,TR
+KL,KLM,,KLM,images/airlines/KLM.png,NL
+KM,Air Malta,,AMC,images/airlines/AMC.png,MT
+KO,Alaska Central Express,,AER,images/airlines/AER.png,US
+KQ,Kenya Airways,,KQA,images/airlines/KQA.png,KE
+KS,Air Connect,,PEN,images/airlines/PEN.png,US
+KU,Kuwait Airways,,KAC,images/airlines/KAC.png,KW
+KX,Cayman Airways,,CAY,images/airlines/CAY.png,KY
+L2,Lynden Air Cargo,,LYC,images/airlines/LYC.png,US
+L5,Atlantique Air Assistance,,LTR,images/airlines/LTR.png,NO
+L6,Tbilaviamsheni,,MAI,images/airlines/MAI.png,MR
+LA,Latam Airlines Group,,LAN,images/airlines/LAN.png,CL
+LC,Equatorial Congo Airline,,VLO,images/airlines/VLO.png,BR
+LD,Air Hong Kong,,TUY,images/airlines/TUY.png,VE
+LG,Luxair,,LGL,images/airlines/LGL.png,LU
+LH,Lufthansa,,GEC,images/airlines/GEC.png,DE
+LI,Leeward Islands Air Transport,,LIA,images/airlines/LIA.png,AG
+LJ,Sierra National Airlines,,JNA,images/airlines/JNA.png,KR
+LK,Kyrgyz Airlines,,LXR,images/airlines/LXR.png,PT
+LN,Libyan Arab Airlines,,LAA,images/airlines/LAA.png,LY
+LO,LOT Polish Airlines,,LOT,images/airlines/LOT.png,PL
+LP,LAN Peru,,LPE,images/airlines/LPE.png,PE
+LR,LACSA,,LRC,images/airlines/LRC.png,CR
+LS,Jet2.com,,EXS,images/airlines/EXS.png,GB
+LT,Air Lituanica,,LTU,images/airlines/LTU.png,LT
+LU,Latam Airlines Chile,,LXP,images/airlines/LXP.png,CL
+LV,Albanian Airlines,,LBC,images/airlines/LBC.png,AL
+LX,Swiss International Air Lines,,SWR,images/airlines/SWR.png,CH
+LY,El Al Israel Airlines,,ELY,images/airlines/ELY.png,IL
+M0,Aero Mongolia,,MNG,images/airlines/MNG.png,MN
+M3,North Flying,,NFA,images/airlines/NFA.png,DK
+M5,Kenmore Air,,KEN,images/airlines/KEN.png,US
+M6,Amerijet International,,AJT,images/airlines/AJT.png,US
+M8,Mekong Airlines,,TNU,images/airlines/TNU.png,ID
+M9,Motor Sich,,MSI,images/airlines/MSI.png,UA
+MA,Malév Hungarian Airlines,,MAH,images/airlines/MAH.png,HU
+MB,MNG Airlines,,MNB,images/airlines/MNB.png,TR
+MC,Air Mobility Command,,RCH,images/airlines/RCH.png,US
+MD,Air Madagascar,,MDG,images/airlines/MDG.png,MG
+ME,Middle East Airlines,,MEA,images/airlines/MEA.png,LB
+MF,Xiamen Airlines,,CXA,images/airlines/CXA.png,CN
+MH,Malaysia Airlines,,MAS,images/airlines/MAS.png,MY
+MI,SilkAir,,SLK,images/airlines/SLK.png,SG
+MJ,Myway Airlines,,LPR,images/airlines/LPR.png,AR
+MK,Air Mauritius,,MAU,images/airlines/MAU.png,MU
+ML,Air Mediterranee,,MAV,images/airlines/MAV.png,MV
+MN,Kulula,,CAW,images/airlines/CAW.png,ZA
+MO,Calm Air,,CAV,images/airlines/CAV.png,CA
+MP,Martinair,,MPH,images/airlines/MPH.png,NL
+MQ,American Eagle Airlines,,EGF,images/airlines/EGF.png,US
+MR,Air Mauritanie,,OME,images/airlines/OME.png,DE
+MS,Egyptair,,MSR,images/airlines/MSR.png,EG
+MT,Thomas Cook Airlines,,TCX,images/airlines/TCX.png,GB
+MU,China Eastern Airlines,,CES,images/airlines/CES.png,CN
+MW,Mokulele Airlines,,MYD,images/airlines/MYD.png,BZ
+MX,Breeze Airways,,MXA,images/airlines/MXA.png,MX
+MY,Maya Island Air,,MWA,images/airlines/MWA.png,EG
+MZ,Amakusa Airlines,,MNA,images/airlines/MNA.png,ID
+N2,Kabo Air,,QNK,images/airlines/QNK.png,NG
+N3,Omskavia Airline,,OMS,images/airlines/OMS.png,RU
+N8,National Airlines,,NCR,images/airlines/NCR.png,US
+NC,National Jet Systems,,NAC,images/airlines/NAC.png,US
+NE,SkyEurope,,ESK,images/airlines/ESK.png,SK
+NF,Air Vanuatu,,AVN,images/airlines/AVN.png,VU
+NG,Lauda Air,,LDA,images/airlines/LDA.png,AT
+NH,All Nippon Airways,,ANA,images/airlines/ANA.png,JP
+NI,Portugalia,,PGA,images/airlines/PGA.png,PT
+NK,Spirit Airlines,,NKS,images/airlines/NKS.png,US
+NL,Shaheen Air International,,SAI,images/airlines/SAI.png,PK
+NM,Air Madrid,,NZM,images/airlines/NZM.png,NZ
+NN,VIM Airlines,,MOV,images/airlines/MOV.png,RU
+NP,Nile Air,,NIA,images/airlines/NIA.png,EG
+NQ,Air Japan,,AJX,images/airlines/AJX.png,JP
+NT,Binter Canarias,,IBB,images/airlines/IBB.png,ES
+NU,Japan Transocean Air,,JTA,images/airlines/JTA.png,JP
+NV,Karun Airline,,ALS,images/airlines/ALS.png,JP
+NW,Northwest Airlines,,NWA,images/airlines/NWA.png,US
+NX,Air Macau,,AMU,images/airlines/AMU.png,MO
+NY,Air Iceland,,FXI,images/airlines/FXI.png,IS
+NZ,Air New Zealand,,ANZ,images/airlines/ANZ.png,NZ
+O6,Avianca Brazil,,ONE,images/airlines/ONE.png,BR
+O7,Ozjet Airlines,,OZJ,images/airlines/OZJ.png,AU
+O8,Oasis Hong Kong Airlines,,OHK,images/airlines/OHK.png,HK
+OA,Olympic Air,,OAL,images/airlines/OAL.png,GR
+OD,Malindo Airways,,MXD,images/airlines/MXD.png,MY
+OH,PSA Airlines,,COM,images/airlines/COM.png,US
+OJ,Fly Jamaica Airways,,OLA,images/airlines/OLA.png,NG
+OK,Czech Airlines,,CSA,images/airlines/CSA.png,CZ
+OM,MIAT Mongolian Airlines,,MGL,images/airlines/MGL.png,MN
+ON,Our Airline,,RON,images/airlines/RON.png,NR
+OO,SkyWest Airlines,,SKW,images/airlines/SKW.png,US
+OP,Chalk's International Airlines,,PPL,images/airlines/PPL.png,IN
+OQ,Chongqing Airlines,,CQN,images/airlines/CQN.png,CN
+OR,Arkefly,,TFL,images/airlines/TFL.png,NL
+OS,Austrian Airlines,,AUA,images/airlines/AUA.png,AT
+OT,Aeropelican Air Services,,PEL,images/airlines/PEL.png,AU
+OU,Croatia Airlines,,CTN,images/airlines/CTN.png,HR
+OV,Salam Air,,ELL,images/airlines/ELL.png,EE
+OX,Orient Thai Airlines,,OEA,images/airlines/OEA.png,TH
+OY,Andes Líneas Aéreas,,OAE,images/airlines/OAE.png,US
+P5,Wingo,,RPB,images/airlines/RPB.png,CO
+PC,Pegasus Airlines,,PGT,images/airlines/PGT.png,TR
+PD,Porter Airlines,,POE,images/airlines/POE.png,CA
+PE,People's,,AEL,images/airlines/AEL.png,IT
+PG,Bangkok Airways,,BKP,images/airlines/BKP.png,TH
+PH,Polynesian Airlines,,PAO,images/airlines/PAO.png,WS
+PJ,Air Saint Pierre,,SPM,images/airlines/SPM.png,FR
+PK,Pakistan International Airlines,,PIA,images/airlines/PIA.png,PK
+PL,Southern Air Charter,,ASE,images/airlines/ASE.png,RU
+PM,Tropic Air,,TOS,images/airlines/TOS.png,BZ
+PN,China West Air,,CHB,images/airlines/CHB.png,CN
+PR,Philippine Airlines,,PAL,images/airlines/PAL.png,PH
+PRS,Pars Air,هواپیمایی پارس,PRS,images/airlines/PRS.png,
+PS,Ukraine International,,AUI,images/airlines/AUI.png,UA
+PU,PLUNA,,PUA,images/airlines/PUA.png,UY
+PV,St Barth Commuter,,PNR,images/airlines/PNR.png,ES
+PW,Precision Air,,PRF,images/airlines/PRF.png,TZ
+PX,Air Niugini,,ANG,images/airlines/ANG.png,PG
+PY,Surinam Airways,,SLM,images/airlines/SLM.png,SR
+PYA,Pouya Air,هواپیمایی پویا,PYA,images/airlines/PYA.png,IR
+PZ,Latam Airlines Paraguay,,LAP,images/airlines/LAP.png,PY
+Q5,40-Mile Air,,MLA,images/airlines/MLA.png,US
+Q6,Aero Condor Peru,,CDP,images/airlines/CDP.png,PE
+Q8,Pacific East Asia Cargo Airlines,,PEC,images/airlines/PEC.png,PH
+Q9,Green Africa Airways,,NAK,images/airlines/NAK.png,NE
+QE,Crossair Europe,,ECC,images/airlines/ECC.png,CH
+QF,Qantas,,QFA,images/airlines/QFA.png,AU
+QH,Bamboo Airways,,LYN,images/airlines/LYN.png,
+QI,Cimber Sterling,,CIM,images/airlines/CIM.png,DK
+QK,Air Canada Jazz,,JZA,images/airlines/JZA.png,CA
+QM,Air Malawi,,AML,images/airlines/AML.png,MW
+QO,Aeromexpress,,OGN,images/airlines/OGN.png,NZ
+QQ,Alliance Airlines,,ROA,images/airlines/ROA.png,US
+QR,Qatar Airways,,QTR,images/airlines/QTR.png,QA
+QS,Smartwings,,TVS,images/airlines/TVS.png,CZ
+QT,TAMPA,,TPA,images/airlines/TPA.png,CO
+QV,Lao Airlines,,LAO,images/airlines/LAO.png,
+QX,Horizon Air,,QXE,images/airlines/QXE.png,US
+QZ,PT Indonesia AirAsia,,AWQ,images/airlines/AWQ.png,ID
+R2,Orenburg Airlines,,ORB,images/airlines/ORB.png,RU
+R3,Aircompany Yakutia,,SYL,images/airlines/SYL.png,RU
+R5,Jordan Aviation,,MAC,images/airlines/MAC.png,MT
+R7,Aserca Airlines,,OCA,images/airlines/OCA.png,VE
+RA,Nepal Airlines,,RNA,images/airlines/RNA.png,NP
+RB,Syrian Arab Airlines,,SYR,images/airlines/SYR.png,
+RC,Atlantic Airways,,FLI,images/airlines/FLI.png,
+RD,Ryan International Airlines,,RYN,images/airlines/RYN.png,US
+RE,Stobart Air,,REA,images/airlines/REA.png,IE
+RF,Florida West International Airways,,FWL,images/airlines/FWL.png,US
+RH,Republic Express Airlines,,RPH,images/airlines/RPH.png,ID
+RI,Mandala Airlines,,MDL,images/airlines/MDL.png,ID
+RJ,Royal Jordanian,,RJA,images/airlines/RJA.png,JO
+RO,Tarom,,ROT,images/airlines/ROT.png,RO
+RP,Chautauqua Airlines,,CHQ,images/airlines/CHQ.png,US
+RQ,Kam Air,,KMF,images/airlines/KMF.png,AF
+RS,Air Seoul,,SKV,images/airlines/SKV.png,CA
+RV,Air Canada Rouge,هواپیمایی کاسپین,CPN,images/airlines/CPN.png,IR
+RW,Republic Airlines,,RPA,images/airlines/RPA.png,US
+RY,Jiangxi Air,,RAY,images/airlines/RAY.png,CA
+S0,Slok Air Gambia,,SAL,images/airlines/SAL.png,US
+S3,Santa Barbara Airlines,,BBR,images/airlines/BBR.png,VE
+S4,SATA International,,RZO,images/airlines/RZO.png,PT
+S7,Siberia,,SBI,images/airlines/SBI.png,RU
+SA,South African Airways,,SAA,images/airlines/SAA.png,ZA
+SB,Air Caledonie International,,ACI,images/airlines/ACI.png,FR
+SBT,Taftan Air,تفتان ایر,SBT,images/airlines/SBT.png,IR
+SC,Shandong Airlines,,CDG,images/airlines/CDG.png,CN
+SD,Sudan Airways,,SUD,images/airlines/SUD.png,SD
+SE,XL Airways France,,SEU,images/airlines/SEU.png,FR
+SG,Spicejet,,SEJ,images/airlines/SEJ.png,IN
+SH,Fly Me Sweden,,SHA,images/airlines/SHA.png,AU
+SHI,Sepehran,هواپیمایی سپهران,SHI,images/airlines/SHI.png,
+SJ,Sriwijaya Air,,SJY,images/airlines/SJY.png,ID
+SJT,Asa Jet Airlines,هواپیمایی آسا جت,SJT,images/airlines/SJT.png,CH
+SK,Scandinavian Airlines,,SAS,images/airlines/SAS.png,SE
+SN,Brussels Airlines,,DAT,images/airlines/DAT.png,BE
+SP,SATA Air Acores,,SAT,images/airlines/SAT.png,PT
+SQ,Singapore Airlines,,SQC,images/airlines/SQC.png,SG
+SR,Sundair,,SWR,images/airlines/SWR.png,CH
+SS,Corsairfly,,CRL,images/airlines/CRL.png,FR
+ST,Germania,,GMI,images/airlines/GMI.png,DE
+SU,Aeroflot Airlines,,AFL,images/airlines/AFL.png,RU
+SV,Saudia,,SVA,images/airlines/SVA.png,SA
+SW,Air Namibia,,NMB,images/airlines/NMB.png,
+SY,Sun Country Airlines,,SCX,images/airlines/SCX.png,US
+T3,Eastern Airways,,EZE,images/airlines/EZE.png,GB
+T5,Turkmenistan Airlines,,TUA,images/airlines/TUA.png,TM
+T7,Twin Jet,,TJT,images/airlines/TJT.png,FR
+TA,Taca International Airline,,TAT,images/airlines/TAT.png,CR
+TB,Jetairfly,هواپیمایی آتا,TBZ,images/airlines/TBZ.png,BR
+TC,Air Tanzania,,ATC,images/airlines/ATC.png,TZ
+TD,Atlantis European Airways,,TLP,images/airlines/TLP.png,
+TE,Sky Taxi,,LIL,images/airlines/LIL.png,LT
+TF,Braathens Regional Aviation,,SCW,images/airlines/SCW.png,SE
+TG,Thai Airways International,,THA,images/airlines/THA.png,TH
+TH,Transmile Air Services,,THS,images/airlines/THS.png,BR
+TJ,Tradewind Aviation,,TJA,images/airlines/TJA.png,US
+TK,Turkish Airlines,,THY,images/airlines/THY.png,TR
+TL,Airnorth,,TMA,images/airlines/TMA.png,LB
+TN,Air Tahiti Nui,,THT,images/airlines/THT.png,FR
+TO,Transavia France,,TVF,images/airlines/TVF.png,FR
+TP,TAP Portugal,,TAP,images/airlines/TAP.png,PT
+TR,Scoot/TigerAir Singapore,,TGW,images/airlines/TGW.png,AU
+TS,Air Transat,,TSC,images/airlines/TSC.png,CA
+TT,Tiger Airways Australia,,TGW,images/airlines/TGW.png,AU
+TU,Tunisair,,TAR,images/airlines/TAR.png,TN
+TUL,Tulpar Air,,TUL,images/airlines/TUL.png,RU
+TV,Virgin Express,,VEX,images/airlines/VEX.png,BE
+TW,TWAY AIR,,TWB,images/airlines/TWB.png,KR
+TX,Air Caraibes,,FWI,images/airlines/FWI.png,FR
+TY,Air Caledonie,,IWD,images/airlines/IWD.png,ES
+TZ,Scoot,,SCO,images/airlines/SCO.png,SG
+U3,Avies,,AIA,images/airlines/AIA.png,EE
+U4,PMTair,,PMT,images/airlines/PMT.png,KH
+U5,USA3000 Airlines,,GWY,images/airlines/GWY.png,US
+U6,Ural Airlines,,SVR,images/airlines/SVR.png,RU
+U7,Air Uganda,,JUS,images/airlines/JUS.png,US
+U8,Armavia,,RNV,images/airlines/RNV.png,AM
+UA,United Airlines,,UAL,images/airlines/UAL.png,US
+UB,Myanmar National Airlines,,UBA,images/airlines/UBA.png,MM
+UD,Hex'Air,,HER,images/airlines/HER.png,FR
+UF,UM Airlines,,UKM,images/airlines/UKM.png,UA
+UG,Tunisair Express,,TUI,images/airlines/TUI.png,TN
+UI,Super Air Jet,,ECA,images/airlines/ECA.png,CY
+UJ,Almasria Universal Airlines,,LMU,images/airlines/LMU.png,EG
+UK,Vistara,,VTI,images/airlines/VTI.png,IN
+UL,SriLankan Airlines,,ALK,images/airlines/ALK.png,LK
+UM,Air Zimbabwe,,AZW,images/airlines/AZW.png,ZW
+UN,Transaero Airlines,,TSO,images/airlines/TSO.png,RU
+UO,Hong Kong Express Airways,,HKE,images/airlines/HKE.png,
+UP,Bahamasair,,BHS,images/airlines/BHS.png,BS
+US,US Airways,,USA,images/airlines/USA.png,US
+UT,UTair Aviation,,UTA,images/airlines/UTA.png,RU
+UU,Air Austral,,REU,images/airlines/REU.png,FR
+UX,Air Europa,,AEA,images/airlines/AEA.png,ES
+UZ,El-Buraq Air Transport,,BRQ,images/airlines/BRQ.png,LY
+V0,Conviasa,,VCV,images/airlines/VCV.png,VE
+V2,Vision Airlines,,RBY,images/airlines/RBY.png,US
+V3,Carpatair,,KRP,images/airlines/KRP.png,RO
+V7,Volotea,,VOE,images/airlines/VOE.png,ES
+V8,Iliamna Air,,VAS,images/airlines/VAS.png,
+VA,Virgin Australia,,VOZ,images/airlines/VOZ.png,AU
+VD,Hennan Airlines,,BBB,images/airlines/BBB.png,SE
+VF,Valuair,,VLU,images/airlines/VLU.png,SG
+VG,VLM Airlines,,VLM,images/airlines/VLM.png,BE
+VI,Volga-Dnepr Airlines,,VDA,images/airlines/VDA.png,RU
+VJ,Vietjet Aviation,,RAC,images/airlines/RAC.png,KH
+VL,Air VIA,,VIM,images/airlines/VIM.png,BG
+VM,Max Air Limited,,VOA,images/airlines/VOA.png,BG
+VN,Vietnam Airlines,,HVN,images/airlines/HVN.png,VN
+VO,Tyrolean Airways,,TYR,images/airlines/TYR.png,
+VQ,Novoair,,VKH,images/airlines/VKH.png,GR
+VR,Transportes Aereos de Cabo Verde,,TCV,images/airlines/TCV.png,PT
+VRH,Varesh,هواپیمایی وارش,VRH,images/airlines/VRH.png,
+VS,Virgin Atlantic Airways,,VIR,images/airlines/VIR.png,GB
+VT,Air Tahiti,,VTA,images/airlines/VTA.png,PF
+VU,Air Ivoire,,VUN,images/airlines/VUN.png,
+VV,Aerosvit Airlines,,AEW,images/airlines/AEW.png,UA
+VW,Aeromar,,TAO,images/airlines/TAO.png,MX
+VX,Virgin America,,VRD,images/airlines/VRD.png,US
+VY,Vueling Airlines,,VLG,images/airlines/VLG.png,ES
+VZ,Thai Vietjat Air,,MYT,images/airlines/MYT.png,GB
+W5,Mahan Air,هواپیمایی ماهان,IRM,images/airlines/IRM.png,IR
+W6,Wizz Air,,WZZ,images/airlines/WZZ.png,HU
+W8,Cargojet Airways,,CJT,images/airlines/CJT.png,CA
+W9,Wizz Air UK,,SGR,images/airlines/SGR.png,US
+WA,KLM Cityhopper,,WAL,images/airlines/WAL.png,CA
+WB,Rwandair Express,,RWD,images/airlines/RWD.png,RW
+WC,Islena De Inversiones,,ISV,images/airlines/ISV.png,HN
+WD,Amsterdam Airlines,,AAN,images/airlines/AAN.png,NL
+WF,Widerøe,,WIF,images/airlines/WIF.png,NO
+WJ,Labrador Airways,,WEB,images/airlines/WEB.png,BR
+WK,Edelweiss Air,,EDW,images/airlines/EDW.png,CH
+WN,Southwest Airlines,,SWA,images/airlines/SWA.png,US
+WO,Swoop Inc,,WOA,images/airlines/WOA.png,US
+WP,Island Air,,MKU,images/airlines/MKU.png,US
+WR,WestJet Encore,,WEN,images/airlines/WEN.png,CA
+WS,WestJet,,WJA,images/airlines/WJA.png,CA
+WV,Swe Fly,,SWV,images/airlines/SWV.png,SE
+WW,WOW Air,,BMI,images/airlines/BMI.png,GB
+WX,CityJet,,BCY,images/airlines/BCY.png,IE
+WY,Oman Air,,OMA,images/airlines/OMA.png,OM
+WZ,Red Wings Airline,,RWZ,images/airlines/RWZ.png,RU
+XE,JetSuite Air,,BTA,images/airlines/BTA.png,US
+XF,Vladivostok Air,,VLK,images/airlines/VLK.png,RU
+XJ,Thai AirAsia,,MES,images/airlines/MES.png,US
+XK,Corse Méditerranée,,CCM,images/airlines/CCM.png,FR
+XL,Latam Airlines Ecuador,,LNE,images/airlines/LNE.png,EC
+XM,J-Air,,SMX,images/airlines/SMX.png,IT
+XQ,SunExpress,,SXS,images/airlines/SXS.png,TR
+XS,SITA,,TXP,images/airlines/TXP.png,US
+XT,PT Indonesia Airasia Extra,,AXL,images/airlines/AXL.png,NL
+XW,Nokscoot Airlines,,SXR,images/airlines/SXR.png,RU
+XY,Flynas,,KNE,images/airlines/KNE.png,SA
+Y4,Volaris,,VOI,images/airlines/VOI.png,MX
+Y5,Golden Myanmar Airlines,,AWA,images/airlines/AWA.png,KZ
+YE,Yan Air,,YEL,images/airlines/YEL.png,US
+YL,Yamal Airlines,,LLM,images/airlines/LLM.png,RU
+YM,Montenegro Airlines,,MGX,images/airlines/MGX.png,ME
+YS,Régional Compagnie Aérienne Européenne,,RAE,images/airlines/RAE.png,FR
+YV,Mesa Airlines,,ASH,images/airlines/ASH.png,US
+YW,Air Nostrum,,ANE,images/airlines/ANE.png,ES
+YX,Midwest Airlines,,MEP,images/airlines/MEP.png,US
+Z3,Avient Aviation,,SMJ,images/airlines/SMJ.png,ZW
+Z8,Línea Aérea Amaszonas,,AZN,images/airlines/AZN.png,BO
+ZA,Sky Angkor Airlines,,SUW,images/airlines/SUW.png,RU
+ZB,Air Albania,,MON,images/airlines/MON.png,GB
+ZE,Eastar Jet,,ESR,images/airlines/ESR.png,KR
+ZH,Shenzhen Airlines,,CSZ,images/airlines/CSZ.png,CN
+ZI,Aigle Azur,,AAF,images/airlines/AAF.png,FR
+ZK,Great Lakes Airlines,,GLA,images/airlines/GLA.png,US
+ZL,Regional Express,,RXA,images/airlines/RXA.png,AU
+ZS,Kazaviaspas,,SMY,images/airlines/SMY.png,SA
+ZV,Zagros,هواپیمایی زاگرس,IZG,images/airlines/IZG.png,IR
+ZW,Air Wisconsin,,AWI,images/airlines/AWI.png,US
+ZY,Sky Airlines,,ADE,images/airlines/ADE.png,AL
