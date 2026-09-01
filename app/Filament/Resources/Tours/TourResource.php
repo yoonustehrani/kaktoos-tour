@@ -96,14 +96,4 @@ class TourResource extends Resource
             'edit' => EditTour::route('/{record}/edit'),
         ];
     }
-
-
-    #[Override]
-    public static function getUrl(?string $name = null, array $parameters = [], bool $isAbsolute = true, ?string $panel = null, ?Model $tenant = null, bool $shouldGuessMissingParameters = false, ?string $configuration = null): string
-    {
-        if ($name == 'create') {
-            return route('tours.create');
-        }
-        return parent::getUrl($name, $parameters, $isAbsolute, $panel, $tenant);
-    }
 }

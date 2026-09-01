@@ -10,7 +10,7 @@ enum HotelGrade: string
     use EnumHelpers;
 
     #[TitleFa('نامشخص')]
-    case ONE_STAR = 'XX';
+    case UNKNOWN = 'XX';
 
     #[TitleFa('1 ستاره')]
     case ONE_STAR = '1S';
