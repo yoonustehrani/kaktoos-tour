@@ -24,7 +24,7 @@ class DestinationSearchController extends Controller
             $request->limit ?? 5
         )
         ->withCount('tours');
-        
+
         if ($request->query('country_code')) {
             $query->from($request->query('country_code'));
         }

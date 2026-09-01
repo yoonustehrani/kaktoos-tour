@@ -2,6 +2,7 @@
 
 namespace App\Jobs;
 
+use Throwable;
 use App\Enums\Currency;
 use App\Models\CurrencyExchangeRate;
 use Exception;
@@ -47,7 +48,7 @@ class UpdateCurrencyExchangeRates implements ShouldQueue
                     );
                 }
             }
-        } catch (\Throwable $th) {
+        } catch (Throwable $th) {
             throw $th;
         }
     }

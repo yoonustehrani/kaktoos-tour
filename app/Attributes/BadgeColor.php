@@ -2,7 +2,9 @@
 
 namespace App\Attributes;
 
-#[\Attribute]
+use Attribute;
+
+#[Attribute]
 class BadgeColor {
     public function __construct(public string $value) { }
 } 

@@ -22,7 +22,7 @@ class TourSearchController extends Controller
     public function __invoke(TourSearchRequest $request)
     {
         /**
-         * @var \Illuminate\Database\Eloquent\Builder
+         * @var Builder
          */
         $query = Tour::active()->select('tours.*');
 

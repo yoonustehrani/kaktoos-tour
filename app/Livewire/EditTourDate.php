@@ -27,7 +27,7 @@ class EditTourDate extends Component
             $destination = isset($this->tour->destinations[$i]) ? $this->tour->destinations[$i]->except('pivot') : $this->tour->origin;
             $data = $this->journey_form->getRawInitialData();
             $origin = $i == 0 ? $this->tour->origin : $this->tour->destinations[$i - 1]->except('pivot');
-            
+
             $data->put('origin_location', $origin);
             $data->put('destination_location', $destination);
             $this->journeys->push($data);

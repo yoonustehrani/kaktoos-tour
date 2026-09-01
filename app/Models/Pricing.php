@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use Database\Factories\PricingFactory;
 use App\Enums\Currency;
 use App\Enums\RoomServiceType;
 use App\Enums\RoomType;
@@ -10,7 +11,7 @@ use Illuminate\Database\Eloquent\Model;
 
 class Pricing extends Model
 {
-    /** @use HasFactory<\Database\Factories\PricingFactory> */
+    /** @use HasFactory<PricingFactory> */
     use HasFactory;
 
     protected static function booted()

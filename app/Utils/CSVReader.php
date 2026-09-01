@@ -2,6 +2,7 @@
 
 namespace App\Utils;
 
+use Throwable;
 use Exception;
 
 if (! function_exists('quote_str')) {
@@ -72,7 +73,7 @@ class CSVReader
                 $row++;
             }
             fclose($this->stream);
-        } catch (\Throwable $th) {
+        } catch (Throwable $th) {
             fclose($this->stream);
         }
         return $this;

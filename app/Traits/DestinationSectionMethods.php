@@ -2,6 +2,7 @@
 
 namespace App\Traits;
 
+use Throwable;
 use App\Livewire\Forms\DestinationForm;
 use App\Models\Location;
 use App\Models\TourDestination;
@@ -32,7 +33,7 @@ trait DestinationSectionMethods
         try {
             $this->tour_form->tour->destinations()->detach($id);
             $this->destinations = $this->destinations->filter(fn($x) => $x['id'] !== intval($id));
-        } catch (\Throwable $th) {
+        } catch (Throwable $th) {
             throw $th;
         }
     }

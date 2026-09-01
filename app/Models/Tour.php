@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use Database\Factories\TourFactory;
 use App\Enums\TourPaymentType;
 use App\Enums\TourStatus;
 use App\Enums\TourType;
@@ -13,7 +14,7 @@ use Illuminate\Database\Eloquent\Model;
 
 class Tour extends Model
 {
-    /** @use HasFactory<\Database\Factories\TourFactory> */
+    /** @use HasFactory<TourFactory> */
     use HasUniqueSlug, HasMetaProperty, HasFactory, HasUuids;
 
     protected $fillable = ['title', 'number_of_nights', 'slug', 'status', 'type', 'payment_type'];

@@ -2,6 +2,7 @@
 
 namespace App\Livewire;
 
+use Throwable;
 use App\Enums\TourPaymentType;
 use App\Livewire\Forms\DestinationForm;
 use App\Livewire\Forms\TourForm;
@@ -109,7 +110,7 @@ class CreateTour extends Component
                 $this->form->reset();
                 $this->step = 1;
                 $this->redirectAction(EditTour::class, $params, navigate: true);
-            } catch (\Throwable $th) {
+            } catch (Throwable $th) {
                 DB::rollBack();
                 Log::error($th);
                 unset($this->form->tour);

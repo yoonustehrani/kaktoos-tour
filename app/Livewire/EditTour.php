@@ -2,6 +2,7 @@
 
 namespace App\Livewire;
 
+use Throwable;
 use App\Livewire\Forms\TourDateForm;
 use App\Livewire\Forms\TourForm;
 use App\Models\Tour;
@@ -75,7 +76,7 @@ class EditTour extends Component
             $this->dates->push($date);
             $this->date_form->reset();
             swal('تاریخ تور با موفقیت افزوده شد.');
-        } catch (\Throwable $th) {
+        } catch (Throwable $th) {
             Log::error($th);
             swal('خطا', 'error');
         }
@@ -132,7 +133,7 @@ class EditTour extends Component
             $this->tour_form->save();
             swal(__('Edited successfully.'));
             $this->redirectRoute('tours.edit', ['tour' => $this->tour_form->tour->id]);
-        } catch (\Throwable $th) {
+        } catch (Throwable $th) {
             throw $th;
         }
     }
@@ -146,7 +147,7 @@ class EditTour extends Component
             $this->tour_form->save();
             swal(__('Edited successfully.'));
             $this->redirectRoute('tours.edit', ['tour' => $this->tour_form->tour->id]);
-        } catch (\Throwable $th) {
+        } catch (Throwable $th) {
             throw $th;
         }
     }
@@ -160,7 +161,7 @@ class EditTour extends Component
             $this->tour_form->save();
             swal(__('Edited successfully.'));
             $this->redirectRoute('tours.edit', ['tour' => $this->tour_form->tour->id]);
-        } catch (\Throwable $th) {
+        } catch (Throwable $th) {
             throw $th;
         }
     }

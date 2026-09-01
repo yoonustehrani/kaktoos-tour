@@ -30,7 +30,7 @@ class JourneyForm extends Form
     {
         return [
             // 'order' => 'required|int|min:0',
-            'transportation_type' => ['required', Rule::enum(\App\Enums\TransportationType::class)],
+            'transportation_type' => ['required', Rule::enum(TransportationType::class)],
             'origin_location' => ['required'],
             'destination_location' => ['required'],
             'departure.type' => ['required', Rule::in([Airport::class, City::class])],
