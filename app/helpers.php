@@ -1,10 +1,13 @@
 <?php
 
 use App\Enums\Currencies;
+use App\Models\City;
 use Illuminate\Database\Query\Builder as QueryBuilder;
 use Illuminate\Database\Eloquent\Builder;
+use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Storage;
+use Morilog\Jalali\Jalalian;
 
 define('SPACE', ' ');
 define('COUNTRY_CODE_REGEX', '/^[A-Z]{2}$/');
@@ -85,5 +88,23 @@ if (! function_exists('get_file_url')) {
     function get_file_url(string $path)
     {
         return asset(Storage::url($path));
+    }
+}
+
+if (! function_exists('get_city_id')) {
+    function get_city_id(string $name)
+    {
+        static $cities = [];
+        if (! isset($cities[$name])) {
+            $cities[$name] = City::whereName($name)->first()?->id;
+        }
+        return $cities[$name];
+    }
+}
+
+if (! function_exists('jalali')) {
+    function jalali(Carbon $carbon)
+    {
+        return Jalalian::fromCarbon($carbon);
     }
 }

@@ -5,7 +5,7 @@
 </x-sidebar>
 <div class="w-auto h-full flex-grow bg-gray-100 duration-300">
     <div class="h-full max-h-full w-full overflow-y-auto gap-6 gap-y-8 place-content-start grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 p-8">
-        <div>
+        {{-- <div>
             <h4 class="font-bold text-xl pb-4 flex items-center gap-2"><i class="h-5 fi fi-rs-clock"></i> تاریخ و ساعت انتشار</h4>
             <div class="relative max-w-96 flex flex-row-reverse justify-end items-center gap-1">
                 <input type="date"
@@ -24,7 +24,7 @@
                     <span class="error">{{ $message }}</span>
                 </div>
             @enderror
-        </div>
+        </div> --}}
         <div>
             <h4 class="font-bold text-xl pb-4 flex items-center gap-2"><i class="h-5 fi fi-rs-link"></i> لینک یکتای صفحه</h4>
             <div class="relative max-w-96 flex flex-row-reverse items-center gap-1">

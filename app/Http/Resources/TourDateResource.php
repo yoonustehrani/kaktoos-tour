@@ -2,6 +2,7 @@
 
 namespace App\Http\Resources;
 
+use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\JsonResource;
 
@@ -14,12 +15,15 @@ class TourDateResource extends JsonResource
      */
     public function toArray(Request $request): array
     {
-        return [
-            ...parent::toArray($request),
-            'pricing_lists' => PricingListResource::collection($this->whenLoaded('pricing_lists'))
-        ];
-        // array_merge([
-        //     
-        // ], 
+        return array_merge(
+            parent::toArray($request),
+            [
+                'package_pricings' => 
+                    $this->pricings->groupBy('package_id')
+                        ->map(function(Collection $item) {
+                            return $item->toResourceCollection()->groupBy('room_type');
+                        })
+            ]
+        );
     }
 }

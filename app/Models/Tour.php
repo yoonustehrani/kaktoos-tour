@@ -3,37 +3,43 @@
 namespace App\Models;
 
 use App\Enums\TourPaymentType;
-use App\Models\Airline;
-use App\Traits\HasMetaAttribute;
-use Illuminate\Database\Eloquent\Builder;
-use Illuminate\Database\Eloquent\Concerns\HasUlids;
+use App\Enums\TourStatus;
+use App\Enums\TourType;
+use App\Traits\HasMetaProperty;
+use App\Traits\HasUniqueSlug;
+use Illuminate\Database\Eloquent\Concerns\HasUuids;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
-use Illuminate\Database\Eloquent\Relations\MorphToMany;
 
 class Tour extends Model
 {
     /** @use HasFactory<\Database\Factories\TourFactory> */
-    use HasFactory, HasUlids, HasMetaAttribute;
+    use HasUniqueSlug, HasMetaProperty, HasFactory, HasUuids;
 
-    protected $fillable = [
-        'title', 'slug', 'origin_id', 'number_of_nights',
-        'image_src', 'image_alt',
-        'airline_code',
-        'is_inbound', 'payment_type', 'origin_id',
-    ];
+    protected $fillable = ['title', 'number_of_nights', 'slug', 'status', 'type', 'payment_type'];
 
     protected function casts(): array
     {
         return [
-            'payment_type' => TourPaymentType::class,
-            'published_at' => 'datetime'
+            'type' => TourType::class,
+            'status' => TourStatus::class,
+            'payment_type' => TourPaymentType::class
         ];
     }
 
-    public function destinations()
+    public function travel_agency()
     {
-        return $this->hasMany(TourDestination::class);
+        return $this->belongsTo(TravelAgency::class);
+    }
+
+    public function departure_airline()
+    {
+        return $this->belongsTo(Airline::class);
+    }
+
+    public function return_airline()
+    {
+        return $this->belongsTo(Airline::class);
     }
 
     public function origin()
@@ -41,20 +47,11 @@ class Tour extends Model
         return $this->belongsTo(Location::class);
     }
 
-    /**
-     * Get all of the categories for the tour.
-     */
-    public function categories(): MorphToMany
+    public function destinations()
     {
-        return $this->morphToMany(Category::class, 'categorized', table: 'categorization');
-    }
-
-    /**
-     * Get all of the tags for the tour.
-     */
-    public function tags(): MorphToMany
-    {
-        return $this->morphToMany(Tag::class, 'tagged', table: 'tagging');
+        return $this->belongsToMany(Location::class, 'destinations')
+            // ->using(Destination::class)
+            ->withPivot(['number_of_nights', 'requires_visa', 'visa_preparation_days']);
     }
 
     public function dates()
@@ -62,23 +59,23 @@ class Tour extends Model
         return $this->hasMany(TourDate::class);
     }
 
-    public function pricing_lists()
+    public function active_dates()
     {
-        return $this->hasMany(PricingList::class);
+        return $this->dates()->active();
     }
+
+    public function image()
+    {
+        return $this->belongsTo(Image::class);
+    }
+
+    // public function isInstallmentsAvailable()
+    // {
+        
+    // }
 
     public function packages()
     {
-        return $this->hasMany(TourPackage::class);
-    }
-
-    public function airline()
-    {
-        return $this->belongsTo(Airline::class, 'airline_code');
-    }
-
-    public function scopeActive(Builder $query)
-    {
-        $query->whereActive(true);
+        return $this->hasMany(Package::class);
     }
 }

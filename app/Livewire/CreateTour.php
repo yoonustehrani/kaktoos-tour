@@ -5,8 +5,10 @@ namespace App\Livewire;
 use App\Enums\TourPaymentType;
 use App\Livewire\Forms\DestinationForm;
 use App\Livewire\Forms\TourForm;
+use App\Models\Image;
 use App\Models\Location;
 use App\Models\TourDestination;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Session as LaravelSession;
 use Illuminate\Validation\Rule;
@@ -63,7 +65,7 @@ class CreateTour extends Component
 
     #[On('airline-item-selected')]
     public function setAirlineCode($id) {
-        $this->form->airline_code = $id;
+        $this->form->airline_id = $id;
     }
 
     #[On('origin-item-selected')]
@@ -73,7 +75,7 @@ class CreateTour extends Component
 
     #[On('undo-airline-item-selected')]
     public function removeAirlineCode() {
-        $this->form->airline_code = null;
+        $this->form->airline_id = null;
     }
 
     #[On('undo-origin-item-selected')]
@@ -99,14 +101,18 @@ class CreateTour extends Component
         );
         if ($this->step === 2) {
             try {
+                DB::beginTransaction();
                 $this->form->save();
                 swal(__('Tour was created successfully.'));
                 $params = ['tour' => $this->form->tour->id, 'section' => 'destinations'];
+                DB::commit();
                 $this->form->reset();
                 $this->step = 1;
                 $this->redirectAction(EditTour::class, $params, navigate: true);
             } catch (\Throwable $th) {
+                DB::rollBack();
                 Log::error($th);
+                unset($this->form->tour);
                 swal(__('Tour was failed to be created.'), 'error');
                 $this->redirectRoute('tours.create', navigate: true);
             }

@@ -54,7 +54,7 @@
             <div class="flex items-center justify-between gap-3 text-gray-500">
                 <div class="grow flex items-center gap-2">
                     <livewire:airline-select 
-                        :selectedId="$tour_form->airline_code ?? null"
+                        :selectedId="$tour_form->airline_id ?? null"
                         placeholder="جستجوی ایرلاین ..."
                     />
                     <i class="h-5 fi fi-rs-plane"></i>
@@ -67,7 +67,7 @@
                     </span>
                 </div>
             </div>
-            @error('tour_form.airline_code')
+            @error('tour_form.airline_id')
             <div class="text-red-500">
                  <span class="error">{{ $message }}</span>
             </div>

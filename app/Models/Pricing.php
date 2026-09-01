@@ -2,9 +2,9 @@
 
 namespace App\Models;
 
-use App\Enums\Currencies;
-use App\Enums\TourRoomTypes;
-use Illuminate\Database\Eloquent\Builder;
+use App\Enums\Currency;
+use App\Enums\RoomServiceType;
+use App\Enums\RoomType;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 
@@ -12,29 +12,35 @@ class Pricing extends Model
 {
     /** @use HasFactory<\Database\Factories\PricingFactory> */
     use HasFactory;
-    // 
-    public $timestamps = false;
 
-    /**
-     * Get the attributes that should be cast.
-     *
-     * @return array<string, string>
-     */
-    protected function casts(): array
+    protected static function booted()
+    {
+        static::saving(function ($pricing) {
+            if ($pricing->currency !== Currency::IRT) {
+                $rate = CurrencyExchangeRate::where('currency', $pricing->currency)
+                    ->latest()
+                    ->value('rate_to_irt');
+
+                $pricing->price_in_irt = $rate
+                    ? $pricing->price * $rate
+                    : null;
+            } else {
+                $pricing->price_in_irt = $pricing->price;
+            }
+        });
+    }
+
+    public function casts()
     {
         return [
-            'currency' => Currencies::class,
-            'room_type' => TourRoomTypes::class
+            'currency' => Currency::class,
+            'room_type' => RoomType::class,
+            'room_service_type' => RoomServiceType::class
         ];
     }
 
-    public function scopeForAdult(Builder $query)
+    public function package()
     {
-        $query->whereIn('room_type', [TourRoomTypes::Single->value, TourRoomTypes::Double->value]);
-    }
-
-    public function scopeOnlyIRT(Builder $query)
-    {
-        $query->where('currency', Currencies::IRT->name);
+        return $this->belongsTo(Package::class);
     }
 }

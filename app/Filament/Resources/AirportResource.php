@@ -37,10 +37,14 @@ class AirportResource extends Resource
     {
         return $table
             ->columns([
-                Tables\Columns\TextColumn::make('code')->searchable()->label('IATA')->translateLabel(),
+                Tables\Columns\TextColumn::make('iata_code')->searchable()->label('IATA')->translateLabel(),
                 Tables\Columns\TextColumn::make('name')->searchable()->translateLabel(),
                 Tables\Columns\TextColumn::make('name_fa')->searchable()->translateLabel(),
                 Tables\Columns\IconColumn::make('is_international')->boolean()->translateLabel(),
+                Tables\Columns\ColumnGroup::make('city', [
+                    Tables\Columns\TextColumn::make('city.name')->searchable()->label(''),
+                    Tables\Columns\TextColumn::make('city.name_fa')->searchable()->label(''),
+                ])->label('City')->translateLabel(),
                 Tables\Columns\ColumnGroup::make('country', [
                     CoutryImage::make('country_code')->label(''),
                     Tables\Columns\TextColumn::make('country.name_fa')->label(''),

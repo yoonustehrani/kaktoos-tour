@@ -43,7 +43,7 @@ class TourSeeder extends Seeder
             $tour = Tour::factory(count: 1, state: [
                 'origin_id' => $origin_location,
                 'number_of_nights' => $days - 1,
-                'airline_code' => $airline,
+                'airline_id' => $airline,
                 'payment_type' => fake()->randomElement(TourPaymentType::cases()),
                 'is_inbound' => false
             ])->country($country)->state(function ($state) use($date) {

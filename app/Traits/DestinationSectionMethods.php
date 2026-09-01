@@ -30,7 +30,7 @@ trait DestinationSectionMethods
 
     public function removeDestination($id) {
         try {
-            TourDestination::whereId($id)->delete();
+            $this->tour_form->tour->destinations()->detach($id);
             $this->destinations = $this->destinations->filter(fn($x) => $x['id'] !== intval($id));
         } catch (\Throwable $th) {
             throw $th;

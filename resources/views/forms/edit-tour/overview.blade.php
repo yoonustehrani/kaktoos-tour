@@ -9,7 +9,7 @@
             <img class="size-24" src="{{ asset('icons/003-destination-2.svg') }}" height="100px" width="100px" alt="">
             <span class="text-3xl font-bold text-gray-700">مدیریت مقصد‌ها</span>
         </a>
-        <a wire:navigate href="{{ route('tours.edit', ['tour' => $tour_form->tour->id, 'section' => 'destinations']) }}" class="flex flex-col items-center justify-center gap-6 min-w-96 max-w-96 bg-white shadow-md rounded-xl border border-black/10 h-64">
+        <a wire:navigate href="{{ route('tours.edit', ['tour' => $tour_form->tour->id, 'section' => 'dates']) }}" class="flex flex-col items-center justify-center gap-6 min-w-96 max-w-96 bg-white shadow-md rounded-xl border border-black/10 h-64">
             <img class="size-24" src="{{ asset('icons/007-calendar.svg') }}" height="100px" width="100px" alt="">
             <span class="text-3xl font-bold text-gray-700">زمانبندی سفر</span>
         </a>

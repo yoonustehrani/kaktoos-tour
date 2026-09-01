@@ -36,11 +36,15 @@ class AirlineResource extends Resource
     {
         return $table
             ->columns([
-                Tables\Columns\TextColumn::make('code')->searchable()->label('IATA')->translateLabel(),
-                Tables\Columns\TextColumn::make('icao')->searchable()->label('ICAO')->translateLabel(),
-                Tables\Columns\ImageColumn::make('logo')->width('auto')->height(30)->translateLabel(),
+                Tables\Columns\TextColumn::make('iata_code')->searchable()->label('IATA')->translateLabel(),
+                Tables\Columns\TextColumn::make('icao_code')->searchable()->label('ICAO')->translateLabel(),
+                // Tables\Columns\ImageColumn::make('logo')->width('auto')->height(30)->translateLabel(),
                 Tables\Columns\TextColumn::make('name')->searchable()->translateLabel(),
                 Tables\Columns\TextColumn::make('name_fa')->searchable()->translateLabel(),
+                Tables\Columns\ColumnGroup::make('country', [
+                    \App\Tables\Columns\CoutryImage::make('country_code')->label('')->searchable(),
+                    Tables\Columns\TextColumn::make('country.name_fa')->label('')->searchable(),
+                ])->label('Country')->translateLabel()
             ])
             ->filters([
                 //

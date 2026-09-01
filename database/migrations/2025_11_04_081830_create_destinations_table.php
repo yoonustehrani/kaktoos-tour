@@ -19,6 +19,7 @@ return new class extends Migration
             $table->smallInteger('number_of_nights')->unsigned();
             $table->boolean('requires_visa');
             $table->smallInteger('visa_preparation_days')->unsigned()->nullable();
+            $table->primary(['tour_id', 'location_id']);
         });
     }
 

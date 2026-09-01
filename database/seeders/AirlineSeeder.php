@@ -4,6 +4,7 @@ namespace Database\Seeders;
 
 use App\Models\Airline;
 use App\Models\Country;
+use App\Models\Image;
 use App\Utils\CSVReader;
 use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
@@ -63,6 +64,24 @@ class AirlineSeeder extends Seeder
                     ->map(fn($item) => collect($item)->except(['logo'])->all())
                     ->toArray()
             );
+            collect($airlines)
+                ->filter(fn($a) => !is_null($a['logo']))
+                ->each(function ($a) {
+                    $airline = Airline::select('id')
+                        ->where('iata_code', $a['iata_code'])
+                        ->where('icao_code', $a['icao_code'])
+                        ->where('name', $a['name'])
+                        ->where('country_code', $a['country_code'])
+                        ->firstOrFail();
+                    $image = new Image([
+                        'path' => 'storage/' . $a['logo'],
+                        'thumbnail_path' => 'storage/' . $a['logo']
+                    ]);
+                    $image->save();
+                    $airline->update([
+                        'image_id' => $image->id
+                    ]);
+                });
         });
     }
 

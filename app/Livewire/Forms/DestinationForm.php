@@ -25,10 +25,12 @@ class DestinationForm extends Form
 
     public function save(Tour $tour)
     {
-        $destination = new TourDestination();
-        $destination->fill($this->toArray());
         $order = $tour->destinations()->max('order');
-        $destination->order = $order ? $order + 1 : 0;
-        return $tour->destinations()->save($destination);
+        $order = $order ? $order + 1 : 0;
+        $tour->destinations()->attach($this->location_id, array_merge(
+            $this->except('location_id'),
+            compact('order')
+        ));
+        return $tour->destinations()->where('location_id', $this->location_id)->first();
     }
 }

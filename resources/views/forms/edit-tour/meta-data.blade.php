@@ -7,35 +7,12 @@
     <div class="h-full max-h-full w-full overflow-y-auto gap-6 gap-y-8 place-content-start grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 p-8">
         <div>
             <h4 class="font-bold text-xl pb-4 flex items-center gap-2"><i class="h-5 fi fi-rs-text"></i>نوع تور</h4>
-            <div role="radiogroup" class="mx-auto flex gap-4 justify-start">
-                <div class="flex items-center">
-                    <div
-                        class="bg-white dark:bg-gray-100 rounded-full w-4 h-4 flex flex-shrink-0 justify-center items-center relative">
-                        <input id="inbound" value="1" wire:model.live="tour_form.is_inbound" type="radio" name="tour_type"
-                            class="checkbox appearance-none focus:opacity-100 focus:ring-2 focus:ring-offset-2 focus:ring-indigo-700 focus:outline-none border rounded-full border-gray-400 absolute cursor-pointer w-full h-full checked:border-none" />
-                        <div class="check-icon hidden border-4 border-indigo-700 rounded-full w-full h-full z-1"></div>
-                    </div>
-                    <label for="inbound" class="mr-2 text-sm leading-4 font-normal text-gray-800 ">تور داخلی</label>
-                </div>
-                <div class="flex items-center ml-6">
-                    <div
-                        class="bg-white dark:bg-gray-100 rounded-full w-4 h-4 flex flex-shrink-0 justify-center items-center relative">
-                        <input id="outbound" value="0" wire:model.live="tour_form.is_inbound" type="radio" name="tour_type"
-                            class="checkbox appearance-none focus:opacity-100 focus:ring-2 focus:ring-offset-2 focus:ring-indigo-700 focus:outline-none border rounded-full border-gray-400 absolute cursor-pointer w-full h-full checked:border-none" />
-                        <div class="check-icon hidden border-4 border-indigo-700 rounded-full w-full h-full z-1"></div>
-                    </div>
-                    <label for="outbound" class="mr-2 text-sm leading-4 font-normal text-gray-800 ">تور خارجی</label>
-                </div>
-                <style>
-                    .checkbox:checked {
-                        border: none;
-                    }
-
-                    .checkbox:checked+.check-icon {
-                        display: flex;
-                    }
-                </style>
-            </div>
+            <select class="border border-black/10 bg-white rounded-md py-1 px-3 w-full" wire:model.live='tour_form.type'>
+                <option value="">انتخاب کنید</option>
+                @foreach (\App\Enums\TourType::cases() as $type)
+                    <option value="{{ $type->value }}">{{ $type->getTitleFa() }}</option>
+                @endforeach
+            </select>
         </div>
         <div>
             <h4 class="font-bold text-xl pb-4 flex items-center gap-2"><i class="h-5 fi fi-rs-dollar"></i>نوع پرداخت

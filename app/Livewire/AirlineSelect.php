@@ -11,11 +11,11 @@ class AirlineSelect extends Searchable
 
     public function mount($selectedId = null)
     {
-        $this->results = Airline::whereNotNull('name_fa')->where('name_fa', '<>', '')->limit(5)->get()->toArray();
+        $this->results = Airline::with('image')->whereNotNull('name_fa')->where('name_fa', '<>', '')->limit(5)->get()->toArray();
         if ($selectedId) {
-            $model = Airline::find($selectedId);
+            $model = Airline::with('image')->find($selectedId);
             if ($model) {
-                $this->selectedId = $model->code;
+                $this->selectedId = $model->id;
                 $this->selectedName = $model->name_fa ?? $model->name;
             }
         }
@@ -24,10 +24,10 @@ class AirlineSelect extends Searchable
     public function updatedSearch()
     {
         if (strlen($this->search) > 1) {
-            $this->results = Airline::query()
+            $this->results = Airline::query()->with('image')
                 ->where('name', 'ILIKE', '%' . $this->search . '%')
                 ->orWhere('name_fa', 'like', '%' . $this->search . '%')
-                ->orWhere('code', 'ILIKE', '%' . $this->search . '%')
+                ->orWhere('iata_code', 'ILIKE', '%' . $this->search . '%')
                 ->limit(10)
                 ->get()
                 ->toArray();

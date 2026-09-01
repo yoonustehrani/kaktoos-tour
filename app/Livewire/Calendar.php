@@ -79,7 +79,7 @@ class Calendar extends Component
             $startDate = $startOfMonth->copy()->startOfWeek(6);
             $endDate = $endOfMonth->copy()->endOfWeek();
             $current = $startDate->copy();
-            $events = Holiday::whereBetween('date', [$startDate->format('Y-m-d'), $endDate->format('Y-m-d')])->get()->groupBy('date')->toArray();
+            $events = []; // Holiday::whereBetween('date', [$startDate->format('Y-m-d'), $endDate->format('Y-m-d')])->get()->groupBy('date')->toArray();
             while ($current <= $endDate) {
                 $week = [];
                 for ($i = 0; $i < 7; $i++) {
@@ -100,7 +100,7 @@ class Calendar extends Component
             $startDate = $startOfMonth->copy()->startOfWeek(6);
             $endDate = $endOfMonth->copy()->endOfWeek();
             $current = $startDate->copy();
-            $events = Holiday::whereBetween('date', [$startDate->format('Y-m-d'), $endDate->format('Y-m-d')])->get()->groupBy('date')->toArray();
+            $events =[]; // Holiday::whereBetween('date', [$startDate->format('Y-m-d'), $endDate->format('Y-m-d')])->get()->groupBy('date')->toArray();
             while ($current <= $endDate) {
                 $week = [];
                 for ($i = 0; $i < 7; $i++) {

@@ -193,11 +193,13 @@ return [
 
     'attributes' => [
         'title' => 'عنوان',
-        'airline_code' => 'ایرلاین',
+        'airline_id' => 'ایرلاین',
         'image_src' => 'تصویر تور',
         'origin_id' => 'مبدا تور',
         'published_at' => 'تاریخ و ساعت انتشار',
-        'slug' => 'لینک یکتای صفحه'
+        'slug' => 'لینک یکتای صفحه',
+        'start_date' => 'تاریخ رفت',
+        'end_date' => 'تاریخ برگشت'
     ],
 
 ];

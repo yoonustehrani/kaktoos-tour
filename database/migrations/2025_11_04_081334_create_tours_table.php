@@ -20,6 +20,7 @@ return new class extends Migration
             $table->foreignIdFor(Location::class, 'origin_id')->index()->constrained()->cascadeOnDelete()->cascadeOnUpdate();
             $table->tinyInteger('status')->unsigned()->index();
             $table->tinyInteger('number_of_nights')->unsigned()->nullable();
+            $table->char('payment_type', 1);
             $table->softDeletes();
             $table->timestamps();
         });

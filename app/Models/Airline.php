@@ -2,13 +2,21 @@
 
 namespace App\Models;
 
-use Illuminate\Database\Eloquent\Casts\Attribute;
 use Illuminate\Database\Eloquent\Model;
 
 class Airline extends Model
 {
-    public $primaryKey = 'code';
-    public $incrementing = false;
-    protected $keyType = 'string';
     public $timestamps = false;
+
+    protected $fillable = ['code','name','name_fa','icao','country_code', 'image_id'];
+
+    public function image()
+    {
+        return $this->belongsTo(Image::class);
+    }
+
+    public function country()
+    {
+        return $this->belongsTo(Country::class, 'country_code');
+    }
 }

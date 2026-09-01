@@ -4,7 +4,13 @@
         <div>
             <h4 class="font-bold text-xl pb-4 flex items-center gap-2"><i class="h-5 fi fi-rs-text"></i>نوع تور</h4>
             <div role="radiogroup" class="mx-auto flex gap-4 justify-start">
-                <div class="flex items-center">
+                <select class="border border-black/10 bg-white rounded-md py-1 px-3 w-full" wire:model.live='form.type'>
+                    <option value="">انتخاب کنید</option>
+                    @foreach (\App\Enums\TourType::cases() as $type)
+                        <option value="{{ $type->value }}">{{ $type->getTitleFa() }}</option>
+                    @endforeach
+                </select>
+                {{-- <div class="flex items-center">
                     <div
                         class="bg-white dark:bg-gray-100 rounded-full w-4 h-4 flex flex-shrink-0 justify-center items-center relative">
                         <input id="inbound" value="1" wire:model.live="form.is_inbound" type="radio" name="tour_type"
@@ -21,7 +27,7 @@
                         <div class="check-icon hidden border-4 border-indigo-700 rounded-full w-full h-full z-1"></div>
                     </div>
                     <label for="outbound" class="mr-2 text-sm leading-4 font-normal text-gray-800 ">تور خارجی</label>
-                </div>
+                </div> --}}
                 <style>
                     .checkbox:checked {
                         border: none;
@@ -84,9 +90,11 @@
         <x-textarea title="قوانین استرداد" icon_class="book" wire:model='form.return_policy' placeholder="گارانتی و ..."/>
         <x-textarea title="مدارک لازم" icon_class="passport" wire:model='form.required_documents' placeholder="اصل پاسپورت - اصل شناسنامه - اصل کارت ملی"/>
         <x-textarea title="خدمات تور" icon_class="list" wire:model='form.services' placeholder="پرواز رفت و برگشت مستقیم ..."/>
-        @if ($form->payment_type === \App\Enums\TourPaymentType::INSTALLMENT)
-            <x-textarea title="شرایط اقساطی" icon_class="percentage" wire:model='form.installment_policy' placeholder="اقساط بین 1 تا 4 ماه - کارمزد 4% ..."/>
-        @endif
+        @isset($form->payment_type)
+            @if ($form->payment_type === \App\Enums\TourPaymentType::INSTALLMENT)
+                <x-textarea title="شرایط اقساطی" icon_class="percentage" wire:model='form.installment_policy' placeholder="اقساط بین 1 تا 4 ماه - کارمزد 4% ..."/>
+            @endif
+        @endisset
         <div class="col-span-full flex items-center justify-center">
             <button wire:click='submit' class="px-3 duration-300 py-1 text-white bg-gray-700 rounded-full flex items-center gap-2 font-semibold">
                 ادامه

@@ -2,53 +2,40 @@
 
 namespace App\Models;
 
-use App\Exceptions\CountryCodeErrorException;
-use Illuminate\Database\Eloquent\Factories\HasFactory;
-use Illuminate\Database\Eloquent\Model;
+use App\Enums\LocationType;
+use Illuminate\Database\Eloquent\Attributes\Scope;
 use Illuminate\Database\Eloquent\Builder;
+use Illuminate\Database\Eloquent\Model;
 
 class Location extends Model
 {
-    /** @use HasFactory<\Database\Factories\LocationFactory> */
-    use HasFactory;
 
-    public $timestamps = false;
+    public function casts(): array
+    {
+        return [
+            'type' => LocationType::class
+        ];
+    }
 
     public function country()
     {
         return $this->belongsTo(Country::class, 'country_code');
     }
 
-    public function scopeOrigin(Builder $query)
+    public function city()
     {
-        $query->whereIsOrigin(true);
+        return $this->belongsTo(City::class);
     }
 
-    public function scopeNotOrigin(Builder $query)
+    #[Scope]
+    protected function origin(Builder $builder)
     {
-        $query->whereIsOrigin(false);
+        $builder->where('type', '<>', LocationType::DESTINATION);
     }
 
-    public function toursFrom()
+    #[Scope]
+    protected function notOrigin(Builder $builder)
     {
-        return $this->hasMany(Tour::class, 'origin_id')->active();
-    }
-
-    public function destinations()
-    {
-        return $this->hasMany(TourDestination::class);
-    }
-
-    public function tours()
-    {
-        return $this->belongsToMany(Tour::class, 'tour_destinations');
-    }
-
-    public function scopeFrom(Builder $query, string $countryCode)
-    {
-        if (! preg_match(COUNTRY_CODE_REGEX, $countryCode)) {
-            throw new CountryCodeErrorException($countryCode);
-        }
-        $query->whereCountryCode(strtoupper($countryCode));
+        $builder->where('type', '<>', LocationType::ORIGIN);
     }
 }

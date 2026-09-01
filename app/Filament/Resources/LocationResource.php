@@ -2,6 +2,7 @@
 
 namespace App\Filament\Resources;
 
+use App\Enums\LocationType;
 use App\Filament\Resources\LocationResource\Pages;
 use App\Filament\Resources\LocationResource\RelationManagers;
 use App\Filament\Traits\ResourceCommonMethods;
@@ -32,7 +33,7 @@ class LocationResource extends Resource
             ->schema([
                 Forms\Components\TextInput::make('name')->translateLabel()->alpha()->required()->maxLength(100),
                 Forms\Components\TextInput::make('name_fa')->translateLabel()->alpha()->required()->maxLength(100),
-                Forms\Components\Toggle::make('is_origin')->translateLabel(),
+                Forms\Components\Select::make('type')->options(LocationType::class)->enum(LocationType::class)->label('نوع لوکیشن'),
                 Forms\Components\Select::make('country_code')->translateLabel()
                     ->relationship('country', 'name_fa')
                     ->searchable()
@@ -52,8 +53,16 @@ class LocationResource extends Resource
             ->columns([
                 Tables\Columns\TextColumn::make('name_fa')->translateLabel()->searchable()->sortable(),
                 Tables\Columns\TextColumn::make('name')->translateLabel()->searchable()->sortable(),
-                \App\Tables\Columns\CoutryImage::make('country.code')->translateLabel()->searchable(['name_fa', 'name']),
-                IconColumn::make('is_origin')->boolean()->translateLabel()
+                // \App\Tables\Columns\CoutryImage::make('country.code')->translateLabel()->searchable(['name_fa', 'name']),
+                Tables\Columns\TextColumn::make('type')->badge()->label('نوع لوکیشن'),
+                Tables\Columns\ColumnGroup::make('city', [
+                    Tables\Columns\TextColumn::make('city.name')->label('')->searchable(),
+                    Tables\Columns\TextColumn::make('city.name_fa')->label('')->searchable(),
+                ])->label('City')->translateLabel(),
+                Tables\Columns\ColumnGroup::make('country', [
+                    \App\Tables\Columns\CoutryImage::make('country_code')->label('')->searchable(),
+                    Tables\Columns\TextColumn::make('country.name_fa')->label('')->searchable(),
+                ])->label('Country')->translateLabel()
             ])
             ->filters([
                 Tables\Filters\TernaryFilter::make('is_origin')

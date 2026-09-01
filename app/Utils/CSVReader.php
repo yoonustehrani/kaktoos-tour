@@ -4,6 +4,24 @@ namespace App\Utils;
 
 use Exception;
 
+if (! function_exists('quote_str')) {
+    function quote_str(string $string)
+    {
+        return str($string)->append('"')->prepend('"')->value();
+    }
+}
+
+if (! function_exists('unquote_str')) {
+    function unquote_str(string $string)
+    {
+        if (str_starts_with($string, '"') && str_ends_with($string, '"')) {
+            return preg_replace(['/^\'/', '/\'$/'], ['', ''], $string);
+        }
+        return $string;
+    }
+}
+
+
 class CSVReader
 {
     public $stream;
@@ -32,9 +50,19 @@ class CSVReader
                     $headers = $data;
                 } else {
                     $data = array_map(function($value, $type) {
+                        if (strlen($value) < 1) {
+                            return null;
+                        }
+                        if (empty($value) && $type == 'int') {
+                            return null;
+                        }
+                        if (enum_exists($type)) {
+                            return $type::tryFrom($value);
+                        }
                         return match ($type) {
+                            'quote', 'q' => unquote_str($value),
                             'str', 'string' => preg_replace('/[\p{C}]/u', '', $value),
-                            'int', 'integer' => intval($type),
+                            'int', 'integer' => intval($value),
                             'bool', 'boolean' => filter_var($value, FILTER_VALIDATE_BOOL),
                             default => $value
                         };

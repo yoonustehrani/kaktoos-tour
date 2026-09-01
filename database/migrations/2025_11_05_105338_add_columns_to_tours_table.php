@@ -16,10 +16,11 @@ return new class extends Migration
     {
         Schema::table('tours', function (Blueprint $table) {
             $table->after('status', function(Blueprint $table) {
-                $table->foreignIdFor(TravelAgency::class)->index()->constrained()->cascadeOnDelete();
-                $table->foreignIdFor(Airline::class, 'departure_airline_id');
-                $table->foreignIdFor(Airline::class, 'return_airline_id');
-                $table->foreignIdFor(InstalmentPlan::class)->nullable()->index();
+                $table->foreignIdFor(Airline::class);
+                // $table->foreignIdFor(TravelAgency::class)->index()->constrained()->cascadeOnDelete();
+                // $table->foreignIdFor(Airline::class, 'departure_airline_id');
+                // $table->foreignIdFor(Airline::class, 'return_airline_id');
+                // $table->foreignIdFor(InstalmentPlan::class)->nullable()->index();
             });
         });
     }

@@ -28,7 +28,7 @@
                 </div>
             @enderror
             <!-- File Input -->
-            <input type="file" id="tour-file" wire:model="photo" class="hidden">
+            <input type="file" id="tour-file" wire:model="photo" accept="image/*" class="hidden">
 
             <!-- Progress Bar -->
             <div x-show="uploading">
@@ -43,7 +43,7 @@
             <div class="flex items-center justify-between gap-3 text-gray-500">
                 <div class="grow flex items-center gap-2">
                     <livewire:airline-select 
-                        :selectedId="$form->airline_code ?? null"
+                        :selectedId="$form->airline_id ?? null"
                         placeholder="جستجوی ایرلاین ..."
                     />
                     <i class="h-5 fi fi-rs-plane"></i>
@@ -56,7 +56,7 @@
                     </span>
                 </div>
             </div>
-            @error('form.airline_code')
+            @error('form.airline_id')
             <div class="text-red-500">
                  <span class="error">{{ $message }}</span>
             </div>

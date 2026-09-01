@@ -2,6 +2,7 @@
 
 namespace App\Filament\Resources;
 
+use App\Enums\TourType;
 use App\Filament\Resources\TourResource\Pages;
 use App\Filament\Resources\TourResource\RelationManagers;
 use App\Filament\Traits\ResourceCommonMethods;
@@ -41,24 +42,21 @@ class TourResource extends Resource
                 Tables\Columns\TextColumn::make('title')->searchable()->translateLabel(),
                 Tables\Columns\TextColumn::make('origin.name_fa')->translateLabel(),
                 // Tables\Columns\TextColumn::make('destinations.location.name_fa')->translateLabel(),
-                Tables\Columns\TextColumn::make('is_inbound')
-                ->label('Tour type')
-                ->translateLabel()
-                ->formatStateUsing(fn($state) => $state ? 'داخلی' : 'خارجی')
-                ->color(fn (string $state): string => $state ? 'success' : 'danger')
+                Tables\Columns\TextColumn::make('type')->badge()
+                    ->label('Tour type')
+                    ->translateLabel()
             ])
             ->filters([
-                Tables\Filters\TernaryFilter::make('is_inbound')
+                Tables\Filters\SelectFilter::make('type')
+                    ->options(TourType::class)
+                    ->multiple()
                     ->label('Tour type')
-                    ->placeholder(__('All'))
-                    ->trueLabel(__('inbound'))
-                    ->falseLabel(__('outbound'))
                     ->translateLabel()
-                    ->queries(
-                        true: fn (Builder $query) => $query->where('is_inbound', true),
-                        false: fn (Builder $query) => $query->where('is_inbound', false),
-                        blank: fn (Builder $query) => $query, // In this example, we do not want to filter the query when it is blank.
-                    )
+                    // ->queries(
+                    //     true: fn (Builder $query) => $query->where('is_inbound', true),
+                    //     false: fn (Builder $query) => $query->where('is_inbound', false),
+                    //     blank: fn (Builder $query) => $query, // In this example, we do not want to filter the query when it is blank.
+                    // )
             ])
             ->actions([
                 Tables\Actions\Action::make('edit')->translateLabel()->url(function(Model $record) {

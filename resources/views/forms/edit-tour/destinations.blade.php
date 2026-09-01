@@ -31,6 +31,7 @@
                                         <th class="p-2 whitespace-nowrap">
                                             <div class="font-semibold text-center">اخذ ویزا</div>
                                         </th>
+                                        <th></th>
                                     </tr>
                                 </thead>
                                 @if ($destinations)

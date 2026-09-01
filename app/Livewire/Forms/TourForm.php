@@ -3,6 +3,9 @@
 namespace App\Livewire\Forms;
 
 use App\Enums\TourPaymentType;
+use App\Enums\TourStatus;
+use App\Enums\TourType;
+use App\Models\Image;
 use App\Models\Tour;
 use App\Models\TourDestination;
 use Illuminate\Database\Eloquent\Collection;
@@ -29,20 +32,20 @@ class TourForm extends Form
     public int $number_of_nights = 0;
 
     #[Session]
-    public ?string $airline_code;
+    public ?string $airline_id;
 
     #[Session]
     public string $image_src = '';
-    public string $image_alt = '';
+    // public string $image_alt = '';
 
     /**
      * Step 2
      */
     #[Session]
-    public bool $is_inbound = true;
+    public ?TourType $type;
 
     #[Session]
-    public TourPaymentType $payment_type = TourPaymentType::FULL;
+    public ?TourPaymentType $payment_type;
 
     #[Session]
     public ?int $origin_id = null;
@@ -69,8 +72,8 @@ class TourForm extends Form
     #[Session]
     public ?string $slug = '';
 
-    #[Session]
-    public ?Carbon $published_at = null;
+    // #[Session]
+    // public ?Carbon $published_at = null;
 
     /**
      * @return array Array of Validation rules for each step
@@ -81,11 +84,11 @@ class TourForm extends Form
             1 => [
                 'title' => 'required|string|min:3|max:120',
                 'number_of_nights' => 'required|int|min:0|max:20',
-                'airline_code' => 'required|string|min:2|max:3|exists:airlines,code',
+                'airline_id' => 'required|string|min:2|max:3|exists:airlines,id',
                 'image_src' => 'required|string'
             ],
             2 => [
-                'is_inbound' => 'required|boolean',
+                'type' => ['required', Rule::enum(TourType::class)],
                 'payment_type' => ['required', Rule::enum(TourPaymentType::class)],
                 'origin_id' => 'required|exists:locations,id',
                 'description' => 'nullable|string|min:3|max:700',
@@ -98,7 +101,7 @@ class TourForm extends Form
             3 => [
                 'slug' => [
                     'required',
-                    Rule::unique('tours')->ignore($data['id']),
+                    // Rule::unique('tours')->ignore($data['id']),
                     'string',
                     'min:2',
                     'max:150'
@@ -114,8 +117,15 @@ class TourForm extends Form
         if (! isset($this->tour)) {
             $this->tour = new Tour();
         }
-        $this->tour->fill($this->except(['tour', 'description', 'return_policy', 'required_documents', 'services', 'installment_policy']));
+        $this->tour->fill($this->except(['tour', 'image_src', 'image_alt', 'description', 'return_policy', 'required_documents', 'services', 'installment_policy']));
+        $this->tour->status = TourStatus::DRAFT;
         $this->tour->meta = $this->only($this->meta_keys);
+        $image = new Image([
+            'path' => 'storage/' . $this->image_src,
+            'thumbnail_path' => 'storage/' . $this->image_src
+        ]);
+        $image->save();
+        $this->tour->image()->associate($image);
         return $this->tour->save();
     }
 
