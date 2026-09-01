@@ -59,5 +59,10 @@
     "Tue": "س",
     "Wed": "چ",
     "Thu": "پ",
-    "Fri": "ج"
+    "Fri": "ج",
+    "No file found. Try Uploading a new file to begin with.": "فایلی پیدا نشد. برای شروع یک فایل جدید آپلود کنید.",
+    "Choose Photo": "انتخاب تصویر",
+    "Delete": "حذف",
+    "Save & Apply": "ذخیره و اعمال",
+    "Cancel": "لغو"
 }

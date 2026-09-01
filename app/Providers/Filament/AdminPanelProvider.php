@@ -13,6 +13,8 @@ use Filament\Navigation\NavigationGroup;
 use Filament\Pages;
 use Filament\Panel;
 use Filament\PanelProvider;
+use Filament\Support\Assets\Css;
+use Filament\Support\Assets\Js;
 use Filament\Support\Colors\Color;
 use Filament\Widgets;
 use Illuminate\Cookie\Middleware\AddQueuedCookiesToResponse;
@@ -36,6 +38,10 @@ class AdminPanelProvider extends PanelProvider
             ->profile(isSimple: false)
             ->colors([
                 'primary' => Color::Amber,
+            ])
+            ->assets([
+                Js::make('photo-picker-script', Vite::asset('resources/js/photo-picker.js'))->module(),
+                Css::make('admin-css', Vite::asset('resources/css/admin.css')),
             ])
             ->font(
                 'Vazirmatn',

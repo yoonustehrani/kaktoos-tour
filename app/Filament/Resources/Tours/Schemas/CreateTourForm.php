@@ -5,6 +5,7 @@ namespace App\Filament\Resources\Tours\Schemas;
 use App\Enums\TourPaymentType;
 use App\Enums\TourStatus;
 use App\Enums\TourType;
+use App\Filament\Forms\Components\PhotoPicker;
 use App\Models\Tour;
 use Filament\Forms\Components\FileUpload;
 use Filament\Forms\Components\Select;
@@ -22,7 +23,7 @@ class CreateTourForm
         return $schema
             ->components([
                 Wizard::make([
-                    self::StepOne(),
+                    // self::StepOne(),
                     self::StepTwo()
                 ])
                 // TextInput::make('slug')
@@ -74,12 +75,14 @@ class CreateTourForm
 
     protected static function StepTwo(): Step
     {
-        return Step::make('جزئیات تور')
+        return Step::make('تصویر تور')
             ->schema([
-                Select::make('payment_type')
-                    ->label('روش پرداختی')
-                    ->options(TourPaymentType::class)
-                    ->required(),
+                PhotoPicker::make('cover_image')
+                    ->collection('cover_image')
+                // Select::make('payment_type')
+                //     ->label('روش پرداختی')
+                //     ->options(TourPaymentType::class)
+                //     ->required(),
             ]);
     }
 }
