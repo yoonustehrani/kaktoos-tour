@@ -1,9 +1,9 @@
 <x-sidebar :tour='$tour_form->tour'>
     <div class="absolute top-3 left-3 flex gap-2">
-    <a class="p-2 rounded-md shadow-sm text-gray-200 bg-gray-900" href="{{ route('tours.edit', ['tour' => $tour_form->tour->id, 'section' => 'initial-data']) }}" wire:navigate><i class="block size-4 fi fi-rs-pencil"></i></a>
+    <a class="p-2 rounded-md shadow-xs text-gray-200 bg-gray-900" href="{{ route('tours.edit', ['tour' => $tour_form->tour->id, 'section' => 'initial-data']) }}" wire:navigate><i class="block size-4 fi fi-rs-pencil"></i></a>
     </div>
 </x-sidebar>
-<div class="w-auto h-full flex-grow bg-gray-100 duration-300">
+<div class="w-auto h-full grow bg-gray-100 duration-300">
     <div class="h-full max-h-full w-full overflow-y-auto gap-6 gap-y-8 place-content-start grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 p-8">
         <div>
             <h4 class="font-bold text-xl pb-4 flex items-center gap-2"><i class="h-5 fi fi-rs-text"></i>نوع تور</h4>
@@ -20,20 +20,20 @@
             <div role="radiogroup" class="mx-auto flex gap-4 justify-start">
                 <div class="flex items-center">
                     <div
-                        class="bg-white dark:bg-gray-100 rounded-full w-4 h-4 flex flex-shrink-0 justify-center items-center relative">
+                        class="bg-white dark:bg-gray-100 rounded-full w-4 h-4 flex shrink-0 justify-center items-center relative">
                         <input id="type-f" value="F" wire:model.live="tour_form.payment_type" type="radio"
                             name="payment_type"
-                            class="checkbox appearance-none focus:opacity-100 focus:ring-2 focus:ring-offset-2 focus:ring-indigo-700 focus:outline-none border rounded-full border-gray-400 absolute cursor-pointer w-full h-full checked:border-none" />
+                            class="checkbox appearance-none focus:opacity-100 focus:ring-2 focus:ring-offset-2 focus:ring-indigo-700 focus:outline-hidden border rounded-full border-gray-400 absolute cursor-pointer w-full h-full checked:border-none" />
                         <div class="check-icon hidden border-4 border-indigo-700 rounded-full w-full h-full z-1"></div>
                     </div>
                     <label for="type-f" class="mr-2 text-sm leading-4 font-normal text-gray-800 ">عادی</label>
                 </div>
                 <div class="flex items-center ml-6">
                     <div
-                        class="bg-white dark:bg-gray-100 rounded-full w-4 h-4 flex flex-shrink-0 justify-center items-center relative">
+                        class="bg-white dark:bg-gray-100 rounded-full w-4 h-4 flex shrink-0 justify-center items-center relative">
                         <input id="type-i" value="I" wire:model.live="tour_form.payment_type" type="radio"
                             name="payment_type"
-                            class="checkbox appearance-none focus:opacity-100 focus:ring-2 focus:ring-offset-2 focus:ring-indigo-700 focus:outline-none border rounded-full border-gray-400 absolute cursor-pointer w-full h-full checked:border-none" />
+                            class="checkbox appearance-none focus:opacity-100 focus:ring-2 focus:ring-offset-2 focus:ring-indigo-700 focus:outline-hidden border rounded-full border-gray-400 absolute cursor-pointer w-full h-full checked:border-none" />
                         <div class="check-icon hidden border-4 border-indigo-700 rounded-full w-full h-full z-1"></div>
                     </div>
                     <label for="type-i" class="mr-2 text-sm leading-4 font-normal text-gray-800 ">اقساطی</label>

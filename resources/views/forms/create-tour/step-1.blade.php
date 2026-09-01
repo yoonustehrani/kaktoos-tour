@@ -1,5 +1,5 @@
-<div class="w-full h-full flex flex-grow items-center justify-center duration-300">
-    <form wire:submit="submit" class="w-[23rem] h-fit flex flex-col bg-white border border-black/10 rounded-lg">
+<div class="w-full h-full flex grow items-center justify-center duration-300">
+    <form wire:submit="submit" class="w-92 h-fit flex flex-col bg-white border border-black/10 rounded-lg">
         <div class="w-full h-72 bg-gray-400 rounded-t-lg hover:cursor-pointer relative"
             x-data="{ uploading: false, progress: 0 }"
             x-on:livewire-upload-start="uploading = true"
@@ -76,4 +76,4 @@
         </div>
     </form>
 </div>
-<div class="flex-shrink w-0 duration-300 h-full"></div>
+<div class="shrink w-0 duration-300 h-full"></div>

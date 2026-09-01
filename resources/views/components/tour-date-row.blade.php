@@ -33,7 +33,7 @@
     </td> --}}
     <td class="p-2 whitespace-nowrap">
         <div class="text-lg text-center flex items-center justify-center gap-2">
-            <a class="p-1 size-fit rounded-md shadow-sm text-gray-200 bg-gray-900"
+            <a class="p-1 size-fit rounded-md shadow-xs text-gray-200 bg-gray-900"
                 href="{{ route('tour_dates.edit', ['date' => $date->id]) }}"
                 wire:navigate>
                 <i class="block size-5 fi fi-rs-pencil"></i>

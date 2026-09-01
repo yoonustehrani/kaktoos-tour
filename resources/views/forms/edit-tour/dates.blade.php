@@ -1,11 +1,11 @@
 <x-sidebar :tour='$tour_form->tour'>
     <div class="absolute top-3 left-3 flex gap-2">
-        <a class="p-2 rounded-md shadow-sm text-gray-200 bg-gray-900"
+        <a class="p-2 rounded-md shadow-xs text-gray-200 bg-gray-900"
             href="{{ route('tours.edit', ['tour' => $tour_form->tour->id, 'section' => 'initial-data']) }}"
             wire:navigate><i class="block size-4 fi fi-rs-pencil"></i></a>
     </div>
 </x-sidebar>
-<div class="w-full h-full flex-grow bg-gray-100 duration-300 p-5">
+<div class="w-full h-full grow bg-gray-100 duration-300 p-5">
     <div
         class="h-full max-h-full w-full overflow-y-auto gap-6 gap-y-8 place-content-start grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 p-8">
         <div class="col-span-2">
@@ -68,13 +68,13 @@
                         </svg>Today
                     </button>
                     <button
-                        class="text-gray-500 rounded transition-all duration-300 hover:bg-gray-100 hover:text-gray-900"><svg
+                        class="text-gray-500 rounded-sm transition-all duration-300 hover:bg-gray-100 hover:text-gray-900"><svg
                             xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16" fill="none">
                             <path d="M10.0002 11.9999L6 7.99971L10.0025 3.99719" stroke="currentcolor"
                                 stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"></path>
                         </svg></button>
                     <button
-                        class="text-gray-500 rounded transition-all duration-300 hover:bg-gray-100 hover:text-gray-900"><svg
+                        class="text-gray-500 rounded-sm transition-all duration-300 hover:bg-gray-100 hover:text-gray-900"><svg
                             xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16" fill="none">
                             <path d="M6.00236 3.99707L10.0025 7.99723L6 11.9998" stroke="currentcolor"
                                 stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"></path>
@@ -115,7 +115,7 @@
             </div>
             <div class="dropdown relative inline-flex md:hidden">
                 <button type="button" data-target="dropdown-default"
-                    class="dropdown-toggle inline-flex justify-center items-center gap-2 py-1.5 px-2.5 text-sm bg-gray-50 text-gray-900 rounded-full cursor-pointer font-semibold text-center shadow-xs transition-all duration-500 hover:bg-gray-100 ">
+                    class="dropdown-toggle inline-flex justify-center items-center gap-2 py-1.5 px-2.5 text-sm bg-gray-50 text-gray-900 rounded-full cursor-pointer font-semibold text-center shadow-2xs transition-all duration-500 hover:bg-gray-100 ">
                     <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none">
                         <path d="M3 3H21M3 15H21M7 9H16.5M7 21H16.5" stroke="currentcolor" stroke-width="1.6"
                             stroke-linecap="round"></path>
@@ -430,7 +430,7 @@
                         </div>
                     </div>
                     <button
-                        class="py-1 px-2 rounded border border-gray-400 text-xs font-medium text-gray-900 opacity-0 transition-all duration-500 group-hover:opacity-100">Edit</button>
+                        class="py-1 px-2 rounded-sm border border-gray-400 text-xs font-medium text-gray-900 opacity-0 transition-all duration-500 group-hover:opacity-100">Edit</button>
                 </div>
             </div>
         </div>
@@ -447,7 +447,7 @@
         </div>
         <div class="min-w-96 relative">
             <span class="absolute z-40 -top-2 right-2 text-xs py-1 px-2 rounded-full bg-white">تاریخ رفت *</span>
-            <div x-data='{open: false}' x-on:click='open = true' x-on:click.outside='open = false' class="w-full relative h-12 shadow-sm border border-black/10 py-3 px-4 rounded-md">
+            <div x-data='{open: false}' x-on:click='open = true' x-on:click.outside='open = false' class="w-full relative h-12 shadow-xs border border-black/10 py-3 px-4 rounded-md">
                 @if ($date_form->start_date)
                     <div class="w-full pt-1">{{ jalali($date_form->start_date)->toDateString() }}</div>
                 @endif
@@ -463,7 +463,7 @@
         </div>
         <div class="min-w-96 relative">
             <span class="absolute z-40 -top-2 right-2 text-xs py-1 px-2 rounded-full bg-white">تاریخ برگشت *</span>
-            <div x-data='{open: false}' x-on:click='open = true' x-on:click.outside='open = false' class="w-full relative h-12 shadow-sm border border-black/10 py-3 px-4 rounded-md">
+            <div x-data='{open: false}' x-on:click='open = true' x-on:click.outside='open = false' class="w-full relative h-12 shadow-xs border border-black/10 py-3 px-4 rounded-md">
                 @if ($date_form->end_date)
                     <div class="w-full pt-1">{{ jalali($date_form->end_date)->toDateString() }}</div>
                 @endif
@@ -485,7 +485,7 @@
                 </button>
             @endif
             <input type="number" min="0" wire:model.live='date_form.capacity' id="capacity"
-                class="w-full h-full shadow-sm border border-black/10 py-3 px-4 rounded-md">
+                class="w-full h-full shadow-xs border border-black/10 py-3 px-4 rounded-md">
             @error('date_form.capacity')
                 <div class="text-red-500">
                     <span class="error">{{ $message }}</span>

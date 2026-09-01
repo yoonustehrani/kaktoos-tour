@@ -3,7 +3,7 @@
         <div class="md:p-8 p-5 dark:bg-gray-800 bg-white rounded-md">
             <div class="px-4 flex items-center justify-between">
                 <span tabindex="0"
-                    class="focus:outline-none text-base font-bold dark:text-gray-100 text-gray-800">{{ $this->getMonthName() }}</span>
+                    class="focus:outline-hidden text-base font-bold dark:text-gray-100 text-gray-800">{{ $this->getMonthName() }}</span>
                 <div class="flex flex-row-reverse items-center">
                     <button aria-label="calendar backward"
                         wire:click='nextMonth'

@@ -1,5 +1,5 @@
 <div class="container mx-auto mt-10" dir="rtl">
-    <div class="wrapper bg-white rounded shadow w-full" dir="ltr">
+    <div class="wrapper bg-white rounded-sm shadow-sm w-full" dir="ltr">
         <div class="header flex justify-between border-b p-2">
             <span class="text-lg font-bold">
                 {{ $this->getMonthName() }}
@@ -56,7 +56,7 @@
                                     <div class="top h-5 w-full">
                                         <span class="{{ $off ? 'text-red-500' : 'text-gray-500' }}">{{ $gregorian ? $day['date']->day : $day['date']->getDay() }}</span>
                                     </div>
-                                    <div class="bottom flex-grow h-30 py-1 w-full">
+                                    <div class="bottom grow h-30 py-1 w-full">
                                         @foreach ($day['events'] as $event)
                                             <p class="text-xs text-right {{ $event['is_off'] ? 'text-red-500' : 'text-gray-400' }}">- {{ $event['event_name'] }} {{ $event['is_off'] ? '(تعطیل)' : '' }}</p>
                                         @endforeach

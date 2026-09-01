@@ -2,18 +2,18 @@
     <section class="w-full h-full flex">
         <x-sidebar :tour='$tour'>
             <div class="absolute top-3 left-3 flex gap-2">
-                <a class="p-2 rounded-md shadow-sm text-gray-200 bg-gray-900"
+                <a class="p-2 rounded-md shadow-xs text-gray-200 bg-gray-900"
                     href="{{ route('tours.edit', ['tour' => $tour->id, 'section' => 'initial-data']) }}"
                     wire:navigate><i class="block size-4 fi fi-rs-pencil"></i></a>
             </div>
         </x-sidebar>
-        <div class="w-full h-full flex-grow bg-gray-100 duration-300 p-5">
+        <div class="w-full h-full grow bg-gray-100 duration-300 p-5">
             @foreach ($journeys as $journey)
                 <div wire:key='{{ $loop->index }}' class="flex flex-wrap lg:flex-col justify-between lg:gap-4 w-full">
                     <div @class(['lg:hidden' => $loop->index > 0, 'flex gap-3 lg:items-center'])>
                         <span><i class="ml-2 mr-1 fi fi-rs-marker"></i>{{ $journey['origin_location']['name_fa'] }}</span>
                     </div>
-                    <div class="w-full order-last lg:order-none self-stretch flex flex-col lg:flex-row items-center">
+                    <div class="w-full order-last lg:order-0 self-stretch flex flex-col lg:flex-row items-center">
                         <div class={`p-2 -my-4 lg:-mx-3 flex items-center justify-center rounded-full z-20 border-black/10 bg-beige ${course.transportation_type == 'A' ? 'border-t rotate-180 lg:border-t-0 lg:border-b lg:rotate-90' : 'border-b lg:border-b-0 lg:border-l'}`}>
                             <i class="w-8 h-8 flex items-center justify-center rounded-full bg-vanilla fi fi-rs-plane-alt"></i>
                         </div>
@@ -81,7 +81,7 @@
                         <div class={`${i > 0 && 'lg:hidden'} flex gap-3 lg:items-center`}>
                             <span><i class="ml-2 mr-1 fi fi-rs-marker"></i>{course.origin.name_fa}</span>
                         </div>
-                        <div class="w-full order-last lg:order-none self-stretch flex flex-col lg:flex-row items-center">
+                        <div class="w-full order-last lg:order-0 self-stretch flex flex-col lg:flex-row items-center">
                             <div class={`p-2 -my-4 lg:-mx-3 flex items-center justify-center rounded-full z-20 border-black/10 bg-beige ${course.transportation_type == 'A' ? 'border-t rotate-180 lg:border-t-0 lg:border-b lg:rotate-90' : 'border-b lg:border-b-0 lg:border-l'}`}>
                                 <i class="w-8 h-8 flex items-center justify-center rounded-full bg-vanilla fi fi-rs-plane-alt"></i>
                             </div>

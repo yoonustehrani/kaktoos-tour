@@ -1,8 +1,31 @@
-@import url('https://cdn-uicons.flaticon.com/2.6.0/uicons-regular-straight/css/uicons-regular-straight.css');
+@import url('https://cdn-uicons.flaticon.com/2.6.0/uicons-regular-straight/css/uicons-regular-straight.css')
+layer(base);
 
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
+@import 'tailwindcss';
+
+@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
+
+@theme {
+  --font-vazir: Vazirmatn;
+}
+
+/*
+  The default border color has changed to `currentcolor` in Tailwind CSS v4,
+  so we've added these compatibility styles to make sure everything still
+  looks the same as it did with Tailwind CSS v3.
+
+  If we ever want to remove these styles, we need to add an explicit border
+  color utility to any element that depends on these defaults.
+*/
+@layer base {
+  *,
+  ::after,
+  ::before,
+  ::backdrop,
+  ::file-selector-button {
+    border-color: var(--color-gray-200, currentcolor);
+  }
+}
 
 @font-face {
 	font-family: 'Vazirmatn';
@@ -18,7 +41,7 @@ body {
 }
 
 .form-input {
-	@apply focus-visible:outline-none border border-black/10 rounded-md;
+	@apply focus-visible:outline-hidden border border-black/10 rounded-md;
 }
 
 .form-input[aria-invalid="true"] {
@@ -26,5 +49,5 @@ body {
 }
 
 ::backdrop, dialog:open {
-	@apply w-full h-full bg-black/80 z-[9999] flex items-center justify-center;
+	@apply w-full h-full bg-black/80 z-9999 flex items-center justify-center;
 }

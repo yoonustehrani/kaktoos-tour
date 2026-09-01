@@ -1,7 +1,7 @@
 <tr wire:key='{{ $destination->id }}'>
     <td class="p-2 whitespace-nowrap">
         <div class="flex items-center justify-center gap-3">
-            <div class="w-10 h-10 flex-shrink-0">
+            <div class="w-10 h-10 shrink-0">
                 <img
                     class="rounded-full"
                     src="{{ asset('images/flags/1x1/'. strtolower($destination->country_code) .'.svg') }}"

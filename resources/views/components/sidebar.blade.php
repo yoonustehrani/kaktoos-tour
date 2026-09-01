@@ -1,6 +1,6 @@
 @props(['tour'])
-<div class="w-fit px-4 flex-shrink h-full flex flex-col gap-5 duration-1000 items-center justify-center border-l border-black/10">
-    <div class="w-[23rem] h-fit flex flex-col bg-white border border-black/10 rounded-lg">
+<div class="w-fit px-4 shrink h-full flex flex-col gap-5 duration-1000 items-center justify-center border-l border-black/10">
+    <div class="w-92 h-fit flex flex-col bg-white border border-black/10 rounded-lg">
         <div class="w-full h-72 bg-gray-400 rounded-t-lg relative">
             <img src="{{ $tour->id ? asset($tour->image->path) : get_file_url($tour->image_src) }}" class="w-full h-full">
             <div class="absolute top-3 right-3 flex gap-2">
@@ -40,7 +40,7 @@
     </div>
     @if ($tour->id)
         <div>
-            <a wire:navigate class="text-2xl bg-gray-100 border border-black/10 shadow-sm rounded-md px-3" href="{{ route('tours.edit', ['tour' => $tour->id]) }}">فرم اصلی</a>
+            <a wire:navigate class="text-2xl bg-gray-100 border border-black/10 shadow-xs rounded-md px-3" href="{{ route('tours.edit', ['tour' => $tour->id]) }}">فرم اصلی</a>
         </div>
     @endif
 </div>

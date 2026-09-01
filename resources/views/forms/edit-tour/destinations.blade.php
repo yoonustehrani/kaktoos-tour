@@ -1,9 +1,9 @@
 <x-sidebar :tour='$tour_form->tour'>
     <div class="absolute top-3 left-3 flex gap-2">
-    <a class="p-2 rounded-md shadow-sm text-gray-200 bg-gray-900" href="{{ route('tours.edit', ['tour' => $tour_form->tour->id, 'section' => 'initial-data']) }}" wire:navigate><i class="block size-4 fi fi-rs-pencil"></i></a>
+    <a class="p-2 rounded-md shadow-xs text-gray-200 bg-gray-900" href="{{ route('tours.edit', ['tour' => $tour_form->tour->id, 'section' => 'initial-data']) }}" wire:navigate><i class="block size-4 fi fi-rs-pencil"></i></a>
     </div>
 </x-sidebar>
-<div class="w-auto h-full flex-grow bg-gray-100 duration-300">
+<div class="w-auto h-full grow bg-gray-100 duration-300">
     <div
         class="h-full max-h-full w-full overflow-y-auto gap-6 gap-y-8 place-content-start grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 p-8">
         <div class="col-span-2">
@@ -69,7 +69,7 @@
         <div class="min-w-96 relative flex">
             <span class="absolute -top-2 right-2 text-xs py-1 px-2 rounded-full bg-white">تعداد شب ها *</span>
             <input type="number" wire:model='destination_form.number_of_nights'
-                class="w-full h-full shadow-sm border border-black/10 py-3 px-4 rounded-md">
+                class="w-full h-full shadow-xs border border-black/10 py-3 px-4 rounded-md">
         </div>
         <div class="flex items-center gap-2"
             x-data="{toggle: $wire.destination_form.requires_visa ? '1' : '0'}">
@@ -79,7 +79,7 @@
                     class="absolute left-0 bg-white border-2 mb-2 w-6 h-6 rounded-full transition transform duration-100 ease-linear cursor-pointer"
                     :class="[toggle === '1' ? 'translate-x-full border-sky-400' : 'translate-x-0 border-gray-400']"></label>
                 <input type="checkbox" id="toggle" name="toggle"
-                    class="appearance-none w-full h-full active:outline-none focus:outline-none"
+                    class="appearance-none w-full h-full active:outline-hidden focus:outline-hidden"
                     @click="toggle === '0' ? toggle = '1' : toggle = '0'"
                     wire:model.live='destination_form.requires_visa' />
             </div>
@@ -92,7 +92,7 @@
                 ویزا
                 (روز) *</span>
             <input type="number" wire:model='destination_form.visa_preparation_days'
-                class="w-full h-full shadow-sm border border-black/10 py-3 px-4 rounded-md">
+                class="w-full h-full shadow-xs border border-black/10 py-3 px-4 rounded-md">
         </div>
         @endif
         <div class="flex flex-col">
