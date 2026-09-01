@@ -1,5 +1,6 @@
 <?php
 
+use App\Models\Airline;
 use App\Models\Location;
 use Illuminate\Database\Migrations\Migration;
 use Illuminate\Database\Schema\Blueprint;
@@ -15,6 +16,7 @@ return new class extends Migration
         Schema::create('tours', function (Blueprint $table) {
             $table->uuid('id')->primary();
             $table->char('type', 1)->index();
+            $table->char('travel_type', 1)->index();
             $table->string('title');
             $table->string('slug')->unique()->index();
             $table->foreignIdFor(Location::class, 'origin_id')->index()->constrained()->cascadeOnDelete()->cascadeOnUpdate();

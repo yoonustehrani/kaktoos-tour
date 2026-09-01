@@ -63,7 +63,8 @@ class FileController extends Controller
             'directory' => 'storage/uploads/' . $dirname,
             'type' => $fileType,
             'mime_type' => $file->getMimeType(),
-            'size' => $file->getSize()
+            'size' => $file->getSize(),
+            'ext' => $file->getClientOriginalExtension()
         ]);
 
         $path = 'uploads/' . $dirname . '/' . $filename;

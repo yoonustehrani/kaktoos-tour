@@ -17,7 +17,7 @@ return new class extends Migration
             $table->foreignIdFor(Location::class)->constrained()->cascadeOnDelete();
             $table->string('name');
             $table->string('name_fa');
-            $table->timestamps();
+            $table->char('grade', 2);
             /**
              * فقط صبحانه (BB)
              * Ultra All Inclusive (UALL)

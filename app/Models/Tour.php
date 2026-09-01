@@ -6,19 +6,33 @@ use Database\Factories\TourFactory;
 use App\Enums\TourPaymentType;
 use App\Enums\TourStatus;
 use App\Enums\TourType;
+use App\Traits\HasMedia;
 use App\Traits\HasMetaProperty;
 use App\Traits\HasUniqueSlug;
 use Illuminate\Database\Eloquent\Concerns\HasUuids;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
+use Override;
 
 class Tour extends Model
 {
     /** @use HasFactory<TourFactory> */
-    use HasUniqueSlug, HasMetaProperty, HasFactory, HasUuids;
+    use HasUniqueSlug, HasMetaProperty, HasFactory, HasUuids, HasMedia;
 
-    protected $fillable = ['title', 'number_of_nights', 'slug', 'status', 'type', 'payment_type'];
 
+    #[Override]
+    public function getFillable()
+    {
+        return [
+            'title',
+            'number_of_nights',
+            'slug',
+            'status',
+            'type',
+            'payment_type',
+            'travel_type'
+        ];
+    }
     protected function casts(): array
     {
         return [
@@ -33,14 +47,9 @@ class Tour extends Model
         return $this->belongsTo(TravelAgency::class);
     }
 
-    public function departure_airline()
+    public function airlines()
     {
-        return $this->belongsTo(Airline::class);
-    }
-
-    public function return_airline()
-    {
-        return $this->belongsTo(Airline::class);
+        return $this->belongsToMany(Airline::class);
     }
 
     public function origin()
@@ -65,10 +74,20 @@ class Tour extends Model
         return $this->dates()->active();
     }
 
-    public function image()
+    public function cover_image()
     {
-        return $this->belongsTo(Image::class);
+        return $this->mediumCollection('cover_image');
     }
+
+    public function gallery()
+    {
+        return $this->mediaCollection('gallery');
+    }
+
+    // public function image()
+    // {
+    //     return $this->belongsTo(Image::class);
+    // }
 
     // public function isInstallmentsAvailable()
     // {

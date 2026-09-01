@@ -33,6 +33,8 @@ class AirlineResource extends Resource
 
     protected static string | \BackedEnum | null $navigationIcon = 'heroicon-o-building-office-2';
 
+    protected static ?int $navigationSort = 2;
+
     public static function form(Schema $schema): Schema
     {
         return $schema
@@ -44,16 +46,41 @@ class AirlineResource extends Resource
     public static function table(Table $table): Table
     {
         return $table
+            ->query(fn() => Airline::query()->with('logo.file', 'country'))
+            ->searchable(['name', 'name_fa', 'iata_code', 'icao_code'])
             ->columns([
-                TextColumn::make('iata_code')->searchable()->label('IATA')->translateLabel(),
-                TextColumn::make('icao_code')->searchable()->label('ICAO')->translateLabel(),
                 // Tables\Columns\ImageColumn::make('logo')->width('auto')->height(30)->translateLabel(),
-                TextColumn::make('name')->searchable()->translateLabel(),
-                TextColumn::make('name_fa')->searchable()->translateLabel(),
-                ColumnGroup::make('country', [
-                    CoutryImage::make('country_code')->label('')->searchable(),
-                    TextColumn::make('country.name_fa')->label('')->searchable(),
-                ])->label('Country')->translateLabel()
+                TextColumn::make('label')
+                    ->html()
+                    ->formatStateUsing(function(Airline $record) {
+                        $logo = '';
+                        if ($record->logo?->file) {
+                            $logo = "<img class='h-8 w-auto' src='{$record->logo->file->thumbnail_url}'/>";
+                        }
+                        $secondName = $record->name_fa ? $record->name_fa . ' - ' : '';
+                        return sprintf(<<<HTML
+                            <div class="flex gap-3">{$logo}<span>%s{$record->name}</span></div>
+                        HTML, $secondName);
+                    })
+                    ->translateLabel(),
+                // TextColumn::make('name_fa')->searchable()->translateLabel(),
+                TextColumn::make('iata_code')->label('IATA')->translateLabel(),
+                TextColumn::make('icao_code')->label('ICAO')->translateLabel(),
+                TextColumn::make('country.name_fa')
+                    ->html()
+                    ->formatStateUsing(function(Airline $record) {
+                        $image = "<img class='h-8 w-auto' src='" . asset('images/flags/1x1/' . strtolower($record->country_code) . '.svg' ) . "'/>";
+                        $secondName = $record->country->name_fa ? $record->country->name_fa . ' - ' : '';
+                        return sprintf(<<<HTML
+                            <div class="flex gap-3">{$image}<span>%s{$record->country->name}</span></div>
+                        HTML, $secondName);
+                    })
+                    ->searchable()
+                    ->label('کشور'),
+                // ColumnGroup::make('country', [
+                //     CoutryImage::make('country_code')->label(''),
+                //     TextColumn::make('country.name_fa')->label(''),
+                // ])->label('Country')->translateLabel()
             ])
             ->filters([
                 //
@@ -62,7 +89,7 @@ class AirlineResource extends Resource
                 EditAction::make(),
             ])
             ->toolbarActions([
-                BulkActionGroup::make([
+                BulkActionGroup::make([ 
                     DeleteBulkAction::make(),
                 ]),
             ]);

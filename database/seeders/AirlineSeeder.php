@@ -2,15 +2,17 @@
 
 namespace Database\Seeders;
 
+use App\Enums\FileType;
 use App\Models\Airline;
 use App\Models\Country;
+use App\Models\File;
 use App\Models\Image;
 use App\Utils\CSVReader;
 use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Http;
-use Symfony\Component\DomCrawler\Crawler;
+// use Symfony\Component\DomCrawler\Crawler;
 
 class AirlineSeeder extends Seeder
 {
@@ -73,32 +75,43 @@ class AirlineSeeder extends Seeder
                         ->where('name', $a['name'])
                         ->where('country_code', $a['country_code'])
                         ->firstOrFail();
-                    $image = new Image([
-                        'path' => 'storage/' . $a['logo'],
-                        'thumbnail_path' => 'storage/' . $a['logo']
-                    ]);
-                    $image->save();
-                    $airline->update([
-                        'image_id' => $image->id
-                    ]);
+                    $filename = array_last(explode('/', $a['logo']));
+                    if ($filename) {
+                        $file = File::firstOrCreate([
+                            'type' => FileType::Image,
+                            'filename' => $filename,
+                            'original_name' => $filename,
+                            'thumbnail' => $filename,
+                            'directory' => 'storage/images/airlines',
+                            'ext' => 'png',
+                        ], []);
+                        $airline->logo()->updateOrCreate(
+                            ['file_id' => $file->getKey(), 'collection' => 'logo'],
+                            [
+                                'title'      => $airline->label,
+                                'alt'        => 'لوگو ایرلاین ' . $airline->label,
+                                'order'      => 1
+                            ]
+                        );
+                    }
                 });
         });
     }
 
-    public function getPersianTitle(string $name): ?string
-    {
-        $url = "https://en.wikipedia.org/wiki/";
-        $url .= str_replace(' ', '_', $name);
-        $response = Http::withHeader('User-Agent', 'MyCustomUserAgent/1.0')->get($url);
-        if ($response->notFound()) {
-            return null;
-        }
-        $contents = $response->body();
-        $crawler = new Crawler(node: $contents);
-        $element = $crawler->filter('a[hreflang="fa"]');
-        if (! $element->getNode(0)) {
-            return null;
-        }
-        return trim(str_replace('– Persian', '', $element->first()->attr('title')));
-    }
+    // public function getPersianTitle(string $name): ?string
+    // {
+    //     $url = "https://en.wikipedia.org/wiki/";
+    //     $url .= str_replace(' ', '_', $name);
+    //     $response = Http::withHeader('User-Agent', 'MyCustomUserAgent/1.0')->get($url);
+    //     if ($response->notFound()) {
+    //         return null;
+    //     }
+    //     $contents = $response->body();
+    //     $crawler = new Crawler(node: $contents);
+    //     $element = $crawler->filter('a[hreflang="fa"]');
+    //     if (! $element->getNode(0)) {
+    //         return null;
+    //     }
+    //     return trim(str_replace('– Persian', '', $element->first()->attr('title')));
+    // }
 }

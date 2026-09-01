@@ -104,7 +104,7 @@ return [
     'min' => [
         'array' => 'فیلد :attribute field must have at least :min items.',
         'file' => 'فیلد :attribute field must be at least :min kilobytes.',
-        'numeric' => 'فیلد :attribute field must be at least :min.',
+        'numeric' => 'فیلد :attribute حداقل باید :min باشد.',
         'string' => 'فیلد :attribute field must be at least :min characters.',
     ],
     'min_digits' => 'فیلد :attribute field must have at least :min digits.',

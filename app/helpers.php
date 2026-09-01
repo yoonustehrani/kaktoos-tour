@@ -2,12 +2,15 @@
 
 use App\Enums\Currencies;
 use App\Models\City;
+use App\Models\Location;
 use Illuminate\Database\Query\Builder as QueryBuilder;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Storage;
-use Morilog\Jalali\Jalalian;
+use Illuminate\Support\HtmlString;
+
+// use Morilog\Jalali\Jalalian;
 
 define('SPACE', ' ');
 define('COUNTRY_CODE_REGEX', '/^[A-Z]{2}$/');
@@ -102,16 +105,33 @@ if (! function_exists('get_city_id')) {
     }
 }
 
-if (! function_exists('jalali')) {
-    function jalali(Carbon $carbon)
-    {
-        return Jalalian::fromCarbon($carbon);
-    }
-}
+// if (! function_exists('jalali')) {
+//     function jalali(Carbon $carbon)
+//     {
+//         return Jalalian::fromCarbon($carbon);
+//     }
+// }
 
 if (! function_exists('throwRelationshipTypeError')) {
     function throwRelationshipTypeError(string $relationName, string $recordClassName): never
     {
         throw new Exception($relationName . " on class " . $recordClassName . " must be either of type MorphOne or Morphmany");
+    }
+}
+
+if (! function_exists('format_location_option')) {
+    function format_location_option(Location $location): string {
+        return new HtmlString(
+            "
+                <div class='flex items-center gap-2 py-1'>
+                    <span class='text-xs rounded-full overflow-hidden bg-gray-100 text-gray-600 dark:bg-gray-800 dark:text-gray-400'>
+                        <img class='size-6' src='/images/flags/1x1/" . str($location->country_code)->lower() . ".svg' />
+                    </span>
+                    <span class='font-semibold text-gray-900 dark:text-white'>{$location->name_fa}</span>
+                    <span class='font-semibold text-gray-900 dark:text-white'>-</span>
+                    <span class='font-semibold text-gray-900 dark:text-white'>{$location->name}</span>
+                </div>
+            "
+        )->toHtml();
     }
 }

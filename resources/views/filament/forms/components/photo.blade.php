@@ -13,6 +13,6 @@
     </div>
 
     <div class="w-full mt-1 px-1 py-0.5 bg-black/5 dark:bg-white/5 rounded-sm truncate text-left">
-        <span class="text-[11px] font-medium text-gray-700 dark:text-gray-300 block truncate" :title="photo.image.filename" x-text="photo.image.filename"></span>
+        <span class="text-[11px] font-medium text-gray-700 dark:text-gray-300 block truncate" :title="photo.image.original_name" x-text="photo.image.original_name"></span>
     </div>
 </div>

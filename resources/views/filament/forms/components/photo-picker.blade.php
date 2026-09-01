@@ -91,7 +91,7 @@
                             </div>
 
                             <div class="w-full mt-1 px-1 py-0.5 bg-black/5 dark:bg-white/5 rounded-sm truncate text-left">
-                                <span class="text-[11px] font-medium text-gray-700 dark:text-gray-300 block truncate" :title="photo.filename" x-text="photo.filename"></span>
+                                <span class="text-[11px] font-medium text-gray-700 dark:text-gray-300 block truncate" :title="photo.original_name" x-text="photo.original_name"></span>
                             </div>
                         </div>
                     </template>
@@ -114,7 +114,7 @@
         </div>
 
         <!-- NEW: Secondary Metadata Modal Overlay -->
-        <div x-show="isMetaOpen" class="fixed inset-0 z-[60] flex items-center justify-center p-4 bg-black/60" x-cloak x-on:click.self="isMetaOpen = false">
+        <div x-show="isMetaOpen" class="fixed inset-0 z-60 flex items-center justify-center p-4 bg-black/60" x-cloak x-on:click.self="isMetaOpen = false">
             {{-- x-on:click.away.stop="isMetaOpen = false" --}}
             <div class="fi-modal-window bg-white dark:bg-gray-900 ring-1 ring-gray-950/5 dark:ring-white/10 rounded-xl max-w-md w-full flex flex-col overflow-hidden shadow-2xl p-6">
                 

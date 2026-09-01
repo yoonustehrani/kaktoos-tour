@@ -41,5 +41,9 @@ return [
     'airport' => [
         'label' => 'فرودگاه',
         'plural_label' => 'فرودگاه‌ها'
+    ],
+    'hotel' => [
+        'label' => 'هتل',
+        'plural_label' => 'هتل‌ها'
     ]
 ];

@@ -7,7 +7,9 @@
     "license": "MIT",
     "require": {
         "php": "^8.2",
+        "ariaieboy/filament-jalali": "^2.2",
         "filament/filament": "^4.0",
+        "intervention/image": "^4.3",
         "laravel/framework": "^12.0",
         "laravel/octane": "^2.8",
         "laravel/sanctum": "^4.0",

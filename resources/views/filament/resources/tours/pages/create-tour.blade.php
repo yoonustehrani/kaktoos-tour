@@ -1,6 +1,8 @@
 <x-filament-panels::page>
-    <div x-data>
-        <p x-text="$wire.data.title || 'Nothing typed yet...'"></p>
+    <div x-data="{data: $wire.data}">
+        {{-- <template x-if='data.cover_image !== null'>
+            <img :src='data.cover_image.image.url' alt="">
+        </template> --}}
     </div>
     {{ $this->form }}
 </x-filament-panels::page>
