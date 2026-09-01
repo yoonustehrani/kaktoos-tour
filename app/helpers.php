@@ -2,6 +2,7 @@
 
 use App\Enums\Currencies;
 use App\Models\City;
+use App\Models\Hotel;
 use App\Models\Location;
 use Illuminate\Database\Query\Builder as QueryBuilder;
 use Illuminate\Database\Eloquent\Builder;
@@ -120,18 +121,31 @@ if (! function_exists('throwRelationshipTypeError')) {
 }
 
 if (! function_exists('format_location_option')) {
-    function format_location_option(Location $location): string {
+    function format_location_option(Location $record): string {
         return new HtmlString(
             "
                 <div class='flex items-center gap-2 py-1'>
                     <span class='text-xs rounded-full overflow-hidden bg-gray-100 text-gray-600 dark:bg-gray-800 dark:text-gray-400'>
-                        <img class='size-6' src='/images/flags/1x1/" . str($location->country_code)->lower() . ".svg' />
+                        <img class='size-6' src='/images/flags/1x1/" . str($record->country_code)->lower() . ".svg' />
                     </span>
-                    <span class='font-semibold text-gray-900 dark:text-white'>{$location->name_fa}</span>
+                    <span class='font-semibold text-gray-900 dark:text-white'>{$record->name_fa}</span>
                     <span class='font-semibold text-gray-900 dark:text-white'>-</span>
-                    <span class='font-semibold text-gray-900 dark:text-white'>{$location->name}</span>
+                    <span class='font-semibold text-gray-900 dark:text-white'>{$record->name}</span>
                 </div>
             "
         )->toHtml();
+    }
+}
+
+if (! function_exists('format_hotel_option')) {
+    function format_hotel_option(Hotel $record) {
+        // $logo = '';
+        // if ($record->logo?->file) {
+        //     $logo = "<img class='h-8 w-auto' src='{$record->logo->file->thumbnail_url}'/>";
+        // }
+        $secondName = $record->name_fa ? $record->name_fa . ' - ' : '';
+        return sprintf(<<<HTML
+            <div class="flex items-center gap-3"><span>%s{$record->name}</span></div>
+        HTML, $secondName);
     }
 }

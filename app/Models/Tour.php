@@ -33,6 +33,7 @@ class Tour extends Model
             'travel_type'
         ];
     }
+
     protected function casts(): array
     {
         return [
@@ -60,7 +61,6 @@ class Tour extends Model
     public function destinations()
     {
         return $this->belongsToMany(Location::class, 'destinations')
-            // ->using(Destination::class)
             ->withPivot(['number_of_nights', 'requires_visa', 'visa_preparation_days']);
     }
 

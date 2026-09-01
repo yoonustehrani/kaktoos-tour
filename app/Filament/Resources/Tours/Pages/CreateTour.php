@@ -2,6 +2,7 @@
 
 namespace App\Filament\Resources\Tours\Pages;
 
+use App\Enums\TourStatus;
 use App\Filament\Resources\Tours\Schemas\CreateTourForm;
 use App\Filament\Resources\Tours\TourResource;
 use Filament\Actions;
@@ -25,5 +26,13 @@ class CreateTour extends CreateRecord
     public function form(Schema $schema): Schema
     {
         return CreateTourForm::configure($schema);
+    }
+
+    #[Override]
+    protected function mutateFormDataBeforeCreate(array $data): array
+    {
+        $data['status'] = TourStatus::DRAFT;
+        $data['slug'] = str_replace(' ', '-', $data['title']);
+        return $data;
     }
 }
