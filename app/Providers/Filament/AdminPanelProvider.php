@@ -38,6 +38,10 @@ class AdminPanelProvider extends PanelProvider
             ->profile(isSimple: false)
             ->colors([
                 'primary' => Color::Amber,
+
+                'pink' => Color::Pink,
+                'purple' => Color::Purple,
+                'sky' => Color::Sky,
             ])
             ->assets([
                 Js::make('photo-picker-script', Vite::asset('resources/js/photo-picker.js'))->module(),

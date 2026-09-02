@@ -13,13 +13,16 @@ use App\Filament\Resources\Tours\Pages\ListTours;
 use App\Filament\Resources\Tours\Pages\CreateTour;
 use App\Filament\Resources\Tours\Pages\EditTour;
 use App\Enums\TourType;
+use App\Filament\Resources\Locations\LocationResource;
 use App\Filament\Resources\TourResource\Pages;
 use App\Filament\Resources\TourResource\RelationManagers;
 use App\Filament\Traits\ResourceCommonMethods;
 use App\Models\Tour;
+use Filament\Actions\EditAction;
 use Filament\Forms;
 use Filament\Resources\Resource;
 use Filament\Tables;
+use Filament\Tables\Enums\FiltersLayout;
 use Filament\Tables\Table;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
@@ -49,14 +52,29 @@ class TourResource extends Resource
     public static function table(Table $table): Table
     {
         return $table
+            ->defaultSort('created_at', 'desc')
             ->columns([
-                ImageColumn::make('image_src')->label('Unique Image')->translateLabel()->checkFileExistence(false),
+                TextColumn::make('row')
+                    ->translateLabel()
+                    ->rowIndex(),
                 TextColumn::make('title')->searchable()->translateLabel(),
                 TextColumn::make('origin.name_fa')->translateLabel(),
+                TextColumn::make('destinations')
+                    ->formatStateUsing(fn($record) => $record->destinations
+                        ->map('format_location_option')
+                        // ->map(fn($location) => '<a href="' . LocationResource::getUrl('edit', ['record' => $location->getKey()]) .  '">' . format_location_option($location) . '</a>')
+                        ->implode('<span>,</span>')
+                    )
+                    ->html()
+                    ->label('مقصد(ها)'),
                 // Tables\Columns\TextColumn::make('destinations.location.name_fa')->translateLabel(),
                 TextColumn::make('type')->badge()
                     ->label('Tour type')
-                    ->translateLabel()
+                    ->translateLabel(),
+                TextColumn::make('created_at')
+                    ->jalaliDateTime()
+                    ->sortable()
+                    ->translateLabel(),
             ])
             ->filters([
                 SelectFilter::make('type')
@@ -64,17 +82,9 @@ class TourResource extends Resource
                     ->multiple()
                     ->label('Tour type')
                     ->translateLabel()
-                    // ->queries(
-                    //     true: fn (Builder $query) => $query->where('is_inbound', true),
-                    //     false: fn (Builder $query) => $query->where('is_inbound', false),
-                    //     blank: fn (Builder $query) => $query, // In this example, we do not want to filter the query when it is blank.
-                    // )
-            ])
+            ], FiltersLayout::AboveContentCollapsible)
             ->recordActions([
-                Action::make('edit')->translateLabel()->url(function(Model $record) {
-                    return route('tours.edit', ['tour' => $record->id]);
-                })->icon('heroicon-m-pencil-square')
-                // Tables\Actions\EditAction::make(),
+                EditAction::make(),
             ])
             ->toolbarActions([
                 BulkActionGroup::make([

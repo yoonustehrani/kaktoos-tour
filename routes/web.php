@@ -13,7 +13,9 @@ Route::middleware([\Filament\Http\Middleware\Authenticate::class])->group(functi
     Route::get('/calendar', Calendar::class);
 });
 
-Route::get('/', fn() => phpinfo());
+Route::get('/', function() {
+    return App\Models\Tour::first();
+});
 // Route::get('/calendar.csv', function() {
 //     $keys = ['date', 'event_name', 'event_type', 'is_off'];
 //     $csv = implode(',', $keys);
