@@ -149,3 +149,32 @@ if (! function_exists('format_hotel_option')) {
         HTML, $secondName);
     }
 }
+
+if (! function_exists('get_locations')) {
+    function get_locations(bool $destination, ?string $search = null): array {
+        $query =  Location::query();
+        if ($destination) {
+            $query->notOrigin();
+        } else {
+            $query->origin();
+        }
+
+        return $query
+            ->when(
+                $search,
+                fn ($query) => $query->where(function ($q) use ($search) {
+                    $q->where('name', 'ilike', "%{$search}%")
+                        ->orWhere('name_fa', 'ilike', "%{$search}%")
+                        ->orWhereHas(
+                            'country', fn ($cq) => $cq->where('name', 'ilike', "%{$search}%")->orWhere('name_fa', 'ilike', "%{$search}%")
+                        );
+                })
+            )
+            ->limit(5)
+            ->get()
+            ->mapWithKeys(fn (Location $location) => [
+                $location->id => format_location_option($location),
+            ])
+            ->toArray();
+    };
+}

@@ -16,10 +16,15 @@ use App\Enums\TourType;
 use App\Filament\Resources\Locations\LocationResource;
 use App\Filament\Resources\TourResource\Pages;
 use App\Filament\Resources\TourResource\RelationManagers;
+use App\Filament\Resources\Tours\Pages\ManageTourPackages;
+use App\Filament\Resources\Tours\Pages\ViewTour;
+use App\Filament\Resources\Tours\Tables\ToursTable;
 use App\Filament\Traits\ResourceCommonMethods;
+use App\Models\Location;
 use App\Models\Tour;
 use Filament\Actions\EditAction;
 use Filament\Forms;
+use Filament\Forms\Components\Select;
 use Filament\Resources\Resource;
 use Filament\Tables;
 use Filament\Tables\Enums\FiltersLayout;
@@ -51,46 +56,7 @@ class TourResource extends Resource
 
     public static function table(Table $table): Table
     {
-        return $table
-            ->defaultSort('created_at', 'desc')
-            ->columns([
-                TextColumn::make('row')
-                    ->translateLabel()
-                    ->rowIndex(),
-                TextColumn::make('title')->searchable()->translateLabel(),
-                TextColumn::make('origin.name_fa')->translateLabel(),
-                TextColumn::make('destinations')
-                    ->formatStateUsing(fn($record) => $record->destinations
-                        ->map('format_location_option')
-                        // ->map(fn($location) => '<a href="' . LocationResource::getUrl('edit', ['record' => $location->getKey()]) .  '">' . format_location_option($location) . '</a>')
-                        ->implode('<span>,</span>')
-                    )
-                    ->html()
-                    ->label('مقصد(ها)'),
-                // Tables\Columns\TextColumn::make('destinations.location.name_fa')->translateLabel(),
-                TextColumn::make('type')->badge()
-                    ->label('Tour type')
-                    ->translateLabel(),
-                TextColumn::make('created_at')
-                    ->jalaliDateTime()
-                    ->sortable()
-                    ->translateLabel(),
-            ])
-            ->filters([
-                SelectFilter::make('type')
-                    ->options(TourType::class)
-                    ->multiple()
-                    ->label('Tour type')
-                    ->translateLabel()
-            ], FiltersLayout::AboveContentCollapsible)
-            ->recordActions([
-                EditAction::make(),
-            ])
-            ->toolbarActions([
-                BulkActionGroup::make([
-                    DeleteBulkAction::make(),
-                ]),
-            ]);
+        return ToursTable::configure($table);
     }
 
     public static function getRelations(): array
@@ -106,6 +72,8 @@ class TourResource extends Resource
             'index' => ListTours::route('/'),
             'create' => CreateTour::route('/create'),
             'edit' => EditTour::route('/{record}/edit'),
+            'view' => ViewTour::route('/{record}'),
+            'packages' => ManageTourPackages::route('/{record}/packages')
         ];
     }
 }

@@ -83,16 +83,16 @@ class CreateTourForm
             ->schema([
                 Select::make('type')
                     ->label('نوع تور')
-                    ->options(TourType::class)
-                    // ->options(
-                    //     collect(TourType::cases())->mapWithKeys(fn($item) => [$item->value => sprintf(
-                    //             '<div class="flex items-center gap-2">%s <span>%s</span></div>',
-                    //             svg($item->getIcon(), 'w-5 h-5 text-gray-500')->toHtml(),
-                    //             $item->getLabel()
-                    //         )])->toArray()
-                    // )
-                    // ->enum(TourType::class)
-                    // ->allowHtml()
+                    // ->options(TourType::class)
+                    ->options(
+                        collect(TourType::cases())->mapWithKeys(fn($item) => [$item->value => sprintf(
+                                '<div class="flex items-center gap-2 p-1">%s <span>%s</span></div>',
+                                svg($item->getIcon(), 'w-5 h-5 text-gray-500')->toHtml(),
+                                $item->getLabel()
+                            )])->toArray()
+                    )
+                    ->enum(TourType::class)
+                    ->allowHtml()
                     ->required()
                     ->afterStateUpdated(function(?TourType $state, Set $set) {
                         if ($state === TourType::ONEDAY) {
@@ -119,33 +119,6 @@ class CreateTourForm
 
     protected static function StepLocations(): Step
     {
-        $getLocations = function (bool $destination, ?string $search = null): array {
-            $query =  Location::query();
-            if ($destination) {
-                $query->notOrigin();
-            } else {
-                $query->origin();
-            }
-
-            return $query
-                ->when(
-                    $search,
-                    fn ($query) => $query->where(function ($q) use ($search) {
-                        $q->where('name', 'ilike', "%{$search}%")
-                            ->orWhere('name_fa', 'ilike', "%{$search}%")
-                            ->orWhereHas(
-                                'country', fn ($cq) => $cq->where('name', 'ilike', "%{$search}%")->orWhere('name_fa', 'ilike', "%{$search}%")
-                            );
-                    })
-                )
-                ->limit(5)
-                ->get()
-                ->mapWithKeys(fn (Location $location) => [
-                    $location->id => format_location_option($location),
-                ])
-                ->toArray();
-        };
-
         return Step::make('مبدا و مقصد')
             ->columns(2)
             ->schema([
@@ -154,8 +127,8 @@ class CreateTourForm
                     ->searchable()
                     ->preload()
                     ->allowHtml()
-                    ->options(fn (): array => $getLocations(destination: false))
-                    ->getSearchResultsUsing(fn (string $search): array => $getLocations(destination: false, search: $search))
+                    ->options(fn (): array => get_locations(destination: false))
+                    ->getSearchResultsUsing(fn (string $search): array => get_locations(destination: false, search: $search))
                     ->getOptionLabelUsing(function ($value): ?string {
                         $location = Location::find($value);
 
@@ -175,8 +148,8 @@ class CreateTourForm
                             ->searchable()
                             ->preload()
                             ->allowHtml()
-                            ->options(fn (): array => $getLocations(destination: true))
-                            ->getSearchResultsUsing(fn (string $search): array => $getLocations(destination: true, search: $search))
+                            ->options(fn (): array => get_locations(destination: true))
+                            ->getSearchResultsUsing(fn (string $search): array => get_locations(destination: true, search: $search))
                             ->getOptionLabelUsing(function ($value): ?string {
                                 $location = Location::with('country')->find($value);
 
