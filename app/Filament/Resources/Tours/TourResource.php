@@ -18,6 +18,7 @@ use App\Filament\Resources\TourResource\Pages;
 use App\Filament\Resources\TourResource\RelationManagers;
 use App\Filament\Resources\Tours\Pages\ManageTourPackages;
 use App\Filament\Resources\Tours\Pages\ViewTour;
+use App\Filament\Resources\Tours\RelationManagers\PackagesRelationManager;
 use App\Filament\Resources\Tours\Tables\ToursTable;
 use App\Filament\Traits\ResourceCommonMethods;
 use App\Models\Location;
@@ -62,7 +63,7 @@ class TourResource extends Resource
     public static function getRelations(): array
     {
         return [
-            //
+            // 'packages' => PackagesRelationManager::class
         ];
     }
 
