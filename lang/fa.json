@@ -66,5 +66,8 @@
     "Save & Apply": "ذخیره و اعمال",
     "Cancel": "لغو",
     "Row": "ردیف",
-    "Created at": "تاریخ ایجاد"
+    "Created at": "تاریخ ایجاد",
+    "Start date": "تاریخ شروع",
+    "End date": "تاریخ پایان",
+    "Capacity": "ظرفیت"
 }

@@ -8,7 +8,7 @@ trait HasMetaProperty
     public function meta(): CastsAttribute
     {
         return new CastsAttribute(
-            get: fn() => json_decode($this->attributes['meta']),
+            get: fn() => json_decode($this->attributes['meta'], true),
             set: fn($value) => json_encode($value)
         );
     }

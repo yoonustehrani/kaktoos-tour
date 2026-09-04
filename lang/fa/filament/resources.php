@@ -49,5 +49,9 @@ return [
     'hotel' => [
         'label' => 'هتل',
         'plural_label' => 'هتل‌ها'
+    ],
+    'tour date' => [
+        'label' => 'تاریخ تور',
+        'plural_label' => 'تاریخ های تور'
     ]
 ];

@@ -1,6 +1,8 @@
 <?php
 
 use App\Enums\Currencies;
+use App\Models\Airline;
+use App\Models\Airport;
 use App\Models\City;
 use App\Models\Hotel;
 use App\Models\Location;
@@ -122,12 +124,52 @@ if (! function_exists('throwRelationshipTypeError')) {
 }
 
 if (! function_exists('format_location_option')) {
-    function format_location_option(Location $record): string {
+    function format_location_option(City|Location $record): string {
         return new HtmlString(
             "
                 <div class='flex items-center gap-2 py-1'>
                     <span class='text-xs rounded-full overflow-hidden bg-gray-100 text-gray-600 dark:bg-gray-800 dark:text-gray-400'>
                         <img class='size-6' src='/images/flags/1x1/" . str($record->country_code)->lower() . ".svg' />
+                    </span>
+                    <span class='font-semibold text-gray-900 dark:text-white'>{$record->name_fa}</span>
+                    <span class='font-semibold text-gray-900 dark:text-white'>-</span>
+                    <span class='font-semibold text-gray-900 dark:text-white'>{$record->name}</span>
+                </div>
+            "
+        )->toHtml();
+    }
+}
+
+if (! function_exists('format_airport_option')) {
+    function format_airport_option(Airport $record)
+    {
+        return new HtmlString(
+            "
+                <div class='flex items-center gap-2 py-1'>
+                    <span class='text-xs rounded-full overflow-hidden bg-gray-100 text-gray-600 dark:bg-gray-800 dark:text-gray-400'>
+                        <img class='size-6' src='/images/flags/1x1/" . str($record->country_code)->lower() . ".svg' />
+                    </span>
+                    <span class='font-semibold text-gray-900 dark:text-white'>{$record->iata_code}:</span>
+                    <span class='font-semibold text-gray-900 dark:text-white'>{$record->name_fa}</span>
+                    <span class='font-semibold text-gray-900 dark:text-white'>-</span>
+                    <span class='font-semibold text-gray-900 dark:text-white'>{$record->name}</span>
+                </div>
+            "
+        )->toHtml();
+    }
+}
+
+if (! function_exists('format_airline_option')) {
+    function format_airline_option(Airline $record)
+    {
+        $logo = $record->logo?->file
+            ? "<img class='size-6' src='{$record->logo->file->thumbnail_url}' />"
+            : '';
+        return new HtmlString(
+            "
+                <div class='flex items-center gap-2 py-1'>
+                    <span class='text-xs rounded-full overflow-hidden bg-gray-100 text-gray-600 dark:bg-gray-800 dark:text-gray-400'>
+                        {$logo}
                     </span>
                     <span class='font-semibold text-gray-900 dark:text-white'>{$record->name_fa}</span>
                     <span class='font-semibold text-gray-900 dark:text-white'>-</span>
@@ -152,12 +194,15 @@ if (! function_exists('format_hotel_option')) {
 }
 
 if (! function_exists('get_locations')) {
-    function get_locations(bool $destination, ?string $search = null): array {
+    function get_locations(?bool $destination = null, ?string $search = null): array {
         $query =  Location::query();
-        if ($destination) {
-            $query->notOrigin();
-        } else {
-            $query->origin();
+        
+        if ($destination !== null) {
+            if ($destination) {
+                $query->notOrigin();
+            } else {
+                $query->origin();
+            }
         }
 
         return $query
@@ -178,6 +223,58 @@ if (! function_exists('get_locations')) {
             ])
             ->toArray();
     };
+}
+
+if (! function_exists('get_airlines')) {
+    function get_airlines(?string $search = null)
+    {
+        return Airline::query()
+            ->when($search, function ($q) use($search) {
+                $q->where('name', 'like', "%{$search}%")
+                    ->orWhere('name_fa', 'like', "%{$search}%");
+            })
+            ->with('logo')
+            ->limit(5)
+            ->get()
+            ->mapWithKeys(fn (Airline $airline) => [
+                $airline->id => format_airline_option($airline),
+            ])
+            ->toArray();
+    }
+}
+
+if (! function_exists('get_cities')) {
+    function get_cities(?string $search = null) {
+        return City::query()
+            ->when($search, function ($q) use($search) {
+                $q->where('name', 'like', "%{$search}%")
+                    ->orWhere('name_fa', 'like', "%{$search}%");
+            })
+            ->limit(5)
+            ->get()
+            ->mapWithKeys(fn (City $city) => [
+                $city->id => format_location_option($city),
+            ])
+            ->toArray();
+    }
+}
+
+if (! function_exists('get_airports')) {
+    function get_airports(?string $search = null)
+    {
+        return Airport::query()
+            ->when($search, function ($q) use($search) {
+                $q->where('name', 'like', "%{$search}%")
+                    ->orWhere('name_fa', 'like', "%{$search}%")
+                    ->orWhere('iata_code', 'like', "%{$search}%");
+            })
+            ->limit(5)
+            ->get()
+            ->mapWithKeys(fn (Airport $airport) => [
+                $airport->id => format_airport_option($airport),
+            ])
+            ->toArray();
+    }
 }
 
 if (! function_exists('get_enum_icon_options')) {
