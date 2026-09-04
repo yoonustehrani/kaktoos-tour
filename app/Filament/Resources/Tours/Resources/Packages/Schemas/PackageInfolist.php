@@ -12,14 +12,17 @@ class PackageInfolist
         return $schema
             ->components([
                 TextEntry::make('title')
+                    ->translateLabel()
                     ->placeholder('-'),
                 TextEntry::make('order')
                     ->numeric(),
                 TextEntry::make('created_at')
-                    ->dateTime()
+                    ->translateLabel()
+                    ->jalaliDateTime()
                     ->placeholder('-'),
                 TextEntry::make('updated_at')
-                    ->dateTime()
+                    ->translateLabel()
+                    ->jalaliDateTime()
                     ->placeholder('-'),
             ]);
     }

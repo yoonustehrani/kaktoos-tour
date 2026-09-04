@@ -5,6 +5,7 @@ namespace App\Models;
 use Database\Factories\TourFactory;
 use App\Enums\TourPaymentType;
 use App\Enums\TourStatus;
+use App\Enums\TourTravelType;
 use App\Enums\TourType;
 use App\Traits\HasMedia;
 use App\Traits\HasMetaProperty;
@@ -37,6 +38,7 @@ class Tour extends Model
     protected function casts(): array
     {
         return [
+            'travel_type' => TourTravelType::class,
             'type' => TourType::class,
             'status' => TourStatus::class,
             'payment_type' => TourPaymentType::class
