@@ -14,12 +14,13 @@ use function Symfony\Component\Clock\now;
 class TourDate extends Model
 {
     use HasMetaProperty, HasFactory;
-    protected $fillable = ['status', 'start_date', 'end_date', 'capacity'];
+    protected $fillable = ['tour_id', 'status', 'start_date', 'end_date', 'capacity'];
+
+    public $timestamps = false;
     
     public function casts()
     {
         return [
-            'status' => TourDateStatus::class,
             'start_date' => 'datetime',
             'end_date' => 'datetime',
         ];

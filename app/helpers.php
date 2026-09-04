@@ -4,6 +4,7 @@ use App\Enums\Currencies;
 use App\Models\City;
 use App\Models\Hotel;
 use App\Models\Location;
+use Filament\Support\Contracts\HasIcon;
 use Illuminate\Database\Query\Builder as QueryBuilder;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Support\Carbon;
@@ -177,4 +178,14 @@ if (! function_exists('get_locations')) {
             ])
             ->toArray();
     };
+}
+
+if (! function_exists('get_enum_icon_options')) {
+    function get_enum_icon_options(array $enum_cases): array {
+        return collect($enum_cases)->mapWithKeys(fn($item) => [$item->value => sprintf(
+            '<div class="flex items-center gap-2 p-1">%s <span>%s</span></div>',
+            svg($item?->getIcon(), 'w-5 h-5 text-gray-500')->toHtml(),
+            $item?->getLabel()
+        )])->toArray();
+    }
 }

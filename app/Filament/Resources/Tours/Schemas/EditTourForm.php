@@ -46,13 +46,8 @@ class EditTourForm
                 Grid::make(1)
                     ->schema([
                         self::SectionOne(),
-                        Section::make()
-                            ->schema([
-                                PhotoPicker::make('gallery')
-                                    ->label('گالری تصاویر')
-                                    ->collection('gallery')
-                                    ->multiple(),
-                            ])
+                        // self::SectionLocations(),
+                        self::SectionGallery()
                     ])->columnSpan(4),
                 Grid::make(1)
                     ->schema([
@@ -64,33 +59,18 @@ class EditTourForm
                                     ->options(TourStatus::class),
                             ])
                     ])->columnSpan(2),
-                // Wizard::make([
-                //     self::StepOne(),
-                //     self::StepImage(),
-                //     // self::StepLocations(),
-                //     // self::stepAirlines(),
-                //     // self::stepDates(),
-                //     // self::stepPackages()
-                // ])->columnSpanFull()
-                // ->columnSpan(4),
             ]);
     }
 
     protected static function SectionOne(): Section
     {
-        return Section::make('')
+        return Section::make('اطلاعات تور')
+            ->icon('fas-info')
             ->columns(3)
             ->schema([
                 Select::make('type')
                     ->label('نوع تور')
-                    // ->options(TourType::class)
-                    ->options(
-                        collect(TourType::cases())->mapWithKeys(fn($item) => [$item->value => sprintf(
-                                '<div class="flex items-center gap-2 p-1">%s <span>%s</span></div>',
-                                svg($item->getIcon(), 'w-5 h-5 text-gray-500')->toHtml(),
-                                $item->getLabel()
-                            )])->toArray()
-                    )
+                    ->options(get_enum_icon_options(TourType::cases()))
                     ->enum(TourType::class)
                     ->allowHtml()
                     ->required()
@@ -112,17 +92,20 @@ class EditTourForm
                     ->required(),
                 Select::make('travel_type')
                     ->label('نوع سفر')
-                    ->options(TourTravelType::class)
+                    ->options(get_enum_icon_options(TourTravelType::cases()))
+                    ->enum(TourTravelType::class)
+                    ->allowHtml()
                     ->required()
                     ->reactive(),
                 self::AirlinesField()
             ]);
     }
 
-    protected static function StepLocations(): Step
+    protected static function SectionLocations(): Section
     {
-        return Step::make('مبدا و مقصد')
+        return Section::make('مبدا و مقصد')
             ->columns(2)
+            ->icon('fas-map-marker-alt')
             ->schema([
                 Select::make('origin_id')
                     ->label('مبدا')
@@ -141,8 +124,8 @@ class EditTourForm
                 Repeater::make('destinations')
                     ->label('مقصد ها')
                     ->relationship('destinations')
-                    ->orderColumn('order')
-                    ->columns(4)
+                    ->orderColumn('destinations.order')
+                    ->columns(3)
                     ->columnSpanFull()
                     ->schema([
                        Select::make('location_id')
@@ -200,6 +183,18 @@ class EditTourForm
             ]);
     }
 
+    protected static function SectionGallery(): Section
+    {
+        return Section::make('گالری تصاویر')
+            ->schema([
+                PhotoPicker::make('gallery')
+                    ->label('گالری تصاویر')
+                    ->collection('gallery')
+                    ->multiple()
+                    ->hiddenLabel(),
+            ])->icon('fas-images');
+    }
+
     protected static function AirlinesField(): Select
     {
         $formatAirline = function(Airline $record) {
@@ -222,36 +217,9 @@ class EditTourForm
             ->preload()
             ->getOptionLabelFromRecordUsing($formatAirline)
             ->allowHtml()
-            ->columnSpanFull();
+            ->columnSpan(2);
             // ->visible(fn(Get $get) => $get('travel_type') === TourTravelType::FLIGHT);
     }
-
-    // protected static function stepDates(): Step
-    // {
-    //     return Step::make('تاریخ های برگزاری')
-    //         ->schema([
-    //             Repeater::make('dates')
-    //                 ->relationship('dates')
-    //                 ->label('تاریخ ها')
-    //                 ->columns(3)
-    //                 ->schema([
-    //                     DatePicker::make('start_date')
-    //                         ->label('تاریخ شروع')
-    //                         ->jalali()
-    //                         ->required(),
-    //                     DatePicker::make('end_date')
-    //                         ->label('تاریخ پایان')
-    //                         ->jalali()
-    //                         ->after('start_date')
-    //                         ->required(),
-    //                     TextInput::make('capacity')
-    //                         ->label('ظرفیت')
-    //                         ->numeric()
-    //                 ])->mutateRelationshipDataBeforeCreateUsing(function($state) {
-    //                     $state['status'] = TourDateStatus::ACTIVE;
-    //                 })
-    //         ]);
-    // }
 
     protected static function saveButton()
     {

@@ -18,9 +18,8 @@ return new class extends Migration
             $table->date('start_date');
             $table->date('end_date');
             $table->smallInteger('capacity')->unsigned()->nullable();
-            $table->tinyInteger('status')->unsigned();
+            $table->boolean('is_active')->default(false);
             $table->json('meta')->default(json_encode(null));
-            $table->timestamps();
         });
     }
 

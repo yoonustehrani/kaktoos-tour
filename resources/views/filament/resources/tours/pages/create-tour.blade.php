@@ -4,8 +4,12 @@
             <img :src='data.cover_image.image.url' alt="">
         </template> --}}
     </div>
-    {{ $this->form }}
-    <x-filament::actions
-        :actions="$this->getFormActions()"
-    />
+    <form wire:submit="create">
+        {{ $this->form }}
+        <div class="mt-4 py-3">
+            <x-filament::actions
+                :actions="$this->getFormActions()"
+            />
+        </div>
+    </form>
 </x-filament-panels::page>

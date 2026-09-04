@@ -31,6 +31,7 @@ use Filament\Schemas\Components\Utilities\Set;
 use Filament\Schemas\Components\Wizard;
 use Filament\Schemas\Components\Wizard\Step;
 use Filament\Schemas\Schema;
+use Filament\Support\Icons\Heroicon;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Arr;
 use Illuminate\Support\HtmlString;
@@ -43,12 +44,12 @@ class CreateTourForm
             ->columns(6)
             ->components([
                 Wizard::make([
-                    self::StepOne(),
-                    self::StepImage(),
-                    self::StepLocations(),
-                    self::stepAirlines(),
-                    self::stepDates(),
-                    self::stepPackages()
+                    self::StepOne()->icon('fas-plus'),
+                    self::StepImage()->icon('fas-image'),
+                    self::StepLocations()->icon('fas-map-marker-alt'),
+                    self::stepAirlines()->icon('fas-plane'),
+                    self::stepDates()->icon('fas-calendar-alt'),
+                    self::stepPackages()->icon(Heroicon::OutlinedRectangleStack)
                 ])->columnSpanFull()
                 // ->columnSpan(4),
                 // Grid::make(1)
@@ -112,7 +113,9 @@ class CreateTourForm
                     ->required(),
                 Select::make('travel_type')
                     ->label('نوع سفر')
-                    ->options(TourTravelType::class)
+                    ->options(get_enum_icon_options(TourTravelType::cases()))
+                    ->enum(TourTravelType::class)
+                    ->allowHtml()
                     ->required(),
             ]);
     }
@@ -257,9 +260,7 @@ class CreateTourForm
                         TextInput::make('capacity')
                             ->label('ظرفیت')
                             ->numeric()
-                    ])->mutateRelationshipDataBeforeCreateUsing(function($state) {
-                        $state['status'] = TourDateStatus::ACTIVE;
-                    })
+                    ])
             ]);
     }
 
@@ -316,7 +317,7 @@ class CreateTourForm
                                         $hotel = Hotel::find($value);
                                         return $hotel ? format_hotel_option($hotel) : null;
                                     })
-                                    ->createOptionForm(fn($schema) => HotelResource::form($schema))
+                                    // ->createOptionForm(fn($schema) => HotelResource::form($schema))
                                     ->required(),
                                 TextInput::make('number_of_nights')
                                     ->label('شب های اقامت')
@@ -336,7 +337,8 @@ class CreateTourForm
                             })
                             ->columns(3)
                             ->columnSpanFull()
-                    ])->columnSpanFull()
+                    ])->columnSpanFull(),
+                // self::saveButton()
             ]);
     }
 
