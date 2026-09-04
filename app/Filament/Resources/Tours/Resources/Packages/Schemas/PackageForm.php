@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Filament\Resources\Packages\Schemas;
+namespace App\Filament\Resources\Tours\Resources\Packages\Schemas;
 
 use Filament\Forms\Components\TextInput;
 use Filament\Schemas\Schema;
@@ -11,12 +11,11 @@ class PackageForm
     {
         return $schema
             ->components([
-                TextInput::make('title'),
+                TextInput::make('title')
+                    ->default(null),
                 TextInput::make('order')
                     ->required()
                     ->numeric(),
-                TextInput::make('tour_id')
-                    ->required(),
             ]);
     }
 }

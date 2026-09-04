@@ -14,6 +14,10 @@ return [
         'label' => 'تور',
         'plural_label' => 'تورها'
     ],
+    'package' => [
+        'label' => 'پکیج',
+        'plural_label' => 'پکیج‌ها'
+    ],
     'category' => [
         'label' => 'دسته‌بندی',
         'plural_label' => 'دسته‌بندی‌ها'

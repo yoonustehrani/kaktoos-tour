@@ -9,12 +9,13 @@ use App\Filament\Resources\Tours\Pages\EditTour;
 use App\Filament\Resources\Tours\Pages\ManageTourPackages;
 use App\Filament\Resources\Tours\Pages\ViewTour;
 use App\Filament\Resources\Tours\RelationManagers\DatesRelationManager;
+use App\Filament\Resources\Tours\RelationManagers\PackagesRelationManager;
 use App\Filament\Resources\Tours\Tables\ToursTable;
 use App\Filament\Traits\ResourceCommonMethods;
 use App\Models\Tour;
 use Filament\Resources\Resource;
 use Filament\Tables\Table;
-
+use Override;
 
 class TourResource extends Resource
 {
@@ -27,6 +28,8 @@ class TourResource extends Resource
     protected static string | \BackedEnum | null $navigationIcon = 'fas-suitcase';
 
     protected static ?int $navigationSort = 1;
+
+    protected static ?string $recordTitleAttribute = 'title';
 
     public static function form(Schema $schema): Schema
     {
@@ -44,7 +47,7 @@ class TourResource extends Resource
     public static function getRelations(): array
     {
         return [
-            
+            'packages' => PackagesRelationManager::class
         ];
     }
 

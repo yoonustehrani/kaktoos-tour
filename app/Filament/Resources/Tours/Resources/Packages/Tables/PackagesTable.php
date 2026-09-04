@@ -1,10 +1,11 @@
 <?php
 
-namespace App\Filament\Resources\Packages\Tables;
+namespace App\Filament\Resources\Tours\Resources\Packages\Tables;
 
 use Filament\Actions\BulkActionGroup;
 use Filament\Actions\DeleteBulkAction;
 use Filament\Actions\EditAction;
+use Filament\Actions\ViewAction;
 use Filament\Tables\Columns\TextColumn;
 use Filament\Tables\Table;
 
@@ -19,7 +20,6 @@ class PackagesTable
                 TextColumn::make('order')
                     ->numeric()
                     ->sortable(),
-                TextColumn::make('tour_id'),
                 TextColumn::make('created_at')
                     ->dateTime()
                     ->sortable()
@@ -33,6 +33,7 @@ class PackagesTable
                 //
             ])
             ->recordActions([
+                ViewAction::make(),
                 EditAction::make(),
             ])
             ->toolbarActions([

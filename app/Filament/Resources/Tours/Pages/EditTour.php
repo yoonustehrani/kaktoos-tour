@@ -24,10 +24,6 @@ class EditTour extends EditRecord
     protected function getHeaderActions(): array
     {
         return [
-            Action::make('view-packages')
-                ->button()
-                ->label('پکیج ها')
-                ->url(fn() => TourResource::getUrl('packages', ['record' => $this->getRecord()->getKey()])),
             DeleteAction::make(),
         ];
     }

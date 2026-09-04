@@ -1,8 +1,8 @@
 <?php
 
-namespace App\Filament\Resources\Packages\Pages;
+namespace App\Filament\Resources\Tours\Resources\Packages\Pages;
 
-use App\Filament\Resources\Packages\PackageResource;
+use App\Filament\Resources\Tours\Resources\Packages\PackageResource;
 use Filament\Resources\Pages\CreateRecord;
 
 class CreatePackage extends CreateRecord
