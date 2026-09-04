@@ -14,21 +14,28 @@ class PackagesTable
     public static function configure(Table $table): Table
     {
         return $table
+            ->defaultSort('order')
             ->columns([
                 TextColumn::make('title')
-                    ->searchable(),
+                    ->translateLabel()
+                    ->searchable()
+                    ->placeholder('-'),
                 TextColumn::make('order')
+                    ->label('ترتیب نمایش')
                     ->numeric()
                     ->sortable(),
                 TextColumn::make('created_at')
-                    ->dateTime()
+                    ->translateLabel()
+                    ->jalaliDateTime()
                     ->sortable()
                     ->toggleable(isToggledHiddenByDefault: true),
                 TextColumn::make('updated_at')
-                    ->dateTime()
+                    ->translateLabel()
+                    ->jalaliDateTime()
                     ->sortable()
                     ->toggleable(isToggledHiddenByDefault: true),
             ])
+            ->reorderable('order')
             ->filters([
                 //
             ])
