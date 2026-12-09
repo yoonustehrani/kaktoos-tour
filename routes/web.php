@@ -4,14 +4,22 @@ use App\Livewire\Calendar;
 use App\Livewire\CreateTour;
 use App\Livewire\EditTour;
 use App\Livewire\EditTourDate;
+use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Facades\Route;
 
-Route::middleware([\Filament\Http\Middleware\Authenticate::class])->group(function() {
-    Route::get('/tours/create', CreateTour::class)->name('tours.create');
-    Route::get('/tour-dates/{date}/edit', EditTourDate::class)->name('tour_dates.edit');
-    Route::get('/tours/{tour}/edit/{section?}', EditTour::class)->name('tours.edit');
-    Route::get('/calendar', Calendar::class);
+Route::get('/test', function() {
+    $response = Http::acceptJson()->post('http://localhost/api/tours/search', [
+        'per_page' => 10,
+    ]);
+    return $response->json();
 });
+
+// Route::middleware([\Filament\Http\Middleware\Authenticate::class])->group(function() {
+//     Route::get('/tours/create', CreateTour::class)->name('tours.create');
+//     Route::get('/tour-dates/{date}/edit', EditTourDate::class)->name('tour_dates.edit');
+//     Route::get('/tours/{tour}/edit/{section?}', EditTour::class)->name('tours.edit');
+//     Route::get('/calendar', Calendar::class);
+// });
 
 // Route::get('/calendar.csv', function() {
 //     $keys = ['date', 'event_name', 'event_type', 'is_off'];

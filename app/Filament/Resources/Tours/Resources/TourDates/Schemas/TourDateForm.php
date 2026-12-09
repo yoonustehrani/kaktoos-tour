@@ -2,14 +2,20 @@
 
 namespace App\Filament\Resources\Tours\Resources\TourDates\Schemas;
 
+use App\Enums\Currency;
+use App\Enums\RoomType;
 use App\Enums\TransportationType;
+use App\Filament\Resources\Tours\Resources\Packages\PackageResource;
 use App\Models\Airline;
 use App\Models\Airport;
 use App\Models\City;
 use App\Models\Location;
+use App\Models\Package;
+use App\Models\Tour;
 use App\Models\TourDate;
 use Filament\Actions\Action;
 use Filament\Forms\Components\DatePicker;
+use Filament\Forms\Components\Hidden;
 use Filament\Forms\Components\Repeater;
 use Filament\Forms\Components\Select;
 use Filament\Forms\Components\TextInput;
@@ -23,11 +29,13 @@ use Filament\Schemas\Components\Utilities\Get;
 use Filament\Schemas\Components\Utilities\Set;
 use Filament\Schemas\Schema;
 use Filament\Support\Icons\Heroicon;
+use Filament\Support\RawJs;
 
 class TourDateForm
 {
-    public static function configure(Schema $schema): Schema
+    public static function configure(Schema $schema, Tour $tour): Schema
     {
+        $tour->load('packages.hotels');
         return $schema
             ->components([
                 Section::make([

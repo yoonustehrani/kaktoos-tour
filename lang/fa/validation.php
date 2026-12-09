@@ -102,7 +102,7 @@ return [
     'mimes' => 'فیلد :attribute field must be a file of type: :values.',
     'mimetypes' => 'فیلد :attribute field must be a file of type: :values.',
     'min' => [
-        'array' => 'فیلد :attribute field must have at least :min items.',
+        'array' => 'برای فیلد :attribute باید حداقل :min آیتم وارد شود.',
         'file' => 'فیلد :attribute field must be at least :min kilobytes.',
         'numeric' => 'فیلد :attribute حداقل باید :min باشد.',
         'string' => 'فیلد :attribute field must be at least :min characters.',

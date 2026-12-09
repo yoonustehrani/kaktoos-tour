@@ -16,6 +16,7 @@ return new class extends Migration
         Schema::create('hotel_package', function (Blueprint $table) {
             $table->foreignIdFor(Hotel::class)->constrained()->cascadeOnDelete();
             $table->foreignIdFor(Package::class)->constrained()->cascadeOnDelete();
+            $table->tinyInteger('order');
             $table->char('room_service_type', 3);
             $table->smallInteger('number_of_nights')->unsigned();
             $table->primary([

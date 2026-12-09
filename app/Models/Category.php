@@ -12,8 +12,15 @@ class Category extends Model
 
     public $timestamps = false;
 
+    protected $appends = ['image_url'];
+
     public function classification()
     {
         return $this->belongsTo(Classification::class);
+    }
+
+    public function getImageUrlAttribute(): ?string
+    {
+        return $this->image_src ? asset('storage/' . $this->image_src) : null;
     }
 }

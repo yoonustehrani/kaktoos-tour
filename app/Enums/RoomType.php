@@ -4,8 +4,9 @@ namespace App\Enums;
 
 use App\Attributes\TitleFa;
 use App\Traits\EnumHelpers;
+use Filament\Support\Contracts\HasLabel;
 
-enum RoomType: string
+enum RoomType: string implements HasLabel
 {
     use EnumHelpers;
 

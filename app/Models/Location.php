@@ -27,15 +27,26 @@ class Location extends Model
         return $this->belongsTo(City::class);
     }
 
-    #[Scope]
-    protected function origin(Builder $builder)
+    public function toursFrom()
     {
-        $builder->where('type', '<>', LocationType::DESTINATION);
+        return $this->hasMany(Tour::class, 'origin_id');
+    }
+
+    public function tours()
+    {
+        return $this->belongsToMany(Tour::class, 'destinations')
+            ->withPivot(['number_of_nights', 'requires_visa', 'visa_preparation_days']);
     }
 
     #[Scope]
-    protected function notOrigin(Builder $builder)
+    protected function scopeOrigin(Builder $builder)
     {
-        $builder->where('type', '<>', LocationType::ORIGIN);
+        $builder->where($builder->qualifyColumn('type'), '<>', LocationType::DESTINATION);
+    }
+
+    #[Scope]
+    protected function scopeNotOrigin(Builder $builder)
+    {
+        $builder->where($builder->qualifyColumn('type'), '<>', LocationType::ORIGIN);
     }
 }

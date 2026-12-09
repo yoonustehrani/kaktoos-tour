@@ -10,6 +10,8 @@ use App\Enums\TourType;
 use App\Traits\HasMedia;
 use App\Traits\HasMetaProperty;
 use App\Traits\HasUniqueSlug;
+use Illuminate\Database\Eloquent\Attributes\Scope;
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Concerns\HasUuids;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
@@ -71,6 +73,11 @@ class Tour extends Model
         return $this->hasMany(TourDate::class);
     }
 
+    public function tourDates()
+    {
+        return $this->dates();
+    }
+
     public function active_dates()
     {
         return $this->dates()->active();
@@ -84,6 +91,12 @@ class Tour extends Model
     public function gallery()
     {
         return $this->mediaCollection('gallery');
+    }
+
+    #[Scope]
+    protected function scopeActive(Builder $builder)
+    {
+        $builder->where($builder->qualifyColumn('status'), TourStatus::CONFIRMED);
     }
 
     // public function image()

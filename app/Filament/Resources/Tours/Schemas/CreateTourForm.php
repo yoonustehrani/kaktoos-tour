@@ -2,8 +2,10 @@
 
 namespace App\Filament\Resources\Tours\Schemas;
 
+use App\Enums\Currency;
 use App\Enums\LocationType;
 use App\Enums\RoomServiceType;
+use App\Enums\RoomType;
 use App\Enums\TourDateStatus;
 use App\Enums\TourPaymentType;
 use App\Enums\TourStatus;
@@ -15,7 +17,9 @@ use App\Models\Airline;
 use App\Models\Hotel;
 use App\Models\Location;
 use App\Models\Package;
+use App\Models\Pricing;
 use App\Models\Tour;
+use App\Models\TourDate;
 use Filament\Actions\Action;
 use Filament\Forms\Components\DatePicker;
 use Filament\Forms\Components\FileUpload;
@@ -32,6 +36,7 @@ use Filament\Schemas\Components\Wizard;
 use Filament\Schemas\Components\Wizard\Step;
 use Filament\Schemas\Schema;
 use Filament\Support\Icons\Heroicon;
+use Filament\Support\RawJs;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Arr;
 use Illuminate\Support\HtmlString;
@@ -294,16 +299,26 @@ class CreateTourForm
                     ->options(TourPaymentType::class)
                     ->required(),
                 Repeater::make('packages')
+                    ->itemLabel(fn(Schema $item) => 'پکیج ' . $item->getRawState()['title'])
+                    ->itemNumbers()
+                    ->minItems(1)
                     ->relationship('packages')
                     ->label('پکیج ها')
                     ->orderColumn('order')
                     ->columns(3)
                     ->schema([
                         TextInput::make('title')
-                            ->label('عنوان پکیج'),
+                            ->label('عنوان پکیج')
+                            ->live(onBlur: true),
                         Repeater::make('hotels')
-                            ->relationship('hotels')
+                            ->itemNumbers()
+                            ->itemLabel('هتل')
+                            ->columns(3)
+                            ->columnSpanFull()
+                            ->minItems(1)
+                            ->relationship()
                             ->label('هتل ها')
+                            ->orderColumn('order')
                             ->schema([
                                 Select::make('hotel_id')
                                     ->relationship('hotel')
@@ -326,17 +341,67 @@ class CreateTourForm
                                 Select::make('room_service_type')
                                     ->label('سرویس اتاق')
                                     ->options(RoomServiceType::class)
-                                    ->required()
+                                    ->required(),
                             ])
                             ->saveRelationshipsUsing(function(Package $record, $state) {
                                 $record->hotels()->sync(
-                                    collect($state)->mapWithKeys(fn($item) => [
-                                        $item['hotel_id'] => Arr::except($item, 'hotel_id')
+                                    collect($state)->values()->mapWithKeys(fn($item, int $key) => [
+                                        $item['hotel_id'] => array_merge(Arr::except($item, ['hotel_id']), ['order' => $key])
                                     ])->toArray()
                                 );
-                            })
-                            ->columns(3)
+                            }),
+                        Repeater::make('prices')
+                            ->relationship('pricings')
                             ->columnSpanFull()
+                            ->itemLabel(fn(Schema $item) => 'نرخ ' . RoomType::tryFrom($item->getRawState()['room_type'])?->getLabel())
+                            ->label('نرخ ها')
+                            ->columns(3)
+                            ->minItems(1)
+                            ->schema([
+                                Select::make('room_type')
+                                    ->label('نوع')
+                                    ->reactive()
+                                    ->options(RoomType::class)
+                                    ->required(),
+
+                                TextInput::make('price')
+                                    ->label('قیمت')
+                                    ->integer()
+                                    ->mask(RawJs::make('$money($input)'))
+                                    ->stripCharacters(',')
+                                    ->prefix(fn(Get $get) => $get('currency')?->getLabel())
+                                    ->extraAttributes(['dir' => 'ltr'])
+                                    ->required(),
+
+                                Select::make('currency')
+                                    ->label('ارز')
+                                    ->options(Currency::class)
+                                    ->default(Currency::IRT)
+                                    ->reactive()
+                                    ->required(),
+                            ])
+                            ->saveRelationshipsUsing(function (Repeater $component, Package $record) {
+                                $pricings = collect($component->getItems())
+                                    ->values()
+                                    ->map(fn($item) => $item->getState())
+                                    ->map(fn ($x) => array_merge(['package_id' => $record->getKey()], $x))
+                                    ->map(fn($x) => new Pricing($x))
+                                    ->toArray();
+                                    
+                                $dates = $record->tour->dates()->get();
+
+                                $dates->each(function (TourDate $date) use ($pricings) {
+                                    $date->pricings()->createMany($pricings);
+                                });
+                            })
+                        // ->saveRelationshipsUsing(function(Package $record, Repeater $component, $state) {
+                        //     dd($component->getItems());
+                        //     $dates = $record->tour->dates()->get();
+                        //     $pricings = array_map(fn($x) => array_merge(['package_id' => $record->getKey()], $x), $state);
+                        //     $dates->each(function(TourDate $date) use ($pricings) {
+                        //         $date->pricings()->createMany($pricings);
+                        //     });
+                        // }),
                     ])->columnSpanFull(),
                 // self::saveButton()
             ]);

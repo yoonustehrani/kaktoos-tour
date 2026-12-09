@@ -25,6 +25,7 @@ return new class extends Migration
             $table->char('payment_type', 1);
             $table->softDeletes();
             $table->timestamps();
+            $table->json('meta')->default(json_encode(null));
         });
     }
 

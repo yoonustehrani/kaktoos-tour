@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\Enums\Currency;
 use App\Enums\TourDateStatus;
 use App\Traits\HasMetaProperty;
 use Illuminate\Database\Eloquent\Attributes\Scope;
@@ -18,13 +19,13 @@ class TourDate extends Model
 
     public $timestamps = false;
     
-    public function casts()
-    {
-        return [
-            'start_date' => 'datetime',
-            'end_date' => 'datetime',
-        ];
-    }
+    // public function casts()
+    // {
+    //     return [
+    //         'start_date' => 'date',
+    //         'end_date' => 'date',
+    //     ];
+    // }
 
     public function tour()
     {
@@ -33,7 +34,7 @@ class TourDate extends Model
 
     public function packages()
     {
-        return $this->belongsToMany(Package::class, 'pricings');
+        return $this->belongsToMany(Package::class, 'pricings')->withPivot(['price', 'currency', 'room_type']);
     }
 
     public function pricings()
@@ -42,8 +43,27 @@ class TourDate extends Model
     }
 
     #[Scope]
-    public function active(Builder $builder)
+    protected function scopeActive(Builder $builder)
     {
         $builder->where('start_date', '>', now()->format('Y-m-d'));
+    }
+
+    /**
+     * Recalculates and updates min_adult_price and min_adult_price_display.
+     */
+    public function updateMinAdultPrice(): void
+    {
+        $pricings = $this->pricings()
+            ->where('room_type', '1B')
+            ->get();
+
+        $totalIrtPrice = $pricings->sum('price_in_irt');
+
+        $displayString = $pricings->pluck('displayed_price')->implode(' + ');
+
+        $this->update([
+            'min_adult_price' => $totalIrtPrice ?: null,
+            'min_adult_price_display' => $displayString,
+        ]);
     }
 }

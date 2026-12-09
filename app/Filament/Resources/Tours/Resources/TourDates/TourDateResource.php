@@ -4,6 +4,7 @@ namespace App\Filament\Resources\Tours\Resources\TourDates;
 
 use App\Filament\Resources\Tours\Resources\TourDates\Pages\CreateTourDate;
 use App\Filament\Resources\Tours\Resources\TourDates\Pages\EditTourDate;
+use App\Filament\Resources\Tours\Resources\TourDates\Pages\TourDatePricing;
 use App\Filament\Resources\Tours\Resources\TourDates\Pages\ViewTourDate;
 use App\Filament\Resources\Tours\Resources\TourDates\Schemas\TourDateForm;
 use App\Filament\Resources\Tours\Resources\TourDates\Schemas\TourDateInfolist;
@@ -32,10 +33,10 @@ class TourDateResource extends Resource
 
     protected static ?string $recordTitleAttribute = 'start_date';
 
-    public static function form(Schema $schema): Schema
-    {
-        return TourDateForm::configure($schema);
-    }
+    // public static function form(Schema $schema): Schema
+    // {
+    //     return TourDateForm::configure($schema);
+    // }
 
     public static function infolist(Schema $schema): Schema
     {
@@ -64,8 +65,9 @@ class TourDateResource extends Resource
     {
         return [
             'create' => CreateTourDate::route('/create'),
-            'view' => ViewTourDate::route('/{record}'),
+            'pricing' => TourDatePricing::route('/{record}/pricing'),
             'edit' => EditTourDate::route('/{record}/edit'),
+            'view' => ViewTourDate::route('/{record}'),
         ];
     }
 }

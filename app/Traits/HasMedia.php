@@ -30,7 +30,7 @@ trait HasMedia
         if (is_array($collection)) {
             return $query->whereIn('collection', $collection);
         }
-        return $query->where('collection', $collection);
+        return $query->where('collection', $collection)->with('file');
     }
 
     public function mediumCollection(string $collection)

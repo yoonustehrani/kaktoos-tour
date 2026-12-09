@@ -2,12 +2,14 @@
 
 namespace App\Http\Controllers;
 
+use App\Enums\RoomType;
 use App\Enums\TourSearchOrder;
 use App\Http\Requests\TourSearchRequest;
 use App\Models\Country;
 use App\Models\Location;
 use App\Models\Tour;
 use Illuminate\Database\Eloquent\Builder;
+use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Query\JoinClause;
 use Illuminate\Http\Request;
@@ -49,25 +51,15 @@ class TourSearchController extends Controller
                 break;
         }
         $query->whereHas('dates', function($relation) {
-            $relation->onlyUpcoming();
+            $relation->active();
         });
         $tours = $query->with([
             'origin',
-            'dates' => function(HasMany $relation) use($request) { 
-                $relation->onlyUpcoming()->join('pricing_list_tour_date as ptd', 'tour_dates.id', '=', 'ptd.tour_date_id')
-                    ->join('pricing_lists as pl', 'ptd.pricing_list_id', '=', 'pl.id')
-                    ->orderBy('start_date')
-                    ->select('tour_dates.*', 'pl.min_adult_price', 'pl.min_adult_price_display');
-                if ($request->has('max_price')) {
-                    $relation->where('pl.min_adult_price', '<=', $request->max_price);
-                }
-                if ($request->has('min_price')) {
-                    $relation->where('pl.min_adult_price', '>=', $request->min_price);
-                }
+            'active_dates' => function(HasMany $q) {
+                $q->select('id', 'tour_id', 'start_date', 'end_date', 'capacity', 'min_adult_price', 'min_adult_price_display');
             },
-            'destinations' => function(HasMany $relation) {
-                $relation->join('locations as l', 'tour_destinations.location_id', '=', 'l.id');
-            }
+            'destinations',
+            'cover_image'
         ]);
 
         return [
@@ -87,35 +79,12 @@ class TourSearchController extends Controller
             ||
             $requires_dates_join // no date may be provided yet the date is needed for sorting
         ) {
-            $query->join('tour_dates as dates', function(JoinClause $join) use($request) {
-                $join->on('tours.id', '=', 'dates.tour_id');
-                // excludes tours without price
-                $join->join('pricing_list_tour_date as ptd', 'dates.id', '=', 'ptd.tour_date_id')
-                    ->join('pricing_lists as pl', 'ptd.pricing_list_id', '=', 'pl.id');
-                if ($request->has('max_price')) {
-                    $join->where('pl.min_adult_price', '<=', $request->max_price);
-                }
-                if ($request->has('min_price')) {
-                    $join->where('pl.min_adult_price', '>=', $request->min_price);
-                }
-                if (! ($request->has('start_date') || $request->has('end_date'))) 
-                    return;
-                switch (true) {
-                    case $request->has('start_date') && $request->has('end_date'):
-                        $join->whereBetween('dates.start_date', [$request->start_date, $request->end_date])
-                            ->whereBetween('dates.end_date', [$request->start_date, $request->end_date]);
-                        break;
-                    case $request->has('start_date'):
-                        $join->where('dates.start_date', '>=', $request->start_date);
-                        break;
-                    case $request->has('end_date'):
-                        $join->where('dates.end_date', '<=', $request->start_date);
-                        break;
-                }
+            $query->joinRelationship('dates', function($q) {
+                $q->where($q->qualifyColumn('start_date'), '>', now()->format('Y-m-d'));
             });
-            $query->addSelect(DB::raw("MIN(dates.start_date) as earliest_start_date"));
-            $query->addSelect(DB::raw("MIN(pl.min_adult_price) as min_adult_price"));
-            $query->addSelect(DB::raw("MAX(pl.min_adult_price) as min_adult_price_max"));
+            $query->addSelect(DB::raw("MIN(tour_dates.start_date) as earliest_start_date"));
+            $query->addSelect(DB::raw("MIN(tour_dates.min_adult_price) as min_adult_price"));
+            $query->addSelect(DB::raw("MAX(tour_dates.min_adult_price) as min_adult_price_max"));
             $query->groupBy('tours.id');
                 // ->distinct();
         }
@@ -178,7 +147,7 @@ class TourSearchController extends Controller
             ->get();
 
 
-        $locationQuery = DB::table('locations')->join('tour_destinations as dest', function(JoinClause $join) use($tourIds) {
+        $locationQuery = DB::table('locations')->join('destinations as dest', function(JoinClause $join) use($tourIds) {
             $join->on('dest.location_id', '=', 'locations.id')->whereIn('dest.tour_id', $tourIds);
         });
 

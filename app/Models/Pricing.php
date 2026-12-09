@@ -44,4 +44,9 @@ class Pricing extends Model
     {
         return $this->belongsTo(Package::class);
     }
+
+    public function getDisplayedPriceAttribute(): string
+    {
+        return number_format($this->price) . ' ' . $this->currency?->getLabel();
+    }
 }

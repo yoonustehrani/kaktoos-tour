@@ -18,13 +18,6 @@ return new class extends Migration
             $table->string('name');
             $table->string('name_fa');
             $table->char('grade', 2);
-            /**
-             * فقط صبحانه (BB)
-             * Ultra All Inclusive (UALL)
-             * دو وعده غذا (HB)
-             * سه وعده غذا (FB)
-             * All Inclusive (ALL)
-             */
         });
     }
 

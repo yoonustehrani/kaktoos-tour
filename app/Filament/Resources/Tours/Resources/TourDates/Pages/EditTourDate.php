@@ -3,16 +3,26 @@
 namespace App\Filament\Resources\Tours\Resources\TourDates\Pages;
 
 use App\Filament\Resources\Tours\Resources\TourDates\Pages\Traits\MountTourDateForms;
+use App\Filament\Resources\Tours\Resources\TourDates\Schemas\TourDateForm;
 use App\Filament\Resources\Tours\Resources\TourDates\TourDateResource;
+use Filament\Actions\Action;
 use Filament\Actions\DeleteAction;
 use Filament\Actions\ViewAction;
 use Filament\Resources\Pages\EditRecord;
+use Filament\Schemas\Schema;
+use Filament\Support\Icons\Heroicon;
 use Illuminate\Support\Arr;
 use Override;
 
 class EditTourDate extends EditRecord
 {
     protected static string $resource = TourDateResource::class;
+
+    #[Override]
+    public function form(Schema $schema): Schema
+    {
+        return TourDateForm::configure($schema, $this->getParentRecord());
+    }
 
     #[Override]
     public function mount(int|string $record): void
@@ -48,7 +58,10 @@ class EditTourDate extends EditRecord
     protected function getHeaderActions(): array
     {
         return [
-            ViewAction::make(),
+            Action::make('pricing')
+                ->icon(Heroicon::CurrencyDollar)
+                ->label('قیمت‌گذاری')
+                ->url(TourDateResource::getUrl('pricing', ['tour' => $this->parentRecord->getKey(), 'record' => $this->record->getKey()])),
             DeleteAction::make(),
         ];
     }

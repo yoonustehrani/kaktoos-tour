@@ -46,7 +46,7 @@ class EditTourForm
                 Grid::make(1)
                     ->schema([
                         self::SectionOne(),
-                        self::SectionLocations(),
+                        // self::SectionLocations(),
                         self::SectionGallery()
                     ])->columnSpan(4),
                 Grid::make(1)

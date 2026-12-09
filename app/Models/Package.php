@@ -13,7 +13,7 @@ class Package extends Model
 
     public function hotels()
     {
-        return $this->belongsToMany(Hotel::class);
+        return $this->belongsToMany(Hotel::class)->withPivot(['number_of_nights', 'room_service_type', 'order']);
     }
 
     // public function dates()

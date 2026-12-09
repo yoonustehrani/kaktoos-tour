@@ -2,15 +2,23 @@
 
 namespace App\Filament\Resources\Tours\Resources\TourDates\Pages;
 
+use App\Filament\Resources\Tours\Resources\TourDates\Schemas\TourDateForm;
 use App\Filament\Resources\Tours\Resources\TourDates\TourDateResource;
 use App\Models\Tour;
 use Filament\Resources\Pages\CreateRecord;
+use Filament\Schemas\Schema;
 use Illuminate\Support\Arr;
 use Override;
 
 class CreateTourDate extends CreateRecord
 {
     protected static string $resource = TourDateResource::class;
+
+    #[Override]
+    public function form(Schema $schema): Schema
+    {
+        return TourDateForm::configure($schema, $this->getParentRecord());
+    }
 
     #[Override]
     public function mount(): void

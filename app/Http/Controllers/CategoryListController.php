@@ -20,8 +20,10 @@ class CategoryListController extends Controller
         if ($request->query('classification_id')) {
             $query->where('classification_id', $request->query('classification_id'));
         }
-        return response()->json(
-            CategoryResource::collection($query->get())
-        );
+
+        return $query->get();
+        // return response()->json(
+        //     CategoryResource::collection($query->get())
+        // );
     }
 }

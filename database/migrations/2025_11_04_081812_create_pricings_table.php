@@ -22,6 +22,7 @@ return new class extends Migration
             $table->bigInteger('price_in_irt')->unsigned()->nullable();
             $table->char('room_type', 2);
             $table->timestamps();
+            $table->unique(['tour_date_id', 'package_id', 'room_type', 'currency']);
         });
     }
 
