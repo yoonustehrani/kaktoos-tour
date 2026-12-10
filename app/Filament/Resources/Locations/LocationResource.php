@@ -19,9 +19,12 @@ use App\Enums\LocationType;
 use App\Filament\Resources\LocationResource\Pages;
 use App\Filament\Resources\LocationResource\RelationManagers;
 use App\Filament\Traits\ResourceCommonMethods;
+use App\Models\City;
 use App\Models\Location;
 use Filament\Forms;
+use Filament\Forms\Components\Hidden;
 use Filament\Resources\Resource;
+use Filament\Schemas\Components\Utilities\Set;
 use Filament\Tables;
 use Filament\Tables\Columns\IconColumn;
 use Filament\Tables\Columns\ToggleColumn;
@@ -43,19 +46,31 @@ class LocationResource extends Resource
     {
         return $schema
             ->components([
-                TextInput::make('name')->translateLabel()->alpha()->required()->maxLength(100),
-                TextInput::make('name_fa')->translateLabel()->alpha()->required()->maxLength(100),
-                Select::make('type')->options(LocationType::class)->enum(LocationType::class)->label('نوع لوکیشن'),
-                Select::make('country_code')->translateLabel()
-                    ->relationship('country', 'name_fa')
+                Select::make('city_id')
+                    ->label('شهر')
                     ->searchable()
                     ->preload()
-                    ->createOptionForm([
-                        TextInput::make('code')->alpha()->required()->length(2),
-                        TextInput::make('name')->alpha()->required()->maxLength(100),
-                        TextInput::make('name_fa')->alpha()->required()->maxLength(100),
-                    ])
+                    ->allowHtml()
+                    ->options(fn (): array => get_cities())
+                    ->getSearchResultsUsing(fn (string $search): array => get_cities(search: $search))
+                    ->getOptionLabelUsing(function ($value): ?string {
+                        $location = City::find($value);
+                        return $location ? format_location_option($location) : null;
+                    })
                     ->required()
+                    ->live(onBlur: true)
+                    ->afterStateUpdated(function($state, Set $set) {
+                        if ($state) {
+                            $city = City::find($state);
+                            $set('name', $city->name);
+                            $set('name_fa', $city->name_fa);
+                            $set('country_code', $city->country_code);
+                        }
+                    }),
+                Hidden::make('country_code')->required(),
+                TextInput::make('name')->translateLabel()->alpha()->required()->maxLength(100),
+                TextInput::make('name_fa')->translateLabel()->alpha()->required()->maxLength(100),
+                Select::make('type')->required()->options(LocationType::class)->enum(LocationType::class)->label('نوع لوکیشن'),
             ]);
     }
 

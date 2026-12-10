@@ -9,6 +9,7 @@ use Illuminate\Database\Eloquent\Attributes\Scope;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
+use Override;
 
 use function Symfony\Component\Clock\now;
 
@@ -26,6 +27,14 @@ class TourDate extends Model
     //         'end_date' => 'date',
     //     ];
     // }
+    #[Override]
+    protected static function booted()
+    {
+        static::saving(function(TourDate $tourDate) {
+            $tourDate->updateMinAdultPrice();
+        });
+    }
+
 
     public function tour()
     {
@@ -61,7 +70,7 @@ class TourDate extends Model
 
         $displayString = $pricings->pluck('displayed_price')->implode(' + ');
 
-        $this->update([
+        $this->fill([
             'min_adult_price' => $totalIrtPrice ?: null,
             'min_adult_price_display' => $displayString,
         ]);

@@ -20,10 +20,10 @@ class PackageForm
                 ->when(
                     $search,
                     fn ($query) => $query->where(function ($q) use ($search) {
-                        $q->where('name', 'ilike', "%{$search}%")
-                            ->orWhere('name_fa', 'ilike', "%{$search}%")
+                        $q->where('name', 'like', "%{$search}%")
+                            ->orWhere('name_fa', 'like', "%{$search}%")
                             ->orWhereHas(
-                                'country', fn ($cq) => $cq->where('name', 'ilike', "%{$search}%")->orWhere('name_fa', 'ilike', "%{$search}%")
+                                'country', fn ($cq) => $cq->where('name', 'like', "%{$search}%")->orWhere('name_fa', 'like', "%{$search}%")
                             );
                     })
                 )
@@ -45,7 +45,6 @@ class PackageForm
                     ->label('هتل ها')
                     ->schema([
                         Select::make('hotel_id')
-                            ->relationship('hotel')
                             ->label('هتل')
                             ->searchable()
                             ->preload()
@@ -70,7 +69,7 @@ class PackageForm
                     ->saveRelationshipsUsing(function(Package $record, $state) {
                         $record->hotels()->sync(
                             collect($state)->mapWithKeys(fn($item) => [
-                                $item['hotel_id'] => Arr::except($item, 'hotel_id')
+                                $item['hotel_id'] => Arr::only($item, ['number_of_nights', 'room_service_type'])
                             ])->toArray()
                         );
                     })

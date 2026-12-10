@@ -25,9 +25,9 @@ class AirlineSelect extends Searchable
     {
         if (strlen($this->search) > 1) {
             $this->results = Airline::query()->with('image')
-                ->where('name', 'ILIKE', '%' . $this->search . '%')
+                ->where('name', 'like', '%' . $this->search . '%')
                 ->orWhere('name_fa', 'like', '%' . $this->search . '%')
-                ->orWhere('iata_code', 'ILIKE', '%' . $this->search . '%')
+                ->orWhere('iata_code', 'like', '%' . $this->search . '%')
                 ->limit(10)
                 ->get()
                 ->toArray();

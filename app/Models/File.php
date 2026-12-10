@@ -56,12 +56,12 @@ class File extends Model
 
     public function getUrlAttribute(): string
     {
-        return ($this->getPath());
+        return asset($this->getPath());
     }
 
     public function getThumbnailUrlAttribute(): string
     {
-        return ($this->getThumbnailPath());
+        return asset($this->getThumbnailPath());
     }
 
     public function generateThumbnail(): string

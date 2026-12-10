@@ -59,7 +59,8 @@ class TourSearchController extends Controller
                 $q->select('id', 'tour_id', 'start_date', 'end_date', 'capacity', 'min_adult_price', 'min_adult_price_display');
             },
             'destinations',
-            'cover_image'
+            'cover_image.file',
+            'airlines'
         ]);
 
         return [
@@ -178,8 +179,8 @@ class TourSearchController extends Controller
         ->get()->toArray();
         
         $price = aggregated_query($query)->select(
-            DB::raw('min("min_adult_price") as min'),
-            DB::raw('max("min_adult_price_max") as max')
+            DB::raw('MIN(min_adult_price) as min'),
+            DB::raw('MAX(min_adult_price_max) as max')
         )->first();
         return array_merge([
             'destinations' => $destinations_with_count,

@@ -17,8 +17,11 @@ use App\Filament\Resources\StoryResource\RelationManagers;
 use App\Filament\Traits\ResourceCommonMethods;
 use App\Models\Story;
 use Filament\Forms;
+use Filament\Forms\Components\DateTimePicker;
 use Filament\Resources\Resource;
 use Filament\Tables;
+use Filament\Tables\Columns\ImageColumn;
+use Filament\Tables\Columns\TextColumn;
 use Filament\Tables\Table;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\SoftDeletingScope;
@@ -39,23 +42,49 @@ class StoryResource extends Resource
             ->components([
                 TextInput::make('title')->translateLabel()->required(),
                 Select::make('tour_id')->translateLabel()
-                    ->relationship('tour', 'title')
+                    ->relationship('tour', 'title', function($query) {
+                        $query->active();
+                    })
                     ->searchable()
                     ->preload()
                     ->nullable(),
+                FileUpload::make('cover_image_src')
+                    ->label('کاور هایلایت')
+                    ->image()->imageEditor()->openable()->moveFiles()
+                    ->maxSize(100)
+                    ->required(),
                 FileUpload::make('image_src')
-                    ->label('Unique Image')->translateLabel()
+                    ->label('تصویر استوری')
                     ->image()->imageEditor()->openable()->moveFiles()
                     ->maxSize(750)
+                    ->required(),
+                DateTimePicker::make('expires_at')
+                    ->translateLabel()
                     ->required()
+                    ->jalali()
+                    ->default(now()->addDay()),
             ]);
     }
 
     public static function table(Table $table): Table
     {
         return $table
+            ->defaultSort('created_at', 'desc')
             ->columns([
-                //
+                TextColumn::make('row')
+                    ->translateLabel()
+                    ->rowIndex(),
+                TextColumn::make('title')
+                    ->translateLabel(),
+                ImageColumn::make('cover_image_src')
+                    ->label('')
+                    ->url(fn($state) => filled($state) ? asset('storage/' . $state) : null, shouldOpenInNewTab: true),
+                TextColumn::make('created_at')
+                    ->translateLabel()
+                    ->jalaliDate(),
+                TextColumn::make('expires_at')
+                    ->translateLabel()
+                    ->jalaliDateTime(),
             ])
             ->filters([
                 //

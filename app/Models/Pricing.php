@@ -14,6 +14,8 @@ class Pricing extends Model
     /** @use HasFactory<PricingFactory> */
     use HasFactory;
 
+    protected $appends = ['displayed_price'];
+
     protected static function booted()
     {
         static::saving(function ($pricing) {

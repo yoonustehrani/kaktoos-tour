@@ -34,11 +34,11 @@ class LocationSelect extends Searchable
         if (strlen($this->search) > 1) {
             $this->results = $this->getDefaultQuery()
                 ->where(function($q) {
-                    $q->where('name', 'ILIKE', '%' . $this->search . '%')
+                    $q->where('name', 'like', '%' . $this->search . '%')
                         ->orWhere('name_fa', 'like', '%' . $this->search . '%');
                 })
                 ->orWhereHas('country', function($q) {
-                    $q->where('name', 'ILIKE', '%' . $this->search . '%')
+                    $q->where('name', 'like', '%' . $this->search . '%')
                         ->orWhere('name_fa', 'like', '%' . $this->search . '%');
                 })
                 ->limit(10)

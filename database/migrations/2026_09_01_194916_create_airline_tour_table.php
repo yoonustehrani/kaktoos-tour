@@ -16,7 +16,7 @@ return new class extends Migration
         Schema::create('airline_tour', function (Blueprint $table) {
             $table->foreignIdFor(Airline::class)->constrained()->cascadeOnDelete();
             $table->foreignIdFor(Tour::class)->constrained()->cascadeOnDelete();
-            $table->primary('airline_id', 'tour_id');
+            $table->primary(['airline_id', 'tour_id']);
         });
     }
 

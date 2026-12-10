@@ -1,0 +1,350 @@
+<?php
+
+namespace App\Filament\Pages;
+
+use App\Enums\UserRoleType;
+use App\Models\Setting;
+use App\Models\Tour;
+use App\Models\User;
+use BackedEnum;
+// use BezhanSalleh\FilamentShield\Traits\HasPageShield;
+use Filament\Actions\Action;
+use Filament\Forms\Components\CodeEditor;
+use Filament\Forms\Components\CodeEditor\Enums\Language;
+use Filament\Forms\Components\FileUpload;
+use Filament\Forms\Components\KeyValue;
+use Filament\Forms\Components\Repeater;
+use Filament\Forms\Components\RichEditor;
+use Filament\Forms\Components\Select;
+use Filament\Forms\Components\Textarea;
+use Filament\Forms\Components\TextInput;
+use Filament\Forms\Components\Toggle;
+use Filament\Forms\Concerns\InteractsWithForms;
+use Filament\Forms\Contracts\HasForms;
+use Filament\Infolists\Components\TextEntry;
+use Filament\Notifications\Notification;
+use Filament\Pages\Page;
+use Filament\Schemas\Components\Actions;
+use Filament\Schemas\Components\Flex;
+use Filament\Schemas\Components\Section;
+use Filament\Schemas\Components\Tabs;
+use Filament\Schemas\Components\Tabs\Tab;
+use Filament\Schemas\Components\Utilities\Set;
+use Filament\Schemas\Schema;
+use Filament\Support\Icons\Heroicon;
+use Filament\Support\RawJs;
+use Illuminate\Support\Arr;
+use Illuminate\Support\Facades\Cache;
+use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\File;
+use Illuminate\Support\Facades\Storage;
+use Livewire\Component;
+use UnitEnum;
+use ZipArchive;
+
+class Settings extends Page implements HasForms
+{
+    // HasPageShield
+    use InteractsWithForms;
+
+    public ?array $data = [];
+
+    protected string $view = 'filament.pages.settings';
+
+    protected static string|UnitEnum|null $navigationGroup = 'وب‌سایت';
+
+    protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedCog;
+
+    protected static ?string $navigationLabel = 'تنظیمات';
+
+    protected static ?string $title = 'تنظیمات وبسایت';
+
+    protected static ?int $navigationSort = 2;
+
+    public function mount(): void
+    {
+        $settings = Setting::all()
+            ->mapWithKeys(fn(Setting $setting) => [
+                $setting->name => $setting->value,
+            ])
+            ->toArray();
+
+        $this->form->fill($settings);
+    }
+
+    public function form(Schema $schema): Schema
+    {
+        return $schema
+            ->statePath('data')
+            ->components([
+                Tabs::make('Settings')
+                    ->persistTabInQueryString()
+                    ->tabs([
+                        self::generalTab(),
+                        self::mainPageTab(),
+                        self::importExportTab()
+                    ])->contained(false),
+            ]);
+    }
+
+    public function save()
+    {
+        $formData = $this->form->getState();
+
+        foreach ($formData as $name => $value) {
+            $setting = Setting::whereName($name)->first() ?: new Setting(['name' => $name]);
+            $setting->value = $value;
+            $setting->save();
+        }
+
+        Cache::forget(Setting::getGeneralCacheKey());
+
+        Notification::make()
+            ->title('تنظیمات ذخیره شد')
+            ->success()
+            ->send();
+        // $this->notify('success', 'تنظیمات ذخیره شد.');
+    }
+
+    protected static function saveButton()
+    {
+        return Flex::make([])
+            ->columnSpanFull()
+            ->alignCenter()
+            ->schema([
+                Actions::make([
+                    Action::make('save')
+                        ->label('ذخیره')
+                        ->action('save')
+                ])
+            ]);
+    }
+
+    protected static function generalTab(): Tab
+    {
+        return Tab::make('عمومی')
+            ->key('general')
+            ->icon(Heroicon::Cog6Tooth)
+            ->schema([
+                Section::make('هدر')
+                    ->icon(Heroicon::DocumentArrowUp)
+                    ->columns(3)
+                    ->schema([
+                        TextInput::make('header.title')
+                            ->label('عنوان'),
+                        FileUpload::make('header.logo')
+                            ->label('لوگو')
+                            ->image()
+                            ->maxSize(200)
+                            ->preserveFilenames()
+                            ->directory('settings'),
+                        TextInput::make('header.logo_alt')
+                            ->label('متن جایگزین لوگو'),
+                    ]),
+                Section::make('فوتر')
+                    ->columns(3)
+                    ->icon(Heroicon::DocumentArrowDown)
+                    ->schema([
+                        FileUpload::make('footer.logo')
+                            ->label('لوگو')
+                            ->image()
+                            ->maxSize(200)
+                            ->directory('settings')
+                            ->preserveFilenames(),
+                        TextInput::make('footer.logo_alt')
+                            ->label('متن جایگزین لوگو')->columnSpan(2),
+                        TextInput::make('footer.title')
+                            ->label('عنوان'),
+                        Textarea::make('footer.description')
+                            ->label('توضیحات'),
+                        Textarea::make('footer.address')
+                            ->label('آدرس'),
+                        TextInput::make('footer.phone')
+                            ->prefixIcon(Heroicon::Phone)
+                            ->extraAttributes([
+                                'dir' => 'ltr'
+                            ])
+                            ->label('شماره تلفن'),
+                        // Textarea::make('footer.phone_description')
+                        //     ->label('ساعات کاری'),
+                        // TextInput::make('footer.map_url')
+                        //     ->prefixIcon(Heroicon::MapPin)
+                        //     ->extraAttributes([
+                        //         'dir' => 'ltr'
+                        //     ])
+                        //     ->label('لینک آدرس روی مپ'),
+                        // TextInput::make('footer.enamad_url')
+                        //     ->extraAttributes([
+                        //         'dir' => 'ltr'
+                        //     ])
+                        //     ->url()
+                        //     ->label('لینک مخصوص نماد'),
+                        // Repeater::make('footer.social')
+                        //     ->schema([
+                        //         TextInput::make('title')
+                        //             ->label('عنوان'),
+                        //         FileUpload::make('icon')
+                        //             ->label('آیکن'),
+                        //         TextInput::make('url')
+                        //             ->label('لینک')
+                        //             ->extraAttributes([
+                        //                 'dir' => 'ltr'
+                        //             ])
+                        //             ->url(),
+                        //     ])
+                        //     ->label('شبکه های اجتماعی'),
+                        self::saveButton()
+                    ])
+            ]);
+    }
+
+    protected static function mainPageTab(): Tab
+    {
+        $tourQuery = Tour::active()->limit(5);
+        return Tab::make('صفحه اصلی')
+            ->key('main-page')
+            ->icon(Heroicon::DocumentText)
+            ->schema([
+                Section::make([
+                    TextInput::make('mainpage.title')
+                        ->label('عنوان'),
+                    TextInput::make('mainpage.subtitle')
+                        ->label('زیرعنوان'),
+                    TextInput::make('mainpage.specialoffer.title')
+                        ->label('عنوان پیشنهاد ویژه'),
+                    Select::make('mainpage.specialoffer.tour_id')
+                        ->searchable()
+                        ->options(fn() => $tourQuery->latest()->pluck('title', 'id'))
+                        ->getSearchResultsUsing(function(string $search) use ($tourQuery) {
+                            return $tourQuery->when($search, fn($q) => $q->where('title', 'like', "%$search%"))->pluck('title', 'id');
+                        })
+                        ->getOptionLabelUsing(fn(string $value) => Tour::find($value)->title)
+                        ->label('تور پیشنهاد ویژه'),
+                    self::saveButton(),
+                ])->columns(2)
+            ]);
+    }
+
+    protected static function importExportTab(): Tab
+    {
+        return Tab::make('درون و برونریزی')
+            ->key('import-export')
+            ->icon(Heroicon::ArrowsUpDown)
+            ->schema([
+                Section::make([
+                    TextEntry::make('export-description')
+                        ->label('توجه')
+                        ->state('با کلیک روی دکمه زیر می توانید فایل خروجی تنظیمات را دریافت کنید.'),
+                    Action::make('export-settings')
+                        ->label('برون ریزی تنظیمات')
+                        ->icon(Heroicon::ArrowUp)
+                        ->color('gray')
+                        ->action(function () {
+                            $jsonContent = Setting::all()->toJson(JSON_PRETTY_PRINT);
+                            $zipFileName = 'settings-export-' . now()->format('Y-m-d-His') . '.zip';
+                            $tempDir = storage_path('app/temp-exports');
+                            if (!File::exists($tempDir)) {
+                                File::makeDirectory($tempDir, 0755, true);
+                            }
+                            $zipPath = $tempDir . '/' . $zipFileName;
+                            $zip = new ZipArchive();
+                            if ($zip->open($zipPath, ZipArchive::CREATE | ZipArchive::OVERWRITE) === true) {
+                                $zip->addFromString('settings.json', $jsonContent);
+                                $zip->addFromString('README.txt', 'Exported on: ' . now()->toDateTimeString());
+                                $directoryToZip = storage_path('app/public/settings');
+                                if (File::exists($directoryToZip)) {
+                                    $files = File::allFiles($directoryToZip);
+                                    foreach ($files as $file) {
+                                        $filePathOnServer = $file->getRealPath();
+                                        $relativePathInZip = 'settings/' . $file->getRelativePathname();
+
+                                        $zip->addFile($filePathOnServer, $relativePathInZip);
+                                    }
+                                }
+                                $zip->close();
+                            }
+                            return response()->download($zipPath, $zipFileName, [
+                                'Content-Type' => 'application/zip',
+                            ])->deleteFileAfterSend(true);
+                        })
+                ])->columnSpan(1),
+                Section::make([
+                    TextEntry::make('import-description')
+                        ->label('توجه')
+                        ->state('با کلیک روی دکمه زیر می توانید فایلی که قبلا برون ریزی کرده بودید را وارد کنید.'),
+                    Action::make('import-settings')
+                        ->label('درون ریزی تنظیمات')
+                        ->icon(Heroicon::ArrowDown)
+                        ->color('gray')
+                        ->modal()
+                        ->modalHeading('درون ریزی تنظیمات از فایل')
+                        ->schema([
+                            FileUpload::make('imported_file')
+                                ->label('فایل تنظیمات')
+                                ->disk('local') // Use a non-public disk for security
+                                ->directory('temp-imports')
+                                ->rules(['required', 'file', 'mimes:zip'])
+                                ->acceptedFileTypes(['application/zip', 'application/x-zip-compressed']),
+                        ])
+                        ->action(function (array $data) {
+                            // 1. Get the uploaded zip path from the form payload
+                            $relativeZipPath = $data['imported_file'];
+                            $disk = Storage::disk('local');
+                            $fullZipPath = $disk->path($relativeZipPath);
+
+                            // 2. Prepare a temporary extraction directory
+                            $extractPath = storage_path('app/temp-imports/extracted_' . time());
+
+                            $zip = new ZipArchive();
+
+                            if ($zip->open($fullZipPath) !== true) {
+                                Notification::make()
+                                    ->title('خطا در باز کردن فایل زیپ')
+                                    ->danger()
+                                    ->send();
+                                return;
+                            }
+
+                            // 3. Extract the ZIP contents
+                            $zip->extractTo($extractPath);
+                            $zip->close();
+
+                            // 4. Run your custom database procedure (Example: reading settings.json)
+                            $jsonFilePath = $extractPath . '/settings.json';
+
+                            if (file_exists($jsonFilePath)) {
+                                $settingsData = collect(json_decode(file_get_contents($jsonFilePath), true))
+                                    ->mapWithKeys(fn($item) => [$item['name'] => $item['value']]);
+
+                                DB::transaction(function () use ($settingsData) {
+                                    foreach ($settingsData as $key => $value) {
+                                        Setting::updateOrCreate(['name' => $key], ['value' => $value]);
+                                    }
+                                });
+
+                                Notification::make()
+                                    ->title('تنظیمات با موفقیت درون ریزی شدند. صفحه را رفرش کنید.')
+                                    ->success()
+                                    ->send();
+                            } else {
+                                Notification::make()
+                                    ->title('فایل تنظیمات معتبر در زیپ یافت نشد')
+                                    ->warning()
+                                    ->send();
+                            }
+
+                            if (!File::exists(storage_path('app/public/settings'))) {
+                                File::makeDirectory(storage_path('app/public/settings'), 0755, true);
+                            }
+
+                            File::copyDirectory($extractPath . '/settings', storage_path('app/public/settings'));
+
+                            // 5. Cleanup temporary extracted files and the original uploaded ZIP
+                            File::deleteDirectory($extractPath);
+                            $disk->delete($relativeZipPath);
+                        })
+
+                ])->columnSpan(1)
+            ])->columns(2);
+    }
+}

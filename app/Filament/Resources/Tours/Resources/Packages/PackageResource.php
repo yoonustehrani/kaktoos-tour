@@ -5,6 +5,7 @@ namespace App\Filament\Resources\Tours\Resources\Packages;
 use App\Filament\Resources\Tours\Resources\Packages\Pages\CreatePackage;
 use App\Filament\Resources\Tours\Resources\Packages\Pages\EditPackage;
 use App\Filament\Resources\Tours\Resources\Packages\Pages\ViewPackage;
+use App\Filament\Resources\Tours\Resources\Packages\RelationManagers\HotelsRelationManager;
 use App\Filament\Resources\Tours\Resources\Packages\Schemas\PackageForm;
 use App\Filament\Resources\Tours\Resources\Packages\Schemas\PackageInfolist;
 use App\Filament\Resources\Tours\Resources\Packages\Tables\PackagesTable;
@@ -50,7 +51,7 @@ class PackageResource extends Resource
     public static function getRelations(): array
     {
         return [
-            //
+            // HotelsRelationManager::class
         ];
     }
 

@@ -209,10 +209,10 @@ if (! function_exists('get_locations')) {
             ->when(
                 $search,
                 fn ($query) => $query->where(function ($q) use ($search) {
-                    $q->where('name', 'ilike', "%{$search}%")
-                        ->orWhere('name_fa', 'ilike', "%{$search}%")
+                    $q->where('name', 'like', "%{$search}%")
+                        ->orWhere('name_fa', 'like', "%{$search}%")
                         ->orWhereHas(
-                            'country', fn ($cq) => $cq->where('name', 'ilike', "%{$search}%")->orWhere('name_fa', 'ilike', "%{$search}%")
+                            'country', fn ($cq) => $cq->where('name', 'like', "%{$search}%")->orWhere('name_fa', 'like', "%{$search}%")
                         );
                 })
             )
