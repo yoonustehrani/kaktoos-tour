@@ -112,7 +112,7 @@ class TourSearchController extends Controller
          * a list of country codes compared against tours.destinations.location.country_code
          */
         if ($request->has('countries') && !is_null($request->countries) && count($request->countries)) {
-            $query->whereHas('destinations.location', function(Builder $query) use($request) {
+            $query->whereHas('destinations', function(Builder $query) use($request) {
                 $query->whereIn('country_code', $request->countries);
             });
         }
