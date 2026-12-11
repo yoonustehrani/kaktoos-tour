@@ -1,7 +1,5 @@
-FROM node:18-alpine AS base
-
 # npm install
-FROM base AS static-builder
+FROM node:24-alpine AS static-builder
 RUN apk add --no-cache libc6-compat
 WORKDIR /app
 # Install dependencies based on the preferred package manager
@@ -46,7 +44,7 @@ RUN install-php-extensions \
  
 COPY . /app
 
-COPY .env.production /app/.env
+COPY .env /app/.env
 
 WORKDIR /app
 
