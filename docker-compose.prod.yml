@@ -1,6 +1,6 @@
 services:
     backend:
-        image: kaktoos-backend:latest
+        image: yoonustehrani/kaktoos-backend:latest
         extra_hosts:
             - 'host.docker.internal:host-gateway'
         environment:
