@@ -283,7 +283,7 @@ class Settings extends Page implements HasForms
                                 ->label('فایل تنظیمات')
                                 ->disk('local') // Use a non-public disk for security
                                 ->directory('temp-imports')
-                                ->rules(['required', 'file', 'mimes:zip'])
+                                ->required()
                                 ->acceptedFileTypes(['application/zip', 'application/x-zip-compressed']),
                         ])
                         ->action(function (array $data) {
