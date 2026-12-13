@@ -62,17 +62,22 @@ class TourDate extends Model
      */
     public function updateMinAdultPrice(): void
     {
-        $pricings = $this->pricings()
+        $cheapest = $this->pricings()
             ->where('room_type', '1B')
-            ->get();
-
-        $totalIrtPrice = $pricings->sum('price_in_irt');
-
-        $displayString = $pricings->pluck('displayed_price')->implode(' + ');
+            ->get()
+            ->groupBy('package_id')
+            ->map(fn ($items) => [
+                'total' => $items->sum('price_in_irt'),
+                'items' => $items,
+            ])
+            ->sortBy('total')
+            ->first();
 
         $this->fill([
-            'min_adult_price' => $totalIrtPrice ?: null,
-            'min_adult_price_display' => $displayString,
+            'min_adult_price' => $cheapest['total'] ?? null,
+            'min_adult_price_display' => $cheapest
+                ? $cheapest['items']->pluck('displayed_price')->implode(' + ')
+                : null,
         ]);
     }
 }
