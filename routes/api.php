@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers;
+use App\Models\Location;
 use App\Models\Setting;
 use App\Models\Tour;
 use App\Models\TourDate;
@@ -21,11 +22,17 @@ Route::get('locations/destination/search', Controllers\DestinationSearchControll
 
 Route::get('locations/origin/search', Controllers\OriginSearchController::class);
 
+Route::get('locations/{name}', function(string $name) {
+    $location = Location::whereNameFa($name)->firstOrFail();
+    $location->load('gallery', 'country');
+    return $location;
+});
+
 Route::post('tours/search', Controllers\TourSearchController::class); // ->middleware('throttle:10,1')
 
-Route::get('tours/{id}', Controllers\TourShowController::class);
+Route::get('tours/{slug}', Controllers\TourShowController::class);
 Route::get('tours/{id}/data', Controllers\TourDataController::class);
-Route::get('tours/{id}/details', Controllers\TourDetailsController::class);
+Route::get('tours/{slug}/details', Controllers\TourDetailsController::class);
 Route::get('tours/{tourId}/dates/{dateId}/journey', Controllers\TourDateJourneyController::class);
 Route::get('calendar/tours-count', function(Request $request) {
     $request->validate([
@@ -59,6 +66,7 @@ Route::get('calendar/{date}/tours', function(string $date) {
 Route::get('categories', Controllers\CategoryListController::class);
 Route::get('stories', Controllers\StoryListController::class);
 Route::get('countries', [Controllers\CountryController::class, 'index']);
+Route::get('countries/{code}', [Controllers\CountryController::class, 'show']);
 
 Route::get('settings', function() {
     return Cache::rememberForever(

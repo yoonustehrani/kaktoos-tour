@@ -24,7 +24,7 @@ class File extends Model
         'type'
     ];
 
-    public $appends = ['url', 'thumbnail_url'];
+    public $appends = ['path', 'thumbnail_path', 'thumbnail_url', 'url'];
 
     #[Override]
     public function casts()
@@ -62,6 +62,16 @@ class File extends Model
     public function getThumbnailUrlAttribute(): string
     {
         return asset($this->getThumbnailPath());
+    }
+
+    public function getPathAttribute()
+    {
+        return $this->getPath();
+    }
+
+    public function getThumbnailPathAttribute()
+    {
+        return $this->getThumbnailPath();
     }
 
     public function generateThumbnail(): string

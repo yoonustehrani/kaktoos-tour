@@ -16,6 +16,7 @@ use App\Filament\Resources\Locations\Pages\ListLocations;
 use App\Filament\Resources\Locations\Pages\CreateLocation;
 use App\Filament\Resources\Locations\Pages\EditLocation;
 use App\Enums\LocationType;
+use App\Filament\Forms\Components\PhotoPicker;
 use App\Filament\Resources\LocationResource\Pages;
 use App\Filament\Resources\LocationResource\RelationManagers;
 use App\Filament\Traits\ResourceCommonMethods;
@@ -24,6 +25,7 @@ use App\Models\Location;
 use Filament\Forms;
 use Filament\Forms\Components\Hidden;
 use Filament\Resources\Resource;
+use Filament\Schemas\Components\Section;
 use Filament\Schemas\Components\Utilities\Set;
 use Filament\Tables;
 use Filament\Tables\Columns\IconColumn;
@@ -71,6 +73,14 @@ class LocationResource extends Resource
                 TextInput::make('name')->translateLabel()->alpha()->required()->maxLength(100),
                 TextInput::make('name_fa')->translateLabel()->alpha()->required()->maxLength(100),
                 Select::make('type')->required()->options(LocationType::class)->enum(LocationType::class)->label('نوع لوکیشن'),
+                Section::make()
+                    ->columnSpanFull()
+                    ->schema([
+                        PhotoPicker::make('gallery')
+                        ->label('گالری تصاویر')
+                        ->collection('gallery')
+                        ->multiple()
+                    ])
             ]);
     }
 

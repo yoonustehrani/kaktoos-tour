@@ -2,6 +2,7 @@
 
 namespace App\Filament\Resources\Countries;
 
+use App\Filament\Forms\Components\PhotoPicker;
 use Filament\Schemas\Schema;
 use Filament\Forms\Components\TextInput;
 use Filament\Tables\Columns\TextColumn;
@@ -18,6 +19,7 @@ use App\Filament\Traits\ResourceCommonMethods;
 use App\Models\Country;
 use Filament\Forms;
 use Filament\Resources\Resource;
+use Filament\Schemas\Components\Section;
 use Filament\Tables;
 use Filament\Tables\Table;
 use Illuminate\Database\Eloquent\Builder;
@@ -37,10 +39,20 @@ class CountryResource extends Resource
     {
         return $schema
             ->components([
-                TextInput::make('code')->translateLabel()->alpha()->required()->length(2),
-                TextInput::make('name')->translateLabel()->alpha()->required()->maxLength(100),
-                TextInput::make('name_fa')->translateLabel()->alpha()->required()->maxLength(100),
-            ]);
+                Section::make()
+                    ->schema([
+                        TextInput::make('code')->translateLabel()->alpha()->required()->length(2),
+                        TextInput::make('name')->translateLabel()->alpha()->required()->maxLength(100),
+                        TextInput::make('name_fa')->translateLabel()->alpha()->required()->maxLength(100),
+                    ])->columns(3),
+                Section::make()
+                    ->schema([
+                        PhotoPicker::make('gallery')
+                        ->label('گالری تصاویر')
+                        ->collection('gallery')
+                        ->multiple()
+                    ])
+            ])->columns(1);
     }
 
     public static function table(Table $table): Table

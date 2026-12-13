@@ -10,8 +10,8 @@ class TourShowController extends Controller
     /**
      * Handle the incoming request.
      */
-    public function __invoke(Request $request, string $id)
+    public function __invoke(Request $request, string $slug)
     {
-        return response()->json(Tour::whereId($id)->firstOrFail()->toArray());
+        return response()->json(Tour::whereSlug($slug)->firstOrFail()->toArray());
     }
 }

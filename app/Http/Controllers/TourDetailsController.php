@@ -11,20 +11,11 @@ class TourDetailsController extends Controller
     /**
      * Handle the incoming request.
      */
-    public function __invoke(Request $request, string $id)
+    public function __invoke(Request $request, string $slug)
     {
-        $tour = Tour::whereId($id);
+        $tour = Tour::whereSlug($slug);
 
-        $tour->with(['origin', 'destinations', 'packages.hotels', 'active_dates' => function($q) {
-            $q->with('pricings');
-            // $q->join('pricing_list_tour_date as ptd', 'tour_dates.id', '=', 'ptd.tour_date_id')
-            //     ->join('pricing_lists as pl', 'ptd.pricing_list_id', '=', 'pl.id')
-            //     ->orderBy('start_date')
-            //     ->select('tour_dates.*', 'pl.min_adult_price', 'pl.min_adult_price_display');
-            // $q->with(['pricing_lists' => function($q) {
-            //     $q->with('package.hotels', 'pricings');
-            // }]);
-        }]);
+        $tour->with(['origin', 'destinations', 'gallery', 'packages.hotels.cover_image', 'active_dates.pricings']);
 
         return response()->json(
             $tour->firstOrFail()

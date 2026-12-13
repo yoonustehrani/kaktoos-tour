@@ -26,4 +26,11 @@ class CountryController extends Controller
         return $countries;
         // return Country::whereHas('locations')->get();
     }
+
+    public function show(string $code)
+    {
+        return Country::where('code', $code)
+            ->with('gallery')
+            ->firstOrFail();
+    }
 }
