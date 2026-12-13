@@ -40,7 +40,8 @@ RUN install-php-extensions \
     tokenizer \
     xml \
     redis \
-    zip
+    zip \
+    gd
  
 COPY . /app
 
