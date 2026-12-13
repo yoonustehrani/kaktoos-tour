@@ -21,7 +21,6 @@ class Pricing extends Model
         static::saving(function ($pricing) {
             if ($pricing->currency !== Currency::IRT) {
                 $rate = CurrencyExchangeRate::where('currency', $pricing->currency)
-                    ->latest()
                     ->value('rate_to_irt');
 
                 $pricing->price_in_irt = $rate
