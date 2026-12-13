@@ -3,12 +3,15 @@
 namespace App\Models;
 
 use App\Enums\LocationType;
+use App\Traits\HasMedia;
 use Illuminate\Database\Eloquent\Attributes\Scope;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
 
 class Location extends Model
 {
+    use HasMedia;
+    
     public $timestamps = false;
     public function casts(): array
     {
@@ -48,5 +51,10 @@ class Location extends Model
     protected function scopeNotOrigin(Builder $builder)
     {
         $builder->where($builder->qualifyColumn('type'), '<>', LocationType::ORIGIN);
+    }
+
+    public function gallery()
+    {
+        return $this->mediaCollection('gallery');
     }
 }
