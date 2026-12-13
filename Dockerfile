@@ -43,6 +43,10 @@ RUN install-php-extensions \
     zip \
     gd
  
+RUN apt-get update -y && apt-get install -y supervisor
+
+COPY supervisord.conf /etc/supervisor/conf.d/supervisord.conf
+
 COPY . /app
 
 COPY .env /app/.env
@@ -59,9 +63,5 @@ RUN php artisan storage:link
 
 RUN php artisan optimize
 RUN php artisan filament:optimize
-
-RUN apt-get update -y && apt-get install -y supervisor
-
-COPY supervisord.conf /etc/supervisor/conf.d/supervisord.conf
 
 CMD ["/usr/bin/supervisord", "-c", "/etc/supervisor/conf.d/supervisord.conf"]

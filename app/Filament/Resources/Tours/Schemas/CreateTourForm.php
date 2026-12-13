@@ -383,21 +383,14 @@ class CreateTourForm
                             ->saveRelationshipsUsing(function (Repeater $component, Package $record) {
                                 $pricings = collect($component->getItems())
                                     ->values()
-                                    ->map(fn ($item) => $item->getState())
-                                    ->map(function (array $state) use ($record) {
-                                        unset($state['displayed_price'], $state['id']);
-
-                                        return array_merge([
-                                            'package_id' => $record->getKey(),
-                                        ], $state);
-                                    })
-                                    ->map(fn (array $attributes) => new Pricing($attributes))
-                                    ->all();
-
+                                    ->map(fn($item) => $item->getState())
+                                    ->map(fn ($x) => array_merge(['package_id' => $record->getKey()], $x))
+                                    ->map(fn($x) => new Pricing($x));
+                                    
                                 $dates = $record->tour->dates()->get();
 
                                 $dates->each(function (TourDate $date) use ($pricings) {
-                                    $date->pricings()->createMany($pricings);
+                                    $date->pricings()->saveMany($pricings);
                                 });
                             })
                         // ->saveRelationshipsUsing(function(Package $record, Repeater $component, $state) {
